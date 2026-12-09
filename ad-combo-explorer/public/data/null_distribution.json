@@ -1,0 +1,482 @@
+{
+  "is_mock": false,
+  "significance_threshold_z": -1.65,
+  "raw_path_summary": [
+    {
+      "path_length": 0,
+      "positive_count": 1,
+      "negative_count": 0,
+      "random_null_count": 1
+    },
+    {
+      "path_length": 1,
+      "positive_count": 38,
+      "negative_count": 5,
+      "random_null_count": 36
+    },
+    {
+      "path_length": 2,
+      "positive_count": 4,
+      "negative_count": 2,
+      "random_null_count": 13
+    },
+    {
+      "path_length": 3,
+      "positive_count": 0,
+      "negative_count": 0,
+      "random_null_count": 0
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": "PAIR_001",
+      "label": "Curcumin + Docosahexanoic Acid (DHA)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.3643,
+      "separation_sab": -0.0775,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_002",
+      "label": "Curcumin + (-)-Epigallocatechin-3-gallate",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 1.7913,
+      "separation_sab": 0.4904,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_003",
+      "label": "Acamprosate + Baclofen",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.6554,
+      "separation_sab": 1.3026,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_004",
+      "label": "Atorvastatin + Farnesol",
+      "ground_truth": "Negative",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.7835,
+      "separation_sab": 0.0074,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_005",
+      "label": "Nicotine + Galantamine",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.1517,
+      "separation_sab": 0.1278,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_006",
+      "label": "Memantine + Donepezil",
+      "ground_truth": "Negative",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -1.7506,
+      "separation_sab": 0.1327,
+      "significant": true
+    },
+    {
+      "pair_id": "PAIR_007",
+      "label": "Progesterone + 17beta-estradiol",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 2.8312,
+      "separation_sab": -0.4828,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_008",
+      "label": "Leuco-Methylthioninium bis(Hydromethanesulfonate) (LMTM/TRx0237) + Rivastigmine",
+      "ground_truth": "Negative",
+      "raw_shortest_path": 2.0,
+      "proximity_z": -0.5978,
+      "separation_sab": -0.3333,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_009",
+      "label": "Nateglinide + Insulin",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 1.6021,
+      "separation_sab": 0.2917,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_010",
+      "label": "Rivastigmine + Naproxen",
+      "ground_truth": "Negative",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 2.4528,
+      "separation_sab": 1.1889,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_011",
+      "label": "Metformin + Romidepsin",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 1.0463,
+      "separation_sab": -0.1717,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_012",
+      "label": "Roflumilast + Vardenafil",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 2.0,
+      "proximity_z": -0.1524,
+      "separation_sab": 0.003,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_013",
+      "label": "Melatonin + Galantamine",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.9671,
+      "separation_sab": 0.1942,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_014",
+      "label": "Donepezil (DON) + Pentoxifylline (PTX)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.0921,
+      "separation_sab": 0.6373,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_015",
+      "label": "Rosiglitazone + Vorinostat",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.6868,
+      "separation_sab": 0.3444,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_016",
+      "label": "Dexamethasone + Tofacitinib",
+      "ground_truth": "Negative",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.2416,
+      "separation_sab": 0.1313,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_017",
+      "label": "Estrogens (E(2)) + Cyclic progesterone",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 2.8312,
+      "separation_sab": -0.4828,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_018",
+      "label": "Estrogens (E(2)) + Continuous progesterone",
+      "ground_truth": "Negative",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 2.8312,
+      "separation_sab": -0.4828,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_019",
+      "label": "Cilostazol (CSZ) + Caffeine",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.3233,
+      "separation_sab": 0.244,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_020",
+      "label": "Donepezil + Ondansetron",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.1192,
+      "separation_sab": 0.2492,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_021",
+      "label": "Indomethacin (INDO) + Dexamethasone (DEX)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.21,
+      "separation_sab": -0.4392,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_022",
+      "label": "Ginsenoside Rb1 + Ginsenoside Rg1",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 0.0,
+      "proximity_z": 0.0,
+      "separation_sab": 0.0,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_023",
+      "label": "Tolmetin + Sulindac",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 2.0,
+      "proximity_z": 0.7317,
+      "separation_sab": -0.7625,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_024",
+      "label": "Clioquinol (CQ) + Copper (Cu)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.0,
+      "separation_sab": 0.0,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_025",
+      "label": "Prucalopride (a 5-HT4 receptor agonist) + Donepezil (an acetylcholinesterase inhibitor)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.5987,
+      "separation_sab": 0.2514,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_026",
+      "label": "EGCG + Fish Oil",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 1.7913,
+      "separation_sab": 0.6742,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_027",
+      "label": "Memantine + Folic Acid",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.4629,
+      "separation_sab": 0.3818,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_028",
+      "label": "Donepezil + 17\u03b2-estradiol",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 2.8312,
+      "separation_sab": 0.3708,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_029",
+      "label": "Memantine + Fluoxetine",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.2252,
+      "separation_sab": 0.348,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_030",
+      "label": "Meloxicam + Selegiline",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.0014,
+      "separation_sab": -0.3167,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_031",
+      "label": "Scyllo-inositol + R-flurbiprofen",
+      "ground_truth": "Negative",
+      "raw_shortest_path": 2.0,
+      "proximity_z": 0.2196,
+      "separation_sab": 1.0,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_032",
+      "label": "Donepezil (as part of SCR1693) + Nilvadipine (as part of SCR1693)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.1611,
+      "separation_sab": 0.244,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_033",
+      "label": "Docosahexaenoic Acid (DHA) + Bexarotene",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -1.4484,
+      "separation_sab": -0.5095,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_034",
+      "label": "Chloroquine (CQ) + Clioquinol (ClioQ)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 2.0,
+      "proximity_z": 0.0,
+      "separation_sab": 0.0,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_035",
+      "label": "Erythropoietin + Curcumin",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.3643,
+      "separation_sab": 1.4725,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_036",
+      "label": "Hesperidin (HSD) + Donepezil HCl",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.3831,
+      "separation_sab": 1.6395,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_037",
+      "label": "Memantine + Galantamine",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.1517,
+      "separation_sab": 0.6623,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_038",
+      "label": "Epigallocatechin gallate (EGCG) + Pioglitazone",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 1.7913,
+      "separation_sab": 0.3,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_039",
+      "label": "Etodolac + \u03b1-Tocopherol",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 2.3302,
+      "separation_sab": 0.45,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_040",
+      "label": "Angiotensin II + Angiotensin 1-7",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 2.0,
+      "proximity_z": 0.0,
+      "separation_sab": 0.0,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_041",
+      "label": "Sitagliptin (Sita) + Quercetin (QCR)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.5403,
+      "separation_sab": -0.0513,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_042",
+      "label": "Taurine + Cysteine",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -1.1328,
+      "separation_sab": 0.5987,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_043",
+      "label": "Berberine + Curcumin",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.3643,
+      "separation_sab": 1.4725,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_044",
+      "label": "Spironolactone + Eplerenone",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.4005,
+      "separation_sab": 0.531,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_045",
+      "label": "Hydroxyurea + DHA (Docosahexaenoic Acid)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.9141,
+      "separation_sab": -0.1429,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_046",
+      "label": "Gemfibrozil (GFB) + Retinoic Acid (RA)",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.4072,
+      "separation_sab": -0.0363,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_047",
+      "label": "Piracetam + Caffeine",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 0.0,
+      "separation_sab": 0.0,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_048",
+      "label": "Rifampicin + Resveratrol",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -1.2796,
+      "separation_sab": 0.0888,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_049",
+      "label": "Metformin + Vitamin E",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": 1.0463,
+      "separation_sab": 0.0674,
+      "significant": false
+    },
+    {
+      "pair_id": "PAIR_050",
+      "label": "IRL-1620 + Donepezil",
+      "ground_truth": "Positive",
+      "raw_shortest_path": 1.0,
+      "proximity_z": -0.1043,
+      "separation_sab": 1.7895,
+      "significant": false
+    }
+  ]
+}

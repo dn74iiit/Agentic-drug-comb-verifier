@@ -1,0 +1,24 @@
+# Large raw PrimeKG file (~940 MB exceeds GitHub 100 MB limit)
+data/primekg/
+
+# Dependencies and build artifacts
+node_modules/
+ad-combo-explorer/node_modules/
+ad-combo-explorer/dist/
+
+# Runtime caches, DDI compressed lookup, and Python bytecode
+pipeline_cache/
+__pycache__/
+*.pyc
+*.pyo
+groq_cache.json
+*.tsv.gz
+
+# Secrets & environment files (NEVER commit API keys)
+.env
+.env.*
+*.key
+
+# OS junk
+.DS_Store
+Thumbs.db

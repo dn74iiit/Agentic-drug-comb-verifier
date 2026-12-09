@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 text-sm md:text-base leading-relaxed;
+  }
+  code, pre, .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}

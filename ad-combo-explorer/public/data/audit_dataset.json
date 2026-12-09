@@ -1,0 +1,2802 @@
+[
+  {
+    "row_id": 1,
+    "drug_a": "Lycopene",
+    "drug_b": "Vitamin E",
+    "original_label": "Positive",
+    "pmid": "28269786",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Vitamin E (DB00163) only); 2017."
+  },
+  {
+    "row_id": 2,
+    "drug_a": "Donepezil",
+    "drug_b": "S 47445",
+    "original_label": "Positive",
+    "pmid": "29167913",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2018; Aged C57BL/6J]"
+  },
+  {
+    "row_id": 3,
+    "drug_a": "Octyl Gallate",
+    "drug_b": "Ferulic Acid",
+    "original_label": "Positive",
+    "pmid": "28512130",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2017; APPswe/PSEN1dE9 (C57BL6)]"
+  },
+  {
+    "row_id": 4,
+    "drug_a": "Fasudil",
+    "drug_b": "Bone Marrow Stromal Cells (BMSC)",
+    "original_label": "Positive",
+    "pmid": "30061826",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Fasudil (DB08162) only); 2018."
+  },
+  {
+    "row_id": 5,
+    "drug_a": "(-)-Epigallocatechin-3-gallate",
+    "drug_b": "Ferulic Acid",
+    "original_label": "Positive",
+    "pmid": "30563837",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2019; APPswe/PSEN1dE9 (C57BL6)]"
+  },
+  {
+    "row_id": 6,
+    "drug_a": "Atorvastatin",
+    "drug_b": "Indomethacin",
+    "original_label": "Positive",
+    "pmid": "30870684",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2019; APPswe/PSEN1dE9]"
+  },
+  {
+    "row_id": 7,
+    "drug_a": "Curcumin",
+    "drug_b": "Docosahexanoic Acid (DHA)",
+    "original_label": "Positive",
+    "pmid": "30610916",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB11672 + DB03756); 2019, Tg2576."
+  },
+  {
+    "row_id": 8,
+    "drug_a": "Curcumin",
+    "drug_b": "Alpha-Lipoic Acid (ALA)",
+    "original_label": "Positive",
+    "pmid": "30610916",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Curcumin (DB11672) only); 2019."
+  },
+  {
+    "row_id": 9,
+    "drug_a": "Curcumin",
+    "drug_b": "(-)-Epigallocatechin-3-gallate",
+    "original_label": "Positive",
+    "pmid": "30610916",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB11672 + DB12116); 2019, Tg2576."
+  },
+  {
+    "row_id": 10,
+    "drug_a": "RO5508887",
+    "drug_b": "Gantenerumab",
+    "original_label": "Positive",
+    "pmid": "25164658",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Gantenerumab (DB12034) only); 2014."
+  },
+  {
+    "row_id": 11,
+    "drug_a": "D-4F mimetic peptide",
+    "drug_b": "Pravastatin",
+    "original_label": "Positive",
+    "pmid": "19344763",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Pravastatin (DB00175) only); 2009."
+  },
+  {
+    "row_id": 12,
+    "drug_a": "ABT-107",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "20504913",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2010."
+  },
+  {
+    "row_id": 13,
+    "drug_a": "PQCA",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "25800972",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2015."
+  },
+  {
+    "row_id": 14,
+    "drug_a": "AdPEDI-(Abeta 1-6)11 (adenovirus vector encoding 11 tandem repeats of Abeta1-6)",
+    "drug_b": "Simvastatin",
+    "original_label": "Positive",
+    "pmid": "",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: viral_vector; duplicate x2 [Unknown year; C57BL/6]"
+  },
+  {
+    "row_id": 15,
+    "drug_a": "Docosahexaenoic Acid (DHA)",
+    "drug_b": "Docosapentaenoic Acid",
+    "original_label": "Negative",
+    "pmid": "17442823",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Doconexent (DB03756) only); 2007."
+  },
+  {
+    "row_id": 16,
+    "drug_a": "43D (anti Tau Mab)",
+    "drug_b": "77E9 (anti Tau Mab)",
+    "original_label": "Positive",
+    "pmid": "28073379",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2017."
+  },
+  {
+    "row_id": 17,
+    "drug_a": "Acamprosate",
+    "drug_b": "Baclofen",
+    "original_label": "Positive",
+    "pmid": "25566747",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00659 + DB00181); 2015, mThy1-hAPP751 (TASD41)."
+  },
+  {
+    "row_id": 18,
+    "drug_a": "DNA Aβ42 vaccine",
+    "drug_b": "beta amyloid peptide 1-42 vaccine",
+    "original_label": "Positive",
+    "pmid": "15241501",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2004; Tg2576]"
+  },
+  {
+    "row_id": 19,
+    "drug_a": "Pyrroloquinoline Quinone (PQQ)",
+    "drug_b": "NT-020",
+    "original_label": "Positive",
+    "pmid": "28413833",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2017."
+  },
+  {
+    "row_id": 20,
+    "drug_a": "Lentivirus-Wnt3",
+    "drug_b": "Aminopropyl Carbazole (P7C3)",
+    "original_label": "Positive",
+    "pmid": "30190379",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: viral_vector [2018; 5xFAD]"
+  },
+  {
+    "row_id": 21,
+    "drug_a": "Abeta 42 protein vaccine",
+    "drug_b": "pVAX1-Abeta 42 DNA vaccine",
+    "original_label": "Positive",
+    "pmid": "24987466",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2014; APP695]"
+  },
+  {
+    "row_id": 22,
+    "drug_a": "beta amyloid peptide 1-42 vaccine",
+    "drug_b": "CD40L antibody",
+    "original_label": "Positive",
+    "pmid": "18055209",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2008; PSAPP/CD40+/-]"
+  },
+  {
+    "row_id": 23,
+    "drug_a": "pVAX1-6Aβ15-T DNA vaccine",
+    "drug_b": "6Aβ15-T antigen protein vaccine",
+    "original_label": "Positive",
+    "pmid": "25586780",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2015; PDAPP(line109)]"
+  },
+  {
+    "row_id": 24,
+    "drug_a": "Atorvastatin",
+    "drug_b": "Farnesol",
+    "original_label": "Negative",
+    "pmid": "26846170",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01076 + DB02509); 2016, C57BL/6 (beta Amyloid 25-35 Peptide Injection Model)."
+  },
+  {
+    "row_id": 25,
+    "drug_a": "Galantamine",
+    "drug_b": "Mecamylamine",
+    "original_label": "Negative",
+    "pmid": "17133263",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": true,
+    "reviewer_note": "AD-inducer/toxin/blocker: Mecamylamine [2007; ICR (beta Amyloid 25-35 Peptide Injection Model)]"
+  },
+  {
+    "row_id": 26,
+    "drug_a": "Galantamine",
+    "drug_b": "SCH23390",
+    "original_label": "Negative",
+    "pmid": "17133263",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: SCH23390 [2007; ICR (beta Amyloid 25-35 Peptide Injection Model)]"
+  },
+  {
+    "row_id": 27,
+    "drug_a": "Galantamine",
+    "drug_b": "Sulpiride",
+    "original_label": "Negative",
+    "pmid": "17133263",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": true,
+    "reviewer_note": "AD-inducer/toxin/blocker: Sulpiride [2007; ICR (beta Amyloid 25-35 Peptide Injection Model)]"
+  },
+  {
+    "row_id": 28,
+    "drug_a": "Nicotine",
+    "drug_b": "Galantamine",
+    "original_label": "Positive",
+    "pmid": "17133263",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00184 + DB00674); 2007, ICR (beta Amyloid 25-35 Peptide Injection Model)."
+  },
+  {
+    "row_id": 29,
+    "drug_a": "Memantine",
+    "drug_b": "Donepezil",
+    "original_label": "Negative",
+    "pmid": "15904984",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01043 + DB00843); 2005, Fischer 344 (beta Amyloid 1-40 Peptide Injection Model)."
+  },
+  {
+    "row_id": 30,
+    "drug_a": "N(G)-Nitro-L-arginine methyl ester (LNAME)",
+    "drug_b": "Naringin",
+    "original_label": "Positive",
+    "pmid": "31759198",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: L-NAME [2020; Wistar (beta Amyloid 1-42 Peptide Injection Model)]"
+  },
+  {
+    "row_id": 31,
+    "drug_a": "Bone Marrow-Derived CD115+-Monocytes",
+    "drug_b": "Glatiramer Acetate (GA)",
+    "original_label": "Positive",
+    "pmid": "32082319",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: cell_therapy [2020; APPswe/PSEN1dE9 (C57BL6)]"
+  },
+  {
+    "row_id": 32,
+    "drug_a": "AMD3100",
+    "drug_b": "L-Lactate",
+    "original_label": "Positive",
+    "pmid": "33016905",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2020."
+  },
+  {
+    "row_id": 33,
+    "drug_a": "Lithium",
+    "drug_b": "Tri-lithium Pyrroloquinoline Quinone (Li3PQQ)",
+    "original_label": "Positive",
+    "pmid": "25018109",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2014; APPswe/PSEN1dE9 (line 85)]"
+  },
+  {
+    "row_id": 34,
+    "drug_a": "beta amyloid peptide vaccine",
+    "drug_b": "GM-CSF",
+    "original_label": "Positive",
+    "pmid": "16766202",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2006; TgCRND8]"
+  },
+  {
+    "row_id": 35,
+    "drug_a": "beta amyloid peptide vaccine",
+    "drug_b": "IL-4",
+    "original_label": "Positive",
+    "pmid": "16766202",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2006; TgCRND8]"
+  },
+  {
+    "row_id": 36,
+    "drug_a": "Progesterone",
+    "drug_b": "17beta-estradiol",
+    "original_label": "Positive",
+    "pmid": "18045930",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00396 + DB00783); 2007, 3xTg."
+  },
+  {
+    "row_id": 37,
+    "drug_a": "beta amyloid peptide 1-42 vaccine",
+    "drug_b": "Escherichia coli heat-labile enterotoxin (LT)",
+    "original_label": "Positive",
+    "pmid": "12470794",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2002; WT B6D2F1]"
+  },
+  {
+    "row_id": 38,
+    "drug_a": "beta amyloid peptide 1-42 vaccine",
+    "drug_b": "LT(R192G)",
+    "original_label": "Positive",
+    "pmid": "12470794",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2002; WT B6D2F1]"
+  },
+  {
+    "row_id": 39,
+    "drug_a": "Rapamycin (Rap)",
+    "drug_b": "N(G)-Nitro-L-arginine methyl ester (LNAME)",
+    "original_label": "Negative",
+    "pmid": "23801246",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: L-NAME [2013; J20 (PDGF-APPSw,Ind)]"
+  },
+  {
+    "row_id": 40,
+    "drug_a": "BAM-10 (anti Abeta 1-12 Mab)",
+    "drug_b": "Scyllo-inositol",
+    "original_label": "Negative",
+    "pmid": "29066368",
+    "audit_status": "Label Conflict",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Same-paper conflicting efficacy across duplicate pair (bam 10 + scyllo inositol); duplicate x3 [2018; TgCRND8]"
+  },
+  {
+    "row_id": 41,
+    "drug_a": "scFv-h3D6 (anti-Aβ single-chain variable fragment)",
+    "drug_b": "Apolipoprotein E Mimetic Peptide (apoE-MP)",
+    "original_label": "Negative",
+    "pmid": "30026023",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2018."
+  },
+  {
+    "row_id": 42,
+    "drug_a": "scFv-h3D6 (anti-Aβ single-chain variable fragment)",
+    "drug_b": "Apolipoprotein J Mimetic Peptide (apoJ-MP)",
+    "original_label": "Negative",
+    "pmid": "30026023",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2018."
+  },
+  {
+    "row_id": 43,
+    "drug_a": "beta amyloid peptide 1-42",
+    "drug_b": "CD40L antibody",
+    "original_label": "Positive",
+    "pmid": "18055209",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2008."
+  },
+  {
+    "row_id": 44,
+    "drug_a": "Angelica Sinensis Polysaccharides (ASP)",
+    "drug_b": "K252a",
+    "original_label": "Negative",
+    "pmid": "31847588",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: K252a [2020; Sprague Dawley (beta Amyloid 25-35 Peptide Injection Model)]"
+  },
+  {
+    "row_id": 45,
+    "drug_a": "Leuco-Methylthioninium bis(Hydromethanesulfonate) (LMTM/TRx0237)",
+    "drug_b": "Rivastigmine",
+    "original_label": "Negative",
+    "pmid": "32091331",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB08167 + DB00989); 2020, Tau L1 (Line 1)."
+  },
+  {
+    "row_id": 46,
+    "drug_a": "S14G-Humanin",
+    "drug_b": "Genistein",
+    "original_label": "Negative",
+    "pmid": "15678515",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Genistein (DB01645) only); 2005."
+  },
+  {
+    "row_id": 47,
+    "drug_a": "beta amyloid peptide 1-42",
+    "drug_b": "NCX-2216",
+    "original_label": "Negative",
+    "pmid": "17137722",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2007."
+  },
+  {
+    "row_id": 48,
+    "drug_a": "AdPEDI-(Abeta 1-6)11 (adenovirus vector encoding 11 tandem repeats of Abeta1-6)",
+    "drug_b": "Simvastatin",
+    "original_label": "Positive",
+    "pmid": "22326143",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: viral_vector; duplicate x2 [2012; APPswe/PSEN1dE9 (line 85)]"
+  },
+  {
+    "row_id": 49,
+    "drug_a": "PNU-120596 (_7-nAChR PAM)",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "32087183",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2020; scopolamine-treated rats]"
+  },
+  {
+    "row_id": 50,
+    "drug_a": "PNU-120596 (_7-nAChR PAM)",
+    "drug_b": "Galantamine",
+    "original_label": "Positive",
+    "pmid": "32087183",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Galantamine (DB00674) only); 2020."
+  },
+  {
+    "row_id": 51,
+    "drug_a": "PNU-120596 (_7-nAChR PAM)",
+    "drug_b": "Memantine",
+    "original_label": "Positive",
+    "pmid": "32087183",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Memantine (DB01043) only); 2020."
+  },
+  {
+    "row_id": 52,
+    "drug_a": "CCMI (_7-nAChR PAM)",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "32087183",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2020."
+  },
+  {
+    "row_id": 53,
+    "drug_a": "CCMI (_7-nAChR PAM)",
+    "drug_b": "Galantamine",
+    "original_label": "Positive",
+    "pmid": "32087183",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Galantamine (DB00674) only); 2020."
+  },
+  {
+    "row_id": 54,
+    "drug_a": "CCMI (_7-nAChR PAM)",
+    "drug_b": "Memantine",
+    "original_label": "Positive",
+    "pmid": "32087183",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Memantine (DB01043) only); 2020."
+  },
+  {
+    "row_id": 55,
+    "drug_a": "BAM-10 (anti Abeta 1-12 Mab)",
+    "drug_b": "Scyllo-inositol",
+    "original_label": "Negative",
+    "pmid": "29066368",
+    "audit_status": "Label Conflict",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Same-paper conflicting efficacy across duplicate pair (bam 10 + scyllo inositol); duplicate x3 [2018; TgCRND8 ]"
+  },
+  {
+    "row_id": 56,
+    "drug_a": "Nateglinide",
+    "drug_b": "Insulin",
+    "original_label": "Positive",
+    "pmid": "35093435",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00731 + DB00030); 2022, SAMP8 ."
+  },
+  {
+    "row_id": 57,
+    "drug_a": "Insulin",
+    "drug_b": "Vitamin E succinate",
+    "original_label": "Positive",
+    "pmid": "35093435",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Insulin human (DB00030) only); 2022."
+  },
+  {
+    "row_id": 58,
+    "drug_a": "Rivastigmine",
+    "drug_b": "Naproxen",
+    "original_label": "Negative",
+    "pmid": "34914971",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00989 + DB00788); 2022, Aluminum chloride (AlCl3) Alzheimer's rat model."
+  },
+  {
+    "row_id": 59,
+    "drug_a": "Polyamidoamine-lactoferrin (PAMAM-Lf)",
+    "drug_b": "Rivastigmine (RIV)",
+    "original_label": "Positive",
+    "pmid": "31257860",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Rivastigmine (DB00989) only); 2019."
+  },
+  {
+    "row_id": 60,
+    "drug_a": "Memantine",
+    "drug_b": "Acetylcholinesterase inhibitor (AChEI)",
+    "original_label": "Positive",
+    "pmid": "23657927",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Memantine (DB01043) only); 2013."
+  },
+  {
+    "row_id": 61,
+    "drug_a": "anti-A_ antibody NP106",
+    "drug_b": "Curcumin analog TML-6",
+    "original_label": "Positive",
+    "pmid": "35008983",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2022."
+  },
+  {
+    "row_id": 62,
+    "drug_a": "Metformin",
+    "drug_b": "Romidepsin",
+    "original_label": "Positive",
+    "pmid": "34323698",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00331 + DB06176); 2021, AD mouse model."
+  },
+  {
+    "row_id": 63,
+    "drug_a": "BACE1",
+    "drug_b": "caspase-3",
+    "original_label": "Positive",
+    "pmid": "37939350",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2023."
+  },
+  {
+    "row_id": 64,
+    "drug_a": "Selegiline",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "18420288",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2008; A_(25–35)-injected]"
+  },
+  {
+    "row_id": 65,
+    "drug_a": "Lithium",
+    "drug_b": "Tri-lithium pyrroloquinoline quinone (Li3PQQ)",
+    "original_label": "Positive",
+    "pmid": "25018109",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2014; APP/PS1 ]"
+  },
+  {
+    "row_id": 66,
+    "drug_a": "Curcumin (Cur)",
+    "drug_b": "Selenium nanoparticles (Se NPs) loaded PLGA nanospheres",
+    "original_label": "Positive",
+    "pmid": "30504054",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Curcumin (DB11672) only); 2019."
+  },
+  {
+    "row_id": 67,
+    "drug_a": "BACE1 haploinsufficiency",
+    "drug_b": "Neprilysin overexpression",
+    "original_label": "Negative",
+    "pmid": "25884928",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: genetic_ko_oe [2015; 5XFAD]"
+  },
+  {
+    "row_id": 68,
+    "drug_a": "4A_1-15 vaccine",
+    "drug_b": "BCG",
+    "original_label": "Positive",
+    "pmid": "33610062",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2021; APP/PS1 ]"
+  },
+  {
+    "row_id": 69,
+    "drug_a": "Rapamycin (rap)",
+    "drug_b": "Vorinostat (vori)",
+    "original_label": "Positive",
+    "pmid": "35064868",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2022; PDAPP]"
+  },
+  {
+    "row_id": 70,
+    "drug_a": "Infliximab (IFX)",
+    "drug_b": "2-mercaptoethane sulfonate sodium (MESNA)",
+    "original_label": "Positive",
+    "pmid": "35523286",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Infliximab (DB00065) only); 2022."
+  },
+  {
+    "row_id": 71,
+    "drug_a": "Jujuboside A (JuA)",
+    "drug_b": "R428",
+    "original_label": "Negative",
+    "pmid": "30128052",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2018."
+  },
+  {
+    "row_id": 72,
+    "drug_a": "Roflumilast",
+    "drug_b": "Vardenafil",
+    "original_label": "Positive",
+    "pmid": "29885420",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01656 + DB00862); 2018, APPswe."
+  },
+  {
+    "row_id": 73,
+    "drug_a": "S 47445",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "29167913",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2018; Aged C57/Bl6J ]"
+  },
+  {
+    "row_id": 74,
+    "drug_a": "Donepezil",
+    "drug_b": "PNU-120596",
+    "original_label": "Positive",
+    "pmid": "23168113",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2013; AD mouse model]"
+  },
+  {
+    "row_id": 75,
+    "drug_a": "1-[(2-bromophenyl)sulfonyl]-5-methoxy-3-[(4-methyl-1-piperazinyl)methyl]-1H-indole dimesylate monohydrate (5al, SUVN-502)",
+    "drug_b": "Donepezil and Memantine",
+    "original_label": "Positive",
+    "pmid": "28212021",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (false_positive_descriptor_comma; multi-agent ('and'/'or'/';')) [2017; AD mouse model]"
+  },
+  {
+    "row_id": 76,
+    "drug_a": "1-[2-(1-cyclobutylpiperidin-4-yloxy)-6,7-dihydro-4H-thiazolo[5,4-c]pyridin-5-yl]propan-1-one (compound 45 e)",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "34761873",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Flagged during multi-entity regex audit (false_positive_IUPAC_digit_comma) [2022; AD mouse model]"
+  },
+  {
+    "row_id": 77,
+    "drug_a": "Memantine",
+    "drug_b": "PHA-543613",
+    "original_label": "Positive",
+    "pmid": "30804787",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2019; AD mouse model]"
+  },
+  {
+    "row_id": 78,
+    "drug_a": "Melatonin",
+    "drug_b": "Galantamine",
+    "original_label": "Positive",
+    "pmid": "26081146",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01065 + DB00674); 2016, AD mouse model."
+  },
+  {
+    "row_id": 79,
+    "drug_a": "Indomethacin",
+    "drug_b": "Atorvastatin",
+    "original_label": "Positive",
+    "pmid": "30870684",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2019; APP/PS1 ]"
+  },
+  {
+    "row_id": 80,
+    "drug_a": "3pE-specific antibody",
+    "drug_b": "BACE1 inhibitor",
+    "original_label": "Positive",
+    "pmid": "33848635",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2021."
+  },
+  {
+    "row_id": 81,
+    "drug_a": "Donepezil (DON)",
+    "drug_b": "Huanglian Jiedu Decoction (HLJD)",
+    "original_label": "Positive",
+    "pmid": "37542831",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2023."
+  },
+  {
+    "row_id": 82,
+    "drug_a": "_-secretase inhibitor (#11a)",
+    "drug_b": "TrkB receptor agonist (CF3CN)",
+    "original_label": "Positive",
+    "pmid": "34343610",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2021."
+  },
+  {
+    "row_id": 83,
+    "drug_a": "Donepezil (DON)",
+    "drug_b": "Pentoxifylline (PTX)",
+    "original_label": "Positive",
+    "pmid": "37821782",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00843 + DB00806); 2023, CuSO4 intake in experimental rats."
+  },
+  {
+    "row_id": 84,
+    "drug_a": "Huperzine A (HA)",
+    "drug_b": "Ligustrazine phosphate (LP)",
+    "original_label": "Positive",
+    "pmid": "22014311",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Huperzine A (DB04864) only); 2012."
+  },
+  {
+    "row_id": 85,
+    "drug_a": "anti-A_ antibody gantenerumab",
+    "drug_b": "BACE inhibitor RO5508887",
+    "original_label": "Positive",
+    "pmid": "25164658",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2014."
+  },
+  {
+    "row_id": 86,
+    "drug_a": "alpha-tocopherol (AT)",
+    "drug_b": "APOAI",
+    "original_label": "Positive",
+    "pmid": "15584908",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Vitamin E (DB00163) only); 2004."
+  },
+  {
+    "row_id": 87,
+    "drug_a": "_9-tetrahydrocannabinol (_9-THC)",
+    "drug_b": "cannabidiol (CBD)",
+    "original_label": "Positive",
+    "pmid": "27567873",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Cannabidiol (DB09061) only); 2016."
+  },
+  {
+    "row_id": 88,
+    "drug_a": "Rosiglitazone",
+    "drug_b": "Vorinostat",
+    "original_label": "Positive",
+    "pmid": "33860663",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00412 + DB02546); 2021, Intracerebroventricular streptozotocin (3 mg/kg) induced model of AD in mice."
+  },
+  {
+    "row_id": 89,
+    "drug_a": "Dexamethasone",
+    "drug_b": "Tofacitinib",
+    "original_label": "Negative",
+    "pmid": "36009433",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01234 + DB08895); 2022, 5xFAD."
+  },
+  {
+    "row_id": 90,
+    "drug_a": "Asarone",
+    "drug_b": "Icariin (ICA)",
+    "original_label": "Positive",
+    "pmid": "34887998",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2021."
+  },
+  {
+    "row_id": 91,
+    "drug_a": "Estrogens (E(2))",
+    "drug_b": "Cyclic progesterone",
+    "original_label": "Positive",
+    "pmid": "20410196",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00783 + DB00396); 2010, 3xTg."
+  },
+  {
+    "row_id": 92,
+    "drug_a": "Estrogens (E(2))",
+    "drug_b": "Continuous progesterone",
+    "original_label": "Negative",
+    "pmid": "20410196",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00783 + DB00396); 2010, 3xTg."
+  },
+  {
+    "row_id": 93,
+    "drug_a": "Fluoroethylnormemantine (FENM)",
+    "drug_b": "PRE-084 (S1R agonists)",
+    "original_label": "Positive",
+    "pmid": "37844867",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2024."
+  },
+  {
+    "row_id": 94,
+    "drug_a": "Fluoroethylnormemantine (FENM)",
+    "drug_b": "Igmesine (S1R agonists)",
+    "original_label": "Positive",
+    "pmid": "37844867",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2024."
+  },
+  {
+    "row_id": 95,
+    "drug_a": "Fluoroethylnormemantine (FENM)",
+    "drug_b": "Cutamesine (S1R agonists)",
+    "original_label": "Positive",
+    "pmid": "37844867",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2024."
+  },
+  {
+    "row_id": 96,
+    "drug_a": "Donepezil",
+    "drug_b": "Fluoroethylnormemantine (FENM)",
+    "original_label": "Positive",
+    "pmid": "37844867",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2024."
+  },
+  {
+    "row_id": 97,
+    "drug_a": "(R)-25",
+    "drug_b": "GF120918",
+    "original_label": "Positive",
+    "pmid": "22325942",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2012."
+  },
+  {
+    "row_id": 98,
+    "drug_a": "Cilostazol (CSZ)",
+    "drug_b": "Caffeine",
+    "original_label": "Positive",
+    "pmid": "35283111",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01166 + DB00201); 2022, STZ-induced type 2 diabetes (T2D)-related cognitive impairment in high fat/high fructose fed rats."
+  },
+  {
+    "row_id": 99,
+    "drug_a": "Schisandra chinensis",
+    "drug_b": "Evodia rutaecarpa",
+    "original_label": "Positive",
+    "pmid": "37787050",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2023."
+  },
+  {
+    "row_id": 100,
+    "drug_a": "Donepezil (DNP)",
+    "drug_b": "Water extract of mangosteen pericarp (WMP)",
+    "original_label": "Positive",
+    "pmid": "34500680",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2021."
+  },
+  {
+    "row_id": 101,
+    "drug_a": "apo A-I mimetic peptide D-4F",
+    "drug_b": "Pravastatin",
+    "original_label": "Positive",
+    "pmid": "19344763",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Pravastatin (DB00175) only); 2009."
+  },
+  {
+    "row_id": 102,
+    "drug_a": "Donepezil",
+    "drug_b": "Ondansetron",
+    "original_label": "Positive",
+    "pmid": "30243914",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00843 + DB00904); 2018, AD mouse model."
+  },
+  {
+    "row_id": 103,
+    "drug_a": "Atropine",
+    "drug_b": "PCPA (p-chlorophenylalanine)",
+    "original_label": "Positive",
+    "pmid": "2539238",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Atropine,PCPA [1989; Rats]"
+  },
+  {
+    "row_id": 104,
+    "drug_a": "Scopolamine",
+    "drug_b": "Mecamylamine",
+    "original_label": "Positive",
+    "pmid": "2930437",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": true,
+    "reviewer_note": "AD-inducer/toxin/blocker: Scopolamine,Mecamylamine [1989;  Alzheimer's disease mouse model]"
+  },
+  {
+    "row_id": 105,
+    "drug_a": "Indomethacin (INDO)",
+    "drug_b": "Dexamethasone (DEX)",
+    "original_label": "Positive",
+    "pmid": "9116244",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00328 + DB01234); 1996, Rat Microglia in Culture."
+  },
+  {
+    "row_id": 106,
+    "drug_a": "pCPA",
+    "drug_b": "Scopolamine",
+    "original_label": "Positive",
+    "pmid": "9130291",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Scopolamine,PCPA [1997;  Alzheimer's disease mouse model]"
+  },
+  {
+    "row_id": 107,
+    "drug_a": "Dizocilpine (MK-801)",
+    "drug_b": "WAY 100 635",
+    "original_label": "Positive",
+    "pmid": "10728875",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: MK-801/Dizocilpine [2000; Common Marmoset]"
+  },
+  {
+    "row_id": 108,
+    "drug_a": "17beta-estradiol",
+    "drug_b": "LY294002",
+    "original_label": "Positive",
+    "pmid": "10797534",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: LY294002 [2000; Rat primary cortical neurons]"
+  },
+  {
+    "row_id": 109,
+    "drug_a": "Tacrine",
+    "drug_b": "L-NAME",
+    "original_label": "Positive",
+    "pmid": "10817586",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: L-NAME [2000; Rats]"
+  },
+  {
+    "row_id": 110,
+    "drug_a": "Fluoxetine",
+    "drug_b": "WAY 100635 and Tacrine",
+    "original_label": "Positive",
+    "pmid": "11804611",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-agent ('and'/'or'/';')) [2002;  Alzheimer's disease mouse model]"
+  },
+  {
+    "row_id": 111,
+    "drug_a": "EGb 761",
+    "drug_b": "CP 205 (flavonoid fraction of EGb 761)",
+    "original_label": "Positive",
+    "pmid": "12396081",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2002."
+  },
+  {
+    "row_id": 112,
+    "drug_a": "3-Aminobenzamidine (3ab)",
+    "drug_b": "S-adenosyl methionine (SAM)",
+    "original_label": "Positive",
+    "pmid": "12424737",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Ademetionine (DB00118) only); 2002."
+  },
+  {
+    "row_id": 113,
+    "drug_a": "Z-Asp-CH2-DCB",
+    "drug_b": "6-cyano-7-nitroquinoxaline-2,3-dione (CNQX)",
+    "original_label": "Positive",
+    "pmid": "12501008",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Flagged during multi-entity regex audit (false_positive_IUPAC_digit_comma) [2002; Rat cultured hippocampal neurons]"
+  },
+  {
+    "row_id": 114,
+    "drug_a": "Cholesterol lowering drugs (Statins)",
+    "drug_b": "Distilled drinking water",
+    "original_label": "Positive",
+    "pmid": "12515903",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: water [2002; New Zealand white rabbit]"
+  },
+  {
+    "row_id": 115,
+    "drug_a": "Hypericin",
+    "drug_b": "FeSO4",
+    "original_label": "Negative",
+    "pmid": "12622408",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": true,
+    "reviewer_note": "AD-inducer/toxin/blocker: FeSO4 [2002;  Alzheimer's disease mouse model]"
+  },
+  {
+    "row_id": 116,
+    "drug_a": "Scopolamine",
+    "drug_b": "Sildenafil Citrate",
+    "original_label": "Positive",
+    "pmid": "15582676",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": true,
+    "reviewer_note": "AD-inducer/toxin/blocker: Scopolamine [2004; Rats]"
+  },
+  {
+    "row_id": 117,
+    "drug_a": "Adenovirus vector encoding Abeta",
+    "drug_b": "Adenovirus vector encoding GM-CSF",
+    "original_label": "Positive",
+    "pmid": "15811643",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: viral_vector [2005; Transgenic mice]"
+  },
+  {
+    "row_id": 118,
+    "drug_a": "Ginsenoside Rb1",
+    "drug_b": "Ginsenoside Rg1",
+    "original_label": "Positive",
+    "pmid": "15931589",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB06749 + DB06750); 2005, Rats."
+  },
+  {
+    "row_id": 119,
+    "drug_a": "MEP (NLPR tetra-peptide)",
+    "drug_b": "Huperzine A (Hup A)",
+    "original_label": "Positive",
+    "pmid": "15942937",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Huperzine A (DB04864) only); 2006."
+  },
+  {
+    "row_id": 120,
+    "drug_a": "N-acetylcysteine",
+    "drug_b": "1,2-cyclohexylenedinitrilotetraacetic acid",
+    "original_label": "Positive",
+    "pmid": "16384640",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Flagged during multi-entity regex audit (false_positive_IUPAC_digit_comma) [2006; Rats]"
+  },
+  {
+    "row_id": 121,
+    "drug_a": "Tolmetin",
+    "drug_b": "Sulindac",
+    "original_label": "Positive",
+    "pmid": "16850258",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00500 + DB00605); 2006, Rat."
+  },
+  {
+    "row_id": 122,
+    "drug_a": "Palmitic Acid (PA)",
+    "drug_b": "1,3-Dimethyl Urea (DMU)",
+    "original_label": "Positive",
+    "pmid": "16904262",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Palmitic_Acid [2006; Rat cortical neurons and astrocytes]"
+  },
+  {
+    "row_id": 123,
+    "drug_a": "Antioxidant-fortified food",
+    "drug_b": "Behavioral enrichment program",
+    "original_label": "Positive",
+    "pmid": "17055614",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: behavioral_enrichment [2008; Aged beagle dogs]"
+  },
+  {
+    "row_id": 124,
+    "drug_a": "Abeta(1-42) vaccination",
+    "drug_b": "NCX-2216 (a nitric oxide releasing flurbiprofen derivative)",
+    "original_label": "Positive",
+    "pmid": "17137722",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2007; Doubly transgenic amyloid precursor protein and presenilin-1 (APP+PS1) mice]"
+  },
+  {
+    "row_id": 125,
+    "drug_a": "Clioquinol (CQ)",
+    "drug_b": "Copper (Cu)",
+    "original_label": "Positive",
+    "pmid": "17211610",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB04815 + DB09130); 2007, Young APP transgenic mice."
+  },
+  {
+    "row_id": 126,
+    "drug_a": "Prucalopride (a 5-HT4 receptor agonist)",
+    "drug_b": "Donepezil (an acetylcholinesterase inhibitor)",
+    "original_label": "Positive",
+    "pmid": "18061284",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB06480 + DB00843); 2008, Mice."
+  },
+  {
+    "row_id": 127,
+    "drug_a": "Bryostatin-1",
+    "drug_b": "Alpha-tocopherol",
+    "original_label": "Positive",
+    "pmid": "18313045",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Vitamin E (DB00163) only); 2008."
+  },
+  {
+    "row_id": 128,
+    "drug_a": "Donepezil",
+    "drug_b": "Selegiline",
+    "original_label": "Positive",
+    "pmid": "18420288",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2008; Mice injected with amyloid beta protein fragment 25-35 (Abeta(25-35))]"
+  },
+  {
+    "row_id": 129,
+    "drug_a": "Memantine",
+    "drug_b": "Tea Polyphenol",
+    "original_label": "Positive",
+    "pmid": "18478543",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Memantine (DB01043) only); 2008."
+  },
+  {
+    "row_id": 130,
+    "drug_a": "Telmisartan",
+    "drug_b": "GW9662 (as a co-treatment to investigate the mechanism, not as a therapeutic drug in combination)",
+    "original_label": "Positive",
+    "pmid": "18715543",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: GW9662 [2008; ddY mice]"
+  },
+  {
+    "row_id": 131,
+    "drug_a": "Human Mesenchymal Stem Cells (hMSCs)",
+    "drug_b": "ApoE epsilon3",
+    "original_label": "Positive",
+    "pmid": "18823563",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: cell_therapy [2008; ApoE null mice]"
+  },
+  {
+    "row_id": 132,
+    "drug_a": "Nicotine",
+    "drug_b": "Alpha-bungarotoxin, Methyllycaconitine (MLA)",
+    "original_label": "Positive",
+    "pmid": "19111588",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Alpha-bungarotoxin/MLA [2009; APPsw Transgenic Mice]"
+  },
+  {
+    "row_id": 133,
+    "drug_a": "Juglone",
+    "drug_b": "Okadaic Acid",
+    "original_label": "Positive",
+    "pmid": "19520166",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Okadaic_Acid [2009; Hippocampal Cultured Neurons]"
+  },
+  {
+    "row_id": 134,
+    "drug_a": "Soluble Abeta25-35",
+    "drug_b": "Memantine",
+    "original_label": "Positive",
+    "pmid": "19641855",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Abeta25-35 [2009; Rats]"
+  },
+  {
+    "row_id": 135,
+    "drug_a": "Isorosmanol",
+    "drug_b": "Nerve Growth Factor (NGF)",
+    "original_label": "Positive",
+    "pmid": "19678545",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2009."
+  },
+  {
+    "row_id": 136,
+    "drug_a": "DAPT",
+    "drug_b": "LY411575",
+    "original_label": "Positive",
+    "pmid": "19723623",
+    "audit_status": "Non-AD",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-AD model (RPE Cell Cultures) [2009; RPE Cell Cultures]"
+  },
+  {
+    "row_id": 137,
+    "drug_a": "EGCG",
+    "drug_b": "Fish Oil",
+    "original_label": "Positive",
+    "pmid": "20096749",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB12116 + DB13961); 2010, Tg2576 Mice."
+  },
+  {
+    "row_id": 138,
+    "drug_a": "Memantine",
+    "drug_b": "Folic Acid",
+    "original_label": "Positive",
+    "pmid": "20164552",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01043 + DB00158); 2010, Tg2576."
+  },
+  {
+    "row_id": 139,
+    "drug_a": "Gamma-secretase",
+    "drug_b": "BACE1",
+    "original_label": "Positive",
+    "pmid": "20371462",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2010."
+  },
+  {
+    "row_id": 140,
+    "drug_a": "Melatonin",
+    "drug_b": "Resveratrol (RSV)",
+    "original_label": "Positive",
+    "pmid": "21073519",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2011; Primary cortical neurons and organotypic hippocampal slice culture]"
+  },
+  {
+    "row_id": 141,
+    "drug_a": "Amyloid-β vaccination",
+    "drug_b": "Voluntary Exercise",
+    "original_label": "Positive",
+    "pmid": "21257234",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: exercise [2012; APP/PS-1 Double Knock-In (DKI)]"
+  },
+  {
+    "row_id": 142,
+    "drug_a": "Donepezil",
+    "drug_b": "17β-estradiol",
+    "original_label": "Positive",
+    "pmid": "21295576",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00843 + DB00783); 2011, Young ovariectomized rats with selective lesions of septal cholinergic neurons."
+  },
+  {
+    "row_id": 143,
+    "drug_a": "Doxycycline",
+    "drug_b": "Anti-Aβ immunotherapy (passive immunization)",
+    "original_label": "Positive",
+    "pmid": "21411653",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Doxycycline (DB00254) only); 2011."
+  },
+  {
+    "row_id": 144,
+    "drug_a": "Galantamine",
+    "drug_b": "Adenosine A(2A) antagonist (MSX-3)",
+    "original_label": "Positive",
+    "pmid": "21640750",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Galantamine (DB00674) only); 2011."
+  },
+  {
+    "row_id": 145,
+    "drug_a": "CMP X",
+    "drug_b": "CMP Y",
+    "original_label": "Positive",
+    "pmid": "21757018",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2011."
+  },
+  {
+    "row_id": 146,
+    "drug_a": "Memantine",
+    "drug_b": "Fluoxetine",
+    "original_label": "Positive",
+    "pmid": "22167136",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01043 + DB00472); 2011, Rat males."
+  },
+  {
+    "row_id": 147,
+    "drug_a": "Physical Exercise",
+    "drug_b": "Melatonin",
+    "original_label": "Positive",
+    "pmid": "22177720",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: exercise [2012; 3xTg-AD]"
+  },
+  {
+    "row_id": 148,
+    "drug_a": "Isoflurane",
+    "drug_b": "Trehalose",
+    "original_label": "Positive",
+    "pmid": "22272607",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Isoflurane [2012; APP(swe) Mice]"
+  },
+  {
+    "row_id": 149,
+    "drug_a": "Aβ-Immunization",
+    "drug_b": "Simvastatin",
+    "original_label": "Negative",
+    "pmid": "22326143",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Simvastatin (DB00641) only); 2012."
+  },
+  {
+    "row_id": 150,
+    "drug_a": "Cholesterol",
+    "drug_b": "Homocysteine",
+    "original_label": "Negative",
+    "pmid": "22425561",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Homocysteine [2012; Sprague Dawley rats]"
+  },
+  {
+    "row_id": 151,
+    "drug_a": "Meloxicam",
+    "drug_b": "Selegiline",
+    "original_label": "Positive",
+    "pmid": "22536538",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00814 + DB01037); 2012, Mice."
+  },
+  {
+    "row_id": 152,
+    "drug_a": "Pioglitazone",
+    "drug_b": "DSP-8658",
+    "original_label": "Positive",
+    "pmid": "23197723",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Pioglitazone (DB01132) only); 2012."
+  },
+  {
+    "row_id": 153,
+    "drug_a": "HBO (Hyperbaric Oxygen)",
+    "drug_b": "EGB761",
+    "original_label": "Positive",
+    "pmid": "23266522",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: hyperbaric_oxygen [2013; Aβ25-35-induced AD rat model]"
+  },
+  {
+    "row_id": 154,
+    "drug_a": "ANAVEX2-73",
+    "drug_b": "2-thio(3-iodobenzyl)-5-(1-pyridyl)-[1,3,4]-oxidiazole (GSK-3β inhibitor)",
+    "original_label": "Positive",
+    "pmid": "23493042",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Flagged during multi-entity regex audit (false_positive_IUPAC_digit_comma) [2013; Aβ25-35-induced AD mouse model]"
+  },
+  {
+    "row_id": 155,
+    "drug_a": "NNC 26-9100 (SSTR4 agonist)",
+    "drug_b": "Phosphoramidon (M13-metalloproteinase family enzyme-inhibitor)",
+    "original_label": "Positive",
+    "pmid": "23669069",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Phosphoramidon (DB02557) only); 2013."
+  },
+  {
+    "row_id": 156,
+    "drug_a": "ACP-105 (Selective Androgen Receptor Agonist)",
+    "drug_b": "AC-186 (Selective Estrogen Receptor β Agonist)",
+    "original_label": "Positive",
+    "pmid": "24020966",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2013."
+  },
+  {
+    "row_id": 157,
+    "drug_a": "Scyllo-inositol",
+    "drug_b": "R-flurbiprofen",
+    "original_label": "Negative",
+    "pmid": "24120437",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB03106 + DB05289); 2013, 5XFAD Mice."
+  },
+  {
+    "row_id": 158,
+    "drug_a": "900 MHz Electromagnetic Fields (EMF)",
+    "drug_b": "Iron Overload Treatment",
+    "original_label": "Negative",
+    "pmid": "24144546",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: emf [2014; Long-Evans Rats]"
+  },
+  {
+    "row_id": 159,
+    "drug_a": "Diosgenin",
+    "drug_b": "Neutralizing Antibody for 1,25D₃-MARRS",
+    "original_label": "Positive",
+    "pmid": "24292207",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Neutralizing_Ab [2013; Normal Mice]"
+  },
+  {
+    "row_id": 160,
+    "drug_a": "Grape Seed Extract",
+    "drug_b": "Resveratrol and Concord Grape Juice Extract (as a combined entity, since they were tested together as part of the combination therapy)",
+    "original_label": "Positive",
+    "pmid": "24672477",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-drug bundle) [2014; J20 AD Mice]"
+  },
+  {
+    "row_id": 161,
+    "drug_a": "Am80 (tamibarotene)",
+    "drug_b": "HX630",
+    "original_label": "Positive",
+    "pmid": "24916544",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Tamibarotene (DB04942) only); 2014."
+  },
+  {
+    "row_id": 162,
+    "drug_a": "Donepezil (as part of SCR1693)",
+    "drug_b": "Nilvadipine (as part of SCR1693)",
+    "original_label": "Positive",
+    "pmid": "25024319",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00843 + DB06712); 2014, Hyperhomocysteinemia (HHcy)-induced AD rat model."
+  },
+  {
+    "row_id": 163,
+    "drug_a": "Aβ₁₋₄₂-bone marrow-derived dendritic cells (BMDCs)",
+    "drug_b": "Splenocytes from young mice",
+    "original_label": "Positive",
+    "pmid": "25085784",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: cell_therapy [2015; APPswe/PSEN1de9 transgenic mice]"
+  },
+  {
+    "row_id": 164,
+    "drug_a": "BACE1 inhibitor",
+    "drug_b": "γ-secretase modulators (GSMs)",
+    "original_label": "Positive",
+    "pmid": "25303711",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2015."
+  },
+  {
+    "row_id": 165,
+    "drug_a": "Smart Soup (SS)",
+    "drug_b": "Aricept",
+    "original_label": "Positive",
+    "pmid": "25690664",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2015."
+  },
+  {
+    "row_id": 166,
+    "drug_a": "Ginkgo Flavonoid (GF)",
+    "drug_b": "Coriolus versicolor Polysaccharide (CVP)",
+    "original_label": "Positive",
+    "pmid": "25821476",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2015."
+  },
+  {
+    "row_id": 167,
+    "drug_a": "Streptozotocin (STZ)",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "25823512",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: STZ [2016;  Alzheimer's disease mouse model]"
+  },
+  {
+    "row_id": 168,
+    "drug_a": "Glatiramer Acetate",
+    "drug_b": "CD115(+) Monocytes",
+    "original_label": "Positive",
+    "pmid": "26049087",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: cell_therapy [2015; APPSWE/PS1ΔE9 Alzheimer's disease mouse model]"
+  },
+  {
+    "row_id": 169,
+    "drug_a": "Docosahexaenoic Acid (DHA)",
+    "drug_b": "Bexarotene",
+    "original_label": "Positive",
+    "pmid": "26085639",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB03756 + DB00307); 2015, Mouse model of Alzheimer's disease."
+  },
+  {
+    "row_id": 170,
+    "drug_a": "GW3965 (LXR agonist)",
+    "drug_b": "Pioglitazone (PPARγ agonist)",
+    "original_label": "Positive",
+    "pmid": "26163517",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Pioglitazone (DB01132) only); 2015."
+  },
+  {
+    "row_id": 171,
+    "drug_a": "Acrolein",
+    "drug_b": "Crocin",
+    "original_label": "Positive",
+    "pmid": "26232997",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Acrolein [2015; Rats]"
+  },
+  {
+    "row_id": 172,
+    "drug_a": "GM1-modified reconstituted high density lipoprotein (GM1-rHDL)",
+    "drug_b": "Neuroprotective peptide NAP (αNAP)",
+    "original_label": "Positive",
+    "pmid": "26440073",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2015."
+  },
+  {
+    "row_id": 173,
+    "drug_a": "Chloroquine (CQ)",
+    "drug_b": "Clioquinol (ClioQ)",
+    "original_label": "Positive",
+    "pmid": "26453000",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00608 + DB04815); 2015,  Alzheimer's disease mouse model."
+  },
+  {
+    "row_id": 174,
+    "drug_a": "Erythropoietin",
+    "drug_b": "Curcumin",
+    "original_label": "Positive",
+    "pmid": "26638997",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00016 + DB11672); 2016, Intracerebroventricular (ICV) streptozotocin-induced Alzheimer's disease in rats."
+  },
+  {
+    "row_id": 175,
+    "drug_a": "Aluminium Chloride (AlCl3)",
+    "drug_b": "Zinc Sulphate (ZnSO4)",
+    "original_label": "Positive",
+    "pmid": "26742519",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: AlCl3 [2017; Male Sprague Dawley rats]"
+  },
+  {
+    "row_id": 176,
+    "drug_a": "Corticotropin-releasing factor (CRF)",
+    "drug_b": "GSK kinase inhibitor",
+    "original_label": "Positive",
+    "pmid": "26790099",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2016."
+  },
+  {
+    "row_id": 177,
+    "drug_a": "β-N-methylamino-L-alanine (BMAA)",
+    "drug_b": "L-serine",
+    "original_label": "Positive",
+    "pmid": "26791617",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: BMAA [2016; Vervets (Chlorocebus sabaeus)]"
+  },
+  {
+    "row_id": 178,
+    "drug_a": "Ropren®",
+    "drug_b": "Testosterone Propionate (TP)",
+    "original_label": "Positive",
+    "pmid": "26821186",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Testosterone propionate (DB01420) only); 2016."
+  },
+  {
+    "row_id": 179,
+    "drug_a": "Swertisin",
+    "drug_b": "N6-cyclopentyladenosine (CPA)",
+    "original_label": "Negative",
+    "pmid": "26996316",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2016."
+  },
+  {
+    "row_id": 180,
+    "drug_a": "Hesperidin (HSD)",
+    "drug_b": "Donepezil HCl",
+    "original_label": "Positive",
+    "pmid": "27397428",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB04703 + DB00843); 2016,  Alzheimer's disease mouse model."
+  },
+  {
+    "row_id": 181,
+    "drug_a": "Memantine",
+    "drug_b": "Galantamine",
+    "original_label": "Positive",
+    "pmid": "27435422",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01043 + DB00674); 2016, Rats."
+  },
+  {
+    "row_id": 182,
+    "drug_a": "T-006",
+    "drug_b": "Nerve Growth Factor (NGF)",
+    "original_label": "Positive",
+    "pmid": "27445088",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2016."
+  },
+  {
+    "row_id": 183,
+    "drug_a": "Donepezil",
+    "drug_b": "Idalopirdine (Lu AE58054)",
+    "original_label": "Positive",
+    "pmid": "27469080",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2017; DL rats]"
+  },
+  {
+    "row_id": 184,
+    "drug_a": "Scyllo-inositol",
+    "drug_b": "Leteprinim potassium (neotrofin)",
+    "original_label": "Positive",
+    "pmid": "27768761",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (scyllo-inositol (DB03106) only); 2016."
+  },
+  {
+    "row_id": 185,
+    "drug_a": "EPPS",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "27796293",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2016."
+  },
+  {
+    "row_id": 186,
+    "drug_a": "Epigallocatechin gallate (EGCG)",
+    "drug_b": "Pioglitazone",
+    "original_label": "Positive",
+    "pmid": "27889855",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB12116 + DB01132); 2017,  Alzheimer's disease mouse model."
+  },
+  {
+    "row_id": 187,
+    "drug_a": "Brimonidine (BMD)",
+    "drug_b": "Clonidine (Clo)",
+    "original_label": "Positive",
+    "pmid": "27929541",
+    "audit_status": "Non-AD",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Non-AD model (Experimental-glaucoma models) [2016; Experimental-glaucoma models]"
+  },
+  {
+    "row_id": 188,
+    "drug_a": "Idalopirdine",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "28188762",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2017; Freely-moving rats]"
+  },
+  {
+    "row_id": 189,
+    "drug_a": "Octyl Gallate (OG)",
+    "drug_b": "Ferulic Acid (FA)",
+    "original_label": "Positive",
+    "pmid": "28512130",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2017; PSAPP transgenic mice]"
+  },
+  {
+    "row_id": 190,
+    "drug_a": "Mesenchymal stem cells (MSCs) with TiO2-nanowiring",
+    "drug_b": "Cerebrolysin (CBL)",
+    "original_label": "Positive",
+    "pmid": "28844104",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: cell_therapy [2018; AD-like symptoms in rats induced by AβP]"
+  },
+  {
+    "row_id": 191,
+    "drug_a": "Scyllo-inositol",
+    "drug_b": "BAM-10 (Aβ-antibody)",
+    "original_label": "Positive",
+    "pmid": "29066368",
+    "audit_status": "Label Conflict",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Same-paper conflicting efficacy across duplicate pair (bam 10 + scyllo inositol); duplicate x3 [2018; TgCRND8 mice]"
+  },
+  {
+    "row_id": 192,
+    "drug_a": "Selenium (Se)",
+    "drug_b": "Zinc (Zn)",
+    "original_label": "Positive",
+    "pmid": "29081063",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2018; Cell models (PC12 cells, CHO cells)]"
+  },
+  {
+    "row_id": 193,
+    "drug_a": "Resolvin E1 (RvE1)",
+    "drug_b": "Lipoxin A4 (LXA4)",
+    "original_label": "Positive",
+    "pmid": "29126887",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Resolvin E1 (DB13105) only); 2018."
+  },
+  {
+    "row_id": 194,
+    "drug_a": "SS31 (a mitochondria-targeted antioxidant)",
+    "drug_b": "Mdivi1 (mitochondria division inhibitor 1)",
+    "original_label": "Positive",
+    "pmid": "29400667",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2018."
+  },
+  {
+    "row_id": 195,
+    "drug_a": "Flammulina velutipes polysaccharides (FVP)",
+    "drug_b": "Ginsenosides",
+    "original_label": "Positive",
+    "pmid": "29428385",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2018."
+  },
+  {
+    "row_id": 196,
+    "drug_a": "Apocynin/AEBSF (NOX inhibitors)",
+    "drug_b": "Mitotempol/Mitoquinone (Mitochondria-targeted antioxidants)",
+    "original_label": "Negative",
+    "pmid": "30288371",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2018."
+  },
+  {
+    "row_id": 197,
+    "drug_a": "L-serine",
+    "drug_b": "C16 + angiopoietin-1 (These are combined as a co-treatment.)",
+    "original_label": "Positive",
+    "pmid": "30478761",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Serine (DB00133) only); 2019."
+  },
+  {
+    "row_id": 198,
+    "drug_a": "Lithium chloride (LiCl)",
+    "drug_b": "Momordica charantia extract (MC5523)",
+    "original_label": "Positive",
+    "pmid": "30513908",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Lithium cation (DB01356) only); 2018."
+  },
+  {
+    "row_id": 199,
+    "drug_a": "(-)-epigallocatechin-3-gallate (EGCG)",
+    "drug_b": "Ferulic acid (FA)",
+    "original_label": "Positive",
+    "pmid": "30563837",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2019; Transgenic mice expressing mutant human amyloid β-protein precursor and presenilin 1 (APP/PS1)]"
+  },
+  {
+    "row_id": 200,
+    "drug_a": "Etodolac",
+    "drug_b": "α-Tocopherol",
+    "original_label": "Positive",
+    "pmid": "30710675",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00749 + DB00163); 2019, Transgenic 5XFAD mice."
+  },
+  {
+    "row_id": 201,
+    "drug_a": "Memantine",
+    "drug_b": "PHA-543613 (alpha7 nAChR agonist)",
+    "original_label": "Positive",
+    "pmid": "30804787",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Normalized duplicate pair (x2) [2019; Rats (using the spontaneous alternation paradigm in T-maze to model cognitive impairment induced by scopolamine)]"
+  },
+  {
+    "row_id": 202,
+    "drug_a": "Atorvastatin",
+    "drug_b": "Geranylgeraniol",
+    "original_label": "Positive",
+    "pmid": "30909654",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Atorvastatin (DB01076) only); 2019."
+  },
+  {
+    "row_id": 203,
+    "drug_a": "Angiotensin II",
+    "drug_b": "Angiotensin 1-7",
+    "original_label": "Positive",
+    "pmid": "30958350",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB11842 + DB11720); 2019, 5XFAD mice, separated into three groups."
+  },
+  {
+    "row_id": 204,
+    "drug_a": "Tocotrienols (T3s)",
+    "drug_b": "Bran",
+    "original_label": "Negative",
+    "pmid": "31013725",
+    "audit_status": "Non-AD",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-AD model (High-fat (HF) diet-treated mice) [2019; High-fat (HF) diet-treated mice]"
+  },
+  {
+    "row_id": 205,
+    "drug_a": "Gallic Acid (GA)",
+    "drug_b": "Sodium Arsenite (iAS)",
+    "original_label": "Positive",
+    "pmid": "31119507",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Arsenite [2019; Male rats]"
+  },
+  {
+    "row_id": 206,
+    "drug_a": "Y-27632",
+    "drug_b": "Cisplatin",
+    "original_label": "Positive",
+    "pmid": "31189689",
+    "audit_status": "Non-AD",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Non-AD model (Lewis Lung Carcinoma (LLCab) model in mice) [2019; Lewis Lung Carcinoma (LLCab) model in mice]"
+  },
+  {
+    "row_id": 207,
+    "drug_a": "Sitagliptin (Sita)",
+    "drug_b": "Quercetin (QCR)",
+    "original_label": "Positive",
+    "pmid": "31301179",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01261 + DB04216); 2019, β-amyloid (Aβ) induced Alzheimer's disease in male Sprague-Dawley rats."
+  },
+  {
+    "row_id": 208,
+    "drug_a": "Taurine",
+    "drug_b": "Cysteine",
+    "original_label": "Positive",
+    "pmid": "31450076",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01956 + DB00151); 2019, Transgenic mouse models of Alzheimer's disease."
+  },
+  {
+    "row_id": 209,
+    "drug_a": "C7 and C8 (new arylamides and arylimides)",
+    "drug_b": "Propranolol",
+    "original_label": "Positive",
+    "pmid": "31875337",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-compound ('C7 and C8')) [2020; Animal model of cognitive disturbance]"
+  },
+  {
+    "row_id": 210,
+    "drug_a": "Fibrauretine",
+    "drug_b": "Ginsenosides",
+    "original_label": "Positive",
+    "pmid": "31982159",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2020."
+  },
+  {
+    "row_id": 211,
+    "drug_a": "Rivastigmine",
+    "drug_b": "TAPI (α-secretase inhibitor)",
+    "original_label": "Positive",
+    "pmid": "32066688",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Rivastigmine (DB00989) only); 2020."
+  },
+  {
+    "row_id": 212,
+    "drug_a": "Berberine",
+    "drug_b": "Curcumin",
+    "original_label": "Positive",
+    "pmid": "32080784",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB04115 + DB11672); 2020, Transgenic AD mouse model."
+  },
+  {
+    "row_id": 213,
+    "drug_a": "Type I and Type II α7-nAChR PAMs (CCMI and PNU-120596)",
+    "drug_b": "Acetylcholinesterase inhibitors (AChEIs) - Donepezil and Galantamine; Non-competitive NMDA receptor antagonist - Memantine",
+    "original_label": "Positive",
+    "pmid": "32087183",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-agent ('and'/'or'/';'); multi-agent ('and'/'or'/';')) [2020; Scopolamine-induced memory deficits in rats]"
+  },
+  {
+    "row_id": 214,
+    "drug_a": "(m)RVD-hemopressin (RVD)",
+    "drug_b": "AM251 (a CB1R antagonist)",
+    "original_label": "Positive",
+    "pmid": "32241604",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: AM251 [2020; Aβ1-42-induced neurotoxicity in retinoic acid-differentiated human neuroblastoma SH-SY5Y cells]"
+  },
+  {
+    "row_id": 215,
+    "drug_a": "Metformin (MET)",
+    "drug_b": "Phosphatidylserine liposomes (PSL)",
+    "original_label": "Positive",
+    "pmid": "32473247",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Metformin (DB00331) only); 2020."
+  },
+  {
+    "row_id": 216,
+    "drug_a": "Spironolactone",
+    "drug_b": "Eplerenone",
+    "original_label": "Positive",
+    "pmid": "32484999",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00421 + DB00700); 2020, β-amyloid (Aβ₁₋₄₂)-induced cognitive impairment in mice."
+  },
+  {
+    "row_id": 217,
+    "drug_a": "Zinc (Zn)",
+    "drug_b": "Selenium (Se)",
+    "original_label": "Positive",
+    "pmid": "32504391",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2020; Streptozotocin (STZ)-induced Alzheimer's disease in male Wistar rats]"
+  },
+  {
+    "row_id": 218,
+    "drug_a": "Sodium deoxycholate",
+    "drug_b": "Cholic acid",
+    "original_label": "Positive",
+    "pmid": "32602852",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Cholic Acid (DB02659) only); 2020."
+  },
+  {
+    "row_id": 219,
+    "drug_a": "Grape Seed Oil (GSO)",
+    "drug_b": "Donepezil (Don)",
+    "original_label": "Positive",
+    "pmid": "32665902",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2020."
+  },
+  {
+    "row_id": 220,
+    "drug_a": "Anti-PD-1 antibody (moderate dose)",
+    "drug_b": "Influenza vaccine",
+    "original_label": "Positive",
+    "pmid": "32956831",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: vaccine [2021; APP/PS1 mice (a model for Alzheimer's disease)]"
+  },
+  {
+    "row_id": 221,
+    "drug_a": "Resveratrol (Resv)",
+    "drug_b": "Exercise Training (ET) (non-pharmacological approach)",
+    "original_label": "Positive",
+    "pmid": "33020412",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: exercise [2020; 3xTg-AD mouse model of Alzheimer's disease]"
+  },
+  {
+    "row_id": 222,
+    "drug_a": "Boric Acid (BA)",
+    "drug_b": "Curcumin",
+    "original_label": "Positive",
+    "pmid": "33237490",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Curcumin (DB11672) only); 2021."
+  },
+  {
+    "row_id": 223,
+    "drug_a": "Lycopene (LYCO)",
+    "drug_b": "Human Amniotic Epithelial Cells (HAECs)",
+    "original_label": "Positive",
+    "pmid": "33249184",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2021."
+  },
+  {
+    "row_id": 224,
+    "drug_a": "Selegiline (SEL)",
+    "drug_b": "Electroacupuncture (EA)",
+    "original_label": "Positive",
+    "pmid": "33362561",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: electroacupuncture [2020; 5XFAD]"
+  },
+  {
+    "row_id": 225,
+    "drug_a": "Melatonin (MEL)",
+    "drug_b": "Resveratrol (RES)",
+    "original_label": "Positive",
+    "pmid": "33417994",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2021; Sporadic AD model induced with AlCl3 and d-galactose]"
+  },
+  {
+    "row_id": 226,
+    "drug_a": "Valproic Acid (VPA)",
+    "drug_b": "17β-estradiol (E2) and Liquiritigenin (LG)",
+    "original_label": "Positive",
+    "pmid": "33642397",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-agent ('and'/'or'/';')) [2021; APP/PS1]"
+  },
+  {
+    "row_id": 227,
+    "drug_a": "Oxyresveratrol (OxyR)",
+    "drug_b": "Chloroquine (CQ), 3-Methyladenine (3-MA), Rapamycin, Compound C, and other autophagy-related compounds",
+    "original_label": "Positive",
+    "pmid": "33800526",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-agent ('and'/'or'/';')) [2021; Mouse cortical astrocytes (in vitro model)]"
+  },
+  {
+    "row_id": 228,
+    "drug_a": "Dieckol",
+    "drug_b": "LY294002 (specific phosphatidylinositol 3-kinase inhibitor)",
+    "original_label": "Positive",
+    "pmid": "33804171",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: LY294002 [2021; Swedish mutant APP overexpressed N2a (SweAPP N2a) cells (in vitro model)]"
+  },
+  {
+    "row_id": 229,
+    "drug_a": "Dizocilpine (MK-801)",
+    "drug_b": "Midazolam",
+    "original_label": "Negative",
+    "pmid": "33809889",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: MK-801/Dizocilpine [2021; Wistar rats treated with Trimethyltin (TMT)]"
+  },
+  {
+    "row_id": 230,
+    "drug_a": "Hydroxyurea",
+    "drug_b": "DHA (Docosahexaenoic Acid)",
+    "original_label": "Positive",
+    "pmid": "33972461",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01005 + DB03756); 2021, APP/PS1 mice."
+  },
+  {
+    "row_id": 231,
+    "drug_a": "Roflumilast (ROF)",
+    "drug_b": "H89 (PKA inhibitor)",
+    "original_label": "Negative",
+    "pmid": "34051306",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": true,
+    "reviewer_note": "AD-inducer/toxin/blocker: H89 [2021; Mice with central streptozotocin (STZ) administration]"
+  },
+  {
+    "row_id": 232,
+    "drug_a": "07/2a mAb (Fc-competent anti-pGlu3 Aβ monoclonal antibody)",
+    "drug_b": "Focused ultrasound (FUS) with microbubbles (used as a method to enhance drug delivery rather than a drug itself)",
+    "original_label": "Positive",
+    "pmid": "34186148",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: ultrasound [2021; APP/PS1dE9 mice]"
+  },
+  {
+    "row_id": 233,
+    "drug_a": "Memantine (MEM)",
+    "drug_b": "Doxorubicin (DOX)",
+    "original_label": "Positive",
+    "pmid": "34284542",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": true,
+    "reviewer_note": "AD-inducer/toxin/blocker: Doxorubicin [2021; Adult male Sprague-Dawley rats]"
+  },
+  {
+    "row_id": 234,
+    "drug_a": "8C10 (monoclonal antibody specific for mCRP)",
+    "drug_b": "TPPU (anti-inflammatory agent, soluble epoxide hydrolase enzyme inhibitor)",
+    "original_label": "Positive",
+    "pmid": "34356892",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Flagged during multi-entity regex audit (false_positive_descriptor_comma) [2021; Mice (specific strain not mentioned)]"
+  },
+  {
+    "row_id": 235,
+    "drug_a": "Phosphatidic acid (PA)",
+    "drug_b": "Pep63 (neuroprotective peptide)",
+    "original_label": "Positive",
+    "pmid": "34548476",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2021."
+  },
+  {
+    "row_id": 236,
+    "drug_a": "Gemfibrozil (GFB)",
+    "drug_b": "Retinoic Acid (RA)",
+    "original_label": "Positive",
+    "pmid": "34699252",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01241 + DB00755); 2021, 5XFAD mice."
+  },
+  {
+    "row_id": 237,
+    "drug_a": "Varoglutamstat (PQ912)",
+    "drug_b": "m6 (pGlu3-Aβ-specific antibody)",
+    "original_label": "Positive",
+    "pmid": "34769222",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2021."
+  },
+  {
+    "row_id": 238,
+    "drug_a": "β-asarone",
+    "drug_b": "Icariin (ICA)",
+    "original_label": "Positive",
+    "pmid": "34887998",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2021."
+  },
+  {
+    "row_id": 239,
+    "drug_a": "Piracetam",
+    "drug_b": "Caffeine",
+    "original_label": "Positive",
+    "pmid": "34909678",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB09210 + DB00201); 2021, Rats (scopolamine-induced amnesia model)."
+  },
+  {
+    "row_id": 240,
+    "drug_a": "Rifampicin",
+    "drug_b": "Resveratrol",
+    "original_label": "Positive",
+    "pmid": "34966254",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB01045 + DB02709); 2021, APP-, tau-, and α-synuclein-transgenic mice."
+  },
+  {
+    "row_id": 241,
+    "drug_a": "NP106 (anti-Aβ antibody)",
+    "drug_b": "TML-6 (curcumin analog)",
+    "original_label": "Positive",
+    "pmid": "35008983",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2022."
+  },
+  {
+    "row_id": 242,
+    "drug_a": "RR-11a (AEP inhibitor)",
+    "drug_b": "Ultrasound-responsive nanobubbles (NBs) modified with peptides (RGD and AAN)",
+    "original_label": "Positive",
+    "pmid": "35045359",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: ultrasound [2022; APP/PS1 mice]"
+  },
+  {
+    "row_id": 243,
+    "drug_a": "Rapamycin (rapa)",
+    "drug_b": "Vorinostat (vori)",
+    "original_label": "Positive",
+    "pmid": "35064868",
+    "audit_status": "Duplicate",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Normalized duplicate pair (x2) [2022; Rats (high fat diet-induced insulin resistance with intracerebroventricular Aβ1-42 administration)]"
+  },
+  {
+    "row_id": 244,
+    "drug_a": "Gastrodin (GAS)",
+    "drug_b": "Focused ultrasound (FUS) for BBB opening",
+    "original_label": "Positive",
+    "pmid": "35069727",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: ultrasound [2022; AD-like mouse model induced by unilateral intracerebroventricular (ICV) injection of Aβ1-42]"
+  },
+  {
+    "row_id": 245,
+    "drug_a": "Nateglinide and Insulin (NA/INS PDC)",
+    "drug_b": "Vitamin E Succinate and Insulin (VES/INS PDC)",
+    "original_label": "Positive",
+    "pmid": "35093435",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-agent ('and'/'or'/';'); multi-agent ('and'/'or'/';')) [2022; Mice]"
+  },
+  {
+    "row_id": 246,
+    "drug_a": "10-Hydroxydecanoic acid (10-HDAA)",
+    "drug_b": "Aspirin",
+    "original_label": "Positive",
+    "pmid": "35142767",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Acetylsalicylic acid (DB00945) only); 2022."
+  },
+  {
+    "row_id": 247,
+    "drug_a": "Bromelain (Brm)",
+    "drug_b": "Donepezil (Dnpz)",
+    "original_label": "Positive",
+    "pmid": "35219781",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2022."
+  },
+  {
+    "row_id": 248,
+    "drug_a": "Membrane-free stem cell extract (MFSCE)",
+    "drug_b": "Pyridoxal 5'-phosphate (PLP)",
+    "original_label": "Positive",
+    "pmid": "35326251",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Biologic/vaccine/cell therapy: cell_therapy [2022; Aβ25-35-injected ICR mice]"
+  },
+  {
+    "row_id": 249,
+    "drug_a": "Mdivi-1 (mitochondrial fission inhibitor)",
+    "drug_b": "M1 (mitochondrial fusion promoter)",
+    "original_label": "Positive",
+    "pmid": "35514149",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2022."
+  },
+  {
+    "row_id": 250,
+    "drug_a": "Rapamycin",
+    "drug_b": "Trehalose",
+    "original_label": "Positive",
+    "pmid": "35609863",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Sirolimus (DB00877) only); 2022."
+  },
+  {
+    "row_id": 251,
+    "drug_a": "Boron",
+    "drug_b": "Taurine",
+    "original_label": "Positive",
+    "pmid": "35618890",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Taurine (DB01956) only); 2023."
+  },
+  {
+    "row_id": 252,
+    "drug_a": "BACE1 siRNA",
+    "drug_b": "Rapamycin",
+    "original_label": "Positive",
+    "pmid": "35771092",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: genetic_ko_oe [2022; Transgenic AD mice]"
+  },
+  {
+    "row_id": 253,
+    "drug_a": "JWH 133 (CB2 receptor agonist)",
+    "drug_b": "Nicotine",
+    "original_label": "Positive",
+    "pmid": "35807499",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Nicotine (DB00184) only); 2022."
+  },
+  {
+    "row_id": 254,
+    "drug_a": "AM 630 (CB2 receptor antagonist)",
+    "drug_b": "Nicotine",
+    "original_label": "Positive",
+    "pmid": "35807499",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: AM630 [2022; Mice]"
+  },
+  {
+    "row_id": 255,
+    "drug_a": "Rotenone",
+    "drug_b": "Quercetin",
+    "original_label": "Positive",
+    "pmid": "35822592",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "AD-inducer/toxin/blocker: Rotenone [2022; Mice]"
+  },
+  {
+    "row_id": 256,
+    "drug_a": "TPPU (soluble epoxide hydrolase inhibitor)",
+    "drug_b": "6-chlorotacrine or Rivastigmine (acetylcholinesterase inhibitors)",
+    "original_label": "Positive",
+    "pmid": "35893732",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-agent ('and'/'or'/';')) [2022; Senescence-Accelerated Mouse Prone 8 (SAMP8) and 5XFAD]"
+  },
+  {
+    "row_id": 257,
+    "drug_a": "Resveratrol",
+    "drug_b": "Environmental Enrichment (EE)",
+    "original_label": "Positive",
+    "pmid": "35947851",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: behavioral_enrichment [2022; Male mice using an aluminium chloride (AlCl3) model of Alzheimer's disease]"
+  },
+  {
+    "row_id": 258,
+    "drug_a": "Urolithin A",
+    "drug_b": "Green Tea Extract (EGCG)",
+    "original_label": "Positive",
+    "pmid": "36078067",
+    "audit_status": "Retracted",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Retracted PubMed publication [2022; Humanized Homozygous Amyloid Beta Knockin (hAbKI) Mice]"
+  },
+  {
+    "row_id": 259,
+    "drug_a": "Bergenin",
+    "drug_b": "Bisphenol A diglycidyl ether (BADGE)",
+    "original_label": "Positive",
+    "pmid": "36249784",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2022."
+  },
+  {
+    "row_id": 260,
+    "drug_a": "Donepezil (DON)",
+    "drug_b": "Environmental Enrichment (EE)",
+    "original_label": "Positive",
+    "pmid": "36438603",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: behavioral_enrichment [2022; Amyloid-beta-induced Alzheimer's disease rats]"
+  },
+  {
+    "row_id": 261,
+    "drug_a": "Methylene Blue (MB)",
+    "drug_b": "Magnetic Resonance-guided Focused Ultrasound (MRgFUS) as a delivery system",
+    "original_label": "Positive",
+    "pmid": "36551947",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: ultrasound [2022; APP/PS1 mice]"
+  },
+  {
+    "row_id": 262,
+    "drug_a": "H102 (β-sheet breaker targeting Aβ)",
+    "drug_b": "NAP (microtubule stabilizer targeting p-tau)",
+    "original_label": "Positive",
+    "pmid": "36738970",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2023."
+  },
+  {
+    "row_id": 263,
+    "drug_a": "Curcumin (CUR)",
+    "drug_b": "Ginkgo biloba extract (GBE)",
+    "original_label": "Positive",
+    "pmid": "36856916",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Curcumin (DB11672) only); 2023."
+  },
+  {
+    "row_id": 264,
+    "drug_a": "Augmentin",
+    "drug_b": "Memantine",
+    "original_label": "Positive",
+    "pmid": "36969860",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Memantine (DB01043) only); 2023."
+  },
+  {
+    "row_id": 265,
+    "drug_a": "RGFP966 (HDAC3 inhibitor)",
+    "drug_b": "Cranial Radiotherapy (RT)",
+    "original_label": "Positive",
+    "pmid": "37171575",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-drug intervention: radiotherapy [2023; 3xTg-AD mice]"
+  },
+  {
+    "row_id": 266,
+    "drug_a": "Citric Acid (CA)",
+    "drug_b": "Vitamin C (V_C) and Gallic Acid (GA)",
+    "original_label": "Positive",
+    "pmid": "37227128",
+    "audit_status": "Non-Drug/Toxin",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Multi-agent bundle cell (multi-agent ('and'/'or'/';')) [2023; Senescence-Accelerated Mouse Prone 8 (SAMP8)]"
+  },
+  {
+    "row_id": 267,
+    "drug_a": "Chalcone derivatives",
+    "drug_b": "Quinine (used as the standard treatment for comparison in the study)",
+    "original_label": "Positive",
+    "pmid": "37405268",
+    "audit_status": "Non-AD",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-AD model (Mice induced with cerebral malaria (CM)) [2023; Mice induced with cerebral malaria (CM)]"
+  },
+  {
+    "row_id": 268,
+    "drug_a": "Lactobacillus rhamnosus GG (LGG®)",
+    "drug_b": "Bifidobacterium BB-12 (BB-12®)",
+    "original_label": "Positive",
+    "pmid": "37462697",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2023."
+  },
+  {
+    "row_id": 269,
+    "drug_a": "Metformin",
+    "drug_b": "Vitamin E",
+    "original_label": "Positive",
+    "pmid": "37760893",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB00331 + DB00163); 2023, Rats treated with Aluminium Chloride (AlCl3) to induce neuroinflammation and cardiometabolic disturbances."
+  },
+  {
+    "row_id": 270,
+    "drug_a": "Glutathione (GSH)",
+    "drug_b": "Citrate",
+    "original_label": "Positive",
+    "pmid": "37798515",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Glutathione (DB00143) only); 2024."
+  },
+  {
+    "row_id": 271,
+    "drug_a": "Boswellia papyrifera",
+    "drug_b": "Syzygium aromaticum",
+    "original_label": "Positive",
+    "pmid": "37851769",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2023."
+  },
+  {
+    "row_id": 272,
+    "drug_a": "LOXBlock-1 (12/15 lipoxygenase inhibitor)",
+    "drug_b": "Zinc sulfate (ZnSO4)",
+    "original_label": "Positive",
+    "pmid": "37872362",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Zinc sulfate (DB09322) only); 2024."
+  },
+  {
+    "row_id": 273,
+    "drug_a": "Nanocurcumin (NCMN)",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "37918555",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2024."
+  },
+  {
+    "row_id": 274,
+    "drug_a": "Macrophage membrane (MM)",
+    "drug_b": "Molybdenum disulfide quantum dots (MoS₂ QDs)",
+    "original_label": "Positive",
+    "pmid": "37947289",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2024."
+  },
+  {
+    "row_id": 275,
+    "drug_a": "DPMT@PEI/miR-195",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "38048963",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Donepezil (DB00843) only); 2024."
+  },
+  {
+    "row_id": 276,
+    "drug_a": "Lutein-rich Chlorella",
+    "drug_b": "Ascidian extracts containing high levels of PlsEtn",
+    "original_label": "Positive",
+    "pmid": "38257270",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; neither entity matched in PrimeKG; 2024."
+  },
+  {
+    "row_id": 277,
+    "drug_a": "IRL-1620",
+    "drug_b": "Donepezil",
+    "original_label": "Positive",
+    "pmid": "38342181",
+    "audit_status": "Kept",
+    "mapped_in_primekg": true,
+    "reviewer_note": "Clean AD pair mapped to PrimeKG (DB06138 + DB00843); 2024, Wistar rats."
+  },
+  {
+    "row_id": 278,
+    "drug_a": "Diazoxide (DZ)",
+    "drug_b": "Dibenzoylmethane (DIB)",
+    "original_label": "Positive",
+    "pmid": "38355687",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Diazoxide (DB01119) only); 2024."
+  },
+  {
+    "row_id": 279,
+    "drug_a": "Rapamycin",
+    "drug_b": "Gypenoside XVII",
+    "original_label": "Positive",
+    "pmid": "38486986",
+    "audit_status": "Kept",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Clean AD pair; partial PrimeKG match (Sirolimus (DB00877) only); 2024."
+  },
+  {
+    "row_id": 280,
+    "drug_a": "7,8-Dihydroxyflavone",
+    "drug_b": "Peptide disrupting the binding of TrkB 1-486 with PPAR-δ",
+    "original_label": "Positive",
+    "pmid": "38555992",
+    "audit_status": "Non-AD",
+    "mapped_in_primekg": false,
+    "reviewer_note": "Non-AD model (Mice) [2024; Mice]"
+  }
+]

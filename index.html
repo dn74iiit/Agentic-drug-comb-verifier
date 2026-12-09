@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KG-Verified Multi-Agent Drug Combination Ranker</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --blue: #0284c7;
+      --blue-bg: #f0f9ff;
+      --blue-border: #bae6fd;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --red: #e11d48;
+      --red-bg: #fff1f2;
+      --red-border: #fecdd3;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 18px 20px 48px; }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--subtle); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #f1f5f9; }
+    .tab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+    .card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); }
+    .kpi-value { font-family: var(--mono); font-size: 26px; font-weight: 800; margin: 4px 0; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .b-green { background: var(--green-bg); color: #065f46; border-color: var(--green-border); }
+    .b-red { background: var(--red-bg); color: #9f1239; border-color: var(--red-border); }
+    .b-amber { background: var(--amber-bg); color: #92400e; border-color: var(--amber-border); }
+    .b-blue { background: var(--blue-bg); color: #075985; border-color: var(--blue-border); }
+    .b-purple { background: var(--purple-bg); color: #5b21b6; border-color: var(--purple-border); }
+    .b-slate { background: #f1f5f9; color: #334155; border-color: var(--border-strong); }
+
+    /* Live Groq Panel */
+    .live-card {
+      border: 2px solid var(--blue-border);
+      background: linear-gradient(180deg, #f8fcff 0%, #ffffff 100%);
+    }
+    .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 170px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+      font-family: var(--sans);
+    }
+    input.mono { font-family: var(--mono); font-size: 12.5px; }
+    input:focus, select:focus { outline: 2px solid rgba(2, 132, 199, 0.25); border-color: var(--blue); }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #0369a1; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+    .pill-link {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .pill-link:hover { border-color: var(--blue); color: var(--blue); }
+
+    .status-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: none;
+    }
+    .status-box.show { display: block; }
+    .status-box.err { background: var(--red-bg); border-color: var(--red-border); color: #9f1239; }
+    .status-box.ok { background: var(--green-bg); border-color: var(--green-border); color: #065f46; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th {
+      background: #f8fafc;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td { padding: 9px 11px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr.pair-row { cursor: pointer; transition: background 0.1s; }
+    tr.pair-row:hover { background: #f8fafc; }
+    tr.pair-row.selected { background: #eff6ff; }
+    .mono { font-family: var(--mono); }
+    .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+
+    .alert-ddi {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #78350f;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .claim-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .claim-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .claim-triple { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+    .claim-ev { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-strong); }
+
+    .verdict-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+    }
+    .verdict-box.kg { border: 2px solid var(--blue-border); background: #f0f9ff66; }
+    .bar-bg { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 6px 0 8px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .svg-wrap { border: 1px solid var(--border); border-radius: 10px; background: #fff; overflow: hidden; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Agentic Drug-Combination Ranker + PrimeKG Verification</h1>
+        <p class="subtitle">
+          Disease-Agnostic 4-Agent Pipeline (Advocate &amp; Skeptic: <span class="mono">openai/gpt-oss-20b</span> · Judge: <span class="mono">openai/gpt-oss-120b</span> · Verifier: PrimeKG)
+        </p>
+      </div>
+      <div class="tabs" id="diseaseTabs" aria-label="Disease Tabs"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Fallback loader if opened via file:// or missing results.json -->
+    <section id="loadErrorBanner" class="card hidden" style="border-color:#fecdd3;background:#fff1f2;">
+      <div class="card-title" style="color:#9f1239;">Unable to fetch ./results.json automatically</div>
+      <p class="card-sub" id="loadErrorMsg"></p>
+      <div class="form-row">
+        <div class="field" style="max-width:360px;">
+          <label for="manualResultsFile">Load local results.json manually:</label>
+          <input id="manualResultsFile" type="file" accept=".json" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Groq Mode Card -->
+    <section class="card live-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h2 class="card-title" style="margin:0;">Live Groq Mode (In-Browser 4-Agent Debate + PrimeKG Verification)</h2>
+          <p class="card-sub" style="margin:2px 0 0;">
+            Optional presentation mode: enter a Groq key (<span class="mono">gsk_...</span>, stored in <span class="mono">sessionStorage</span> only) and test any custom drug pair live.
+          </p>
+        </div>
+        <span class="badge b-blue" id="sessionKeyBadge">Key not set (Static ./results.json mode)</span>
+      </div>
+
+      <form id="liveForm" class="form-row">
+        <div class="field" style="min-width:220px;flex:1.3;">
+          <label for="groqKeyInput">Groq API Key (sessionStorage only)</label>
+          <div style="display:flex;gap:6px;">
+            <input id="groqKeyInput" type="password" class="mono" placeholder="gsk_..." autocomplete="off" />
+            <button type="button" class="btn btn-sm" id="toggleKeyBtn">Show</button>
+            <button type="button" class="btn btn-sm" id="clearKeyBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="field" style="min-width:165px;flex:0.9;">
+          <label for="liveDiseaseSelect">Target Disease</label>
+          <select id="liveDiseaseSelect">
+            <option value="Alzheimer's disease">Alzheimer's disease</option>
+            <option value="Parkinson's disease">Parkinson's disease</option>
+            <option value="Type 2 Diabetes">Type 2 Diabetes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="liveDrugA">Drug A</label>
+          <input id="liveDrugA" type="text" list="primekgDrugList" value="Memantine" placeholder="e.g. Memantine" required />
+        </div>
+
+        <div class="field">
+          <label for="liveDrugB">Drug B</label>
+          <input id="liveDrugB" type="text" list="primekgDrugList" value="Donepezil" placeholder="e.g. Donepezil" required />
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary" id="runLiveBtn">Run Live 4-Agent Debate</button>
+        </div>
+      </form>
+      <datalist id="primekgDrugList"></datalist>
+
+      <div class="quick-pills">
+        <span style="font-size:11.5px;color:var(--subtle);font-weight:600;">Quick Demos:</span>
+        <button type="button" class="pill-link" data-d="Alzheimer's disease" data-a="Memantine" data-b="Donepezil">AD: Memantine + Donepezil</button>
+        <button type="button" class="pill-link" data-d="Alzheimer's disease" data-a="Rivastigmine" data-b="Naproxen">AD: Rivastigmine + Naproxen</button>
+        <button type="button" class="pill-link" data-d="Parkinson's disease" data-a="Levodopa" data-b="Carbidopa">PD: Levodopa + Carbidopa</button>
+        <button type="button" class="pill-link" data-d="Parkinson's disease" data-a="Levodopa" data-b="Haloperidol">PD: Levodopa + Haloperidol (Contra)</button>
+        <button type="button" class="pill-link" data-d="Type 2 Diabetes" data-a="Metformin" data-b="Empagliflozin">T2D: Metformin + Empagliflozin</button>
+      </div>
+
+      <div id="liveStatus" class="status-box"></div>
+    </section>
+
+    <!-- Disease KPI Row -->
+    <section class="grid-4" id="kpiRow"></section>
+
+    <!-- 4-Arm CV Benchmark + Ranked Pairs -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 class="card-title" id="benchTitle">4-Arm 5-Fold Cross-Validation Benchmark</h2>
+          <p class="card-sub" id="benchSub"></p>
+        </div>
+        <span class="badge b-slate mono" id="llmRunStatusBadge">Loading...</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Evaluation Arm</th>
+              <th style="text-align:right;">Balanced Acc</th>
+              <th style="text-align:right;">MCC</th>
+              <th style="text-align:right;">AUROC</th>
+              <th style="text-align:right;">AUPRC</th>
+            </tr>
+          </thead>
+          <tbody id="benchBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" style="margin:0;">Ranked Drug Combinations</h2>
+          <p class="card-sub" style="margin:2px 0 0;">Click any row to inspect its PrimeKG subgraph, Advocate/Skeptic claims, and Judge verdicts.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input id="searchPairs" type="text" placeholder="Filter drug or pair ID..." style="width:200px;" />
+          <select id="filterPairs" style="width:165px;">
+            <option value="All">All Pairs</option>
+            <option value="Positive">Positive Only</option>
+            <option value="Negative">Negative Only</option>
+            <option value="DDI">DDI Flagged</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Pair</th>
+              <th>Ground Truth</th>
+              <th style="text-align:right;">z<sub>A</sub></th>
+              <th style="text-align:right;">z<sub>B</sub></th>
+              <th style="text-align:right;">s<sub>AB</sub></th>
+              <th style="text-align:right;">Path</th>
+              <th>DDI Flag</th>
+              <th>LLM-Only</th>
+              <th>LLM + KG</th>
+              <th style="text-align:right;">Score</th>
+            </tr>
+          </thead>
+          <tbody id="pairsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pair Inspector Panel -->
+    <section class="card" id="inspectorPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" id="inspTitle" style="margin:0;">Pair Inspector</h2>
+          <p class="card-sub" id="inspMeta" style="margin:2px 0 0;"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" id="inspBadges"></div>
+      </div>
+
+      <div id="inspDdiAlert" class="alert-ddi hidden"></div>
+
+      <!-- Network Subgraph + Metrics -->
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13px;">PrimeKG Shortest-Path Subgraph (<span class="mono">drug_protein</span> + <span class="mono">protein_protein</span> only)</strong>
+          <div style="display:flex;gap:12px;font-size:11.5px;color:var(--muted);">
+            <span>&#9679; <span style="color:#2563eb;font-weight:700;">Drug</span></span>
+            <span>&#9679; <span style="color:#9333ea;font-weight:700;">Target Protein</span></span>
+            <span>&#9679; <span style="color:#e11d48;font-weight:700;">Disease Gene</span></span>
+            <span class="mono">── drug_protein | - - protein_protein</span>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="subgraphSvg" viewBox="0 0 760 290" width="100%" height="auto" style="display:block;"></svg>
+        </div>
+      </div>
+
+      <!-- Debate Claims -->
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div>
+          <h3 style="font-size:13.5px;margin:0 0 8px;color:#065f46;">Agent 1 (Advocate) Claims</h3>
+          <div id="advClaims"></div>
+        </div>
+        <div>
+          <h3 style="font-size:13.5px;margin:0 0 8px;color:#9f1239;">Agent 2 (Skeptic) Claims</h3>
+          <div id="skpClaims"></div>
+        </div>
+      </div>
+
+      <!-- Judge Verdicts -->
+      <h3 style="font-size:13.5px;margin:0 0 8px;">Agent 4 (Judge) Comparison</h3>
+      <div class="grid-3" id="verdictsGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+    const MODEL_DEBATE = "openai/gpt-oss-20b";
+    const MODEL_JUDGE = "openai/gpt-oss-120b";
+    const SESSION_KEY_NAME = "groq_api_key";
+
+    let appData = null;
+    let activeDiseaseId = "alzheimers";
+    let selectedPairId = null;
+    let livePairsByDisease = {};
+    let lastGroqCallMs = 0;
+
+    // -------------------------------------------------------------------------
+    // Helpers
+    // -------------------------------------------------------------------------
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtNum(v, digits = 2) {
+      return typeof v === "number" && Number.isFinite(v) ? v.toFixed(digits) : "—";
+    }
+
+    function badgeHtml(label, cls) {
+      return `<span class="badge ${cls}">${esc(label)}</span>`;
+    }
+
+    function statusBadge(label) {
+      if (label === "Positive" || label === "Supported") return badgeHtml(label, "b-green");
+      if (label === "Negative" || label === "Contradicted") return badgeHtml(label, "b-red");
+      if (label === "Unverifiable") return badgeHtml(label, "b-amber");
+      return badgeHtml(label || "Pending", "b-slate");
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function setLiveStatus(msg, mode = "") {
+      const el = document.getElementById("liveStatus");
+      el.textContent = msg;
+      el.className = "status-box show" + (mode ? " " + mode : "");
+    }
+
+    // -------------------------------------------------------------------------
+    // SessionStorage Groq Key Management
+    // -------------------------------------------------------------------------
+    function updateKeyUI() {
+      const key = sessionStorage.getItem(SESSION_KEY_NAME) || "";
+      const input = document.getElementById("groqKeyInput");
+      const badge = document.getElementById("sessionKeyBadge");
+      if (input.value !== key) input.value = key;
+      if (key.trim()) {
+        badge.textContent = "Live Groq Key Active (sessionStorage)";
+        badge.className = "badge b-green";
+      } else {
+        badge.textContent = "Key not set (Static ./results.json mode)";
+        badge.className = "badge b-blue";
+      }
+    }
+
+    document.getElementById("groqKeyInput").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      if (val) sessionStorage.setItem(SESSION_KEY_NAME, val);
+      else sessionStorage.removeItem(SESSION_KEY_NAME);
+      updateKeyUI();
+    });
+
+    document.getElementById("toggleKeyBtn").addEventListener("click", () => {
+      const input = document.getElementById("groqKeyInput");
+      const btn = document.getElementById("toggleKeyBtn");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        input.type = "password";
+        btn.textContent = "Show";
+      }
+    });
+
+    document.getElementById("clearKeyBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY_NAME);
+      document.getElementById("groqKeyInput").value = "";
+      updateKeyUI();
+    });
+
+    document.querySelectorAll(".pill-link").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("liveDiseaseSelect").value = btn.dataset.d;
+        document.getElementById("liveDrugA").value = btn.dataset.a;
+        document.getElementById("liveDrugB").value = btn.dataset.b;
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Groq API Caller (4s Pacing + HTTP 429 retry-after)
+    // -------------------------------------------------------------------------
+    function extractJsonObj(text) {
+      if (!text) return null;
+      let s = text.trim();
+      const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fence) s = fence[1].trim();
+      try {
+        const parsed = JSON.parse(s);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+      } catch {}
+      const start = s.indexOf("{");
+      if (start === -1) return null;
+      let depth = 0, inStr = false, escChar = false;
+      for (let i = start; i < s.length; i++) {
+        const ch = s[i];
+        if (inStr) {
+          if (escChar) escChar = false;
+          else if (ch === "\\") escChar = true;
+          else if (ch === '"') inStr = false;
+        } else {
+          if (ch === '"') inStr = true;
+          else if (ch === "{") depth++;
+          else if (ch === "}") {
+            depth--;
+            if (depth === 0) {
+              try { return JSON.parse(s.slice(start, i + 1)); } catch { return null; }
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    async function callGroqJson(apiKey, model, sysPrompt, userPrompt, stepLabel, maxTokens = 550) {
+      const waitElapsed = Date.now() - lastGroqCallMs;
+      if (lastGroqCallMs > 0 && waitElapsed < 4000) {
+        const rem = 4000 - waitElapsed;
+        setLiveStatus(`${stepLabel} — pacing ${(rem / 1000).toFixed(1)}s for Groq 8k TPM limit...`);
+        await sleep(rem);
+      }
+
+      let useExtra = true;
+      for (let attempt = 1; attempt <= 6; attempt++) {
+        setLiveStatus(`${stepLabel} — calling ${model} (attempt ${attempt})...`);
+        const body = {
+          model,
+          messages: [
+            { role: "system", content: sysPrompt },
+            { role: "user", content: userPrompt },
+          ],
+          temperature: 0.0,
+          max_tokens: maxTokens,
+        };
+        if (useExtra) {
+          body.reasoning_effort = "low";
+          body.response_format = { type: "json_object" };
+        }
+
+        lastGroqCallMs = Date.now();
+        const res = await fetch(GROQ_URL, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+
+        if (res.status === 429) {
+          const retryHdr = res.headers.get("retry-after");
+          const waitSec = Math.max(parseFloat(retryHdr || "0") || 4 * Math.pow(2, attempt - 1), 4);
+          setLiveStatus(`Groq HTTP 429 rate-limit — retrying in ${waitSec.toFixed(1)}s (retry-after=${retryHdr || "none"})...`);
+          await sleep((waitSec + 0.4) * 1000);
+          continue;
+        }
+        if (res.status === 400 && useExtra) {
+          useExtra = false;
+          continue;
+        }
+        if (!res.ok) {
+          const txt = await res.text();
+          throw new Error(`Groq HTTP ${res.status}: ${txt.slice(0, 220)}`);
+        }
+
+        const data = await res.json();
+        const content = data?.choices?.[0]?.message?.content || "";
+        const parsed = extractJsonObj(content);
+        return parsed || { _raw: content };
+      }
+      throw new Error("Exhausted Groq API retries on HTTP 429.");
+    }
+
+    // -------------------------------------------------------------------------
+    // In-Browser Agent 3 Deterministic PrimeKG Verifier (using kg_index)
+    // -------------------------------------------------------------------------
+    function buildBrowserKgHelper(kgIndex) {
+      const ppiAdj = new Map();
+      const protUpperMap = new Map();
+      if (kgIndex) {
+        for (const [u, v] of kgIndex.ppi_edges || []) {
+          if (!ppiAdj.has(u)) ppiAdj.set(u, new Set());
+          if (!ppiAdj.has(v)) ppiAdj.set(v, new Set());
+          ppiAdj.get(u).add(v);
+          ppiAdj.get(v).add(u);
+          protUpperMap.set(u.toUpperCase(), u);
+          protUpperMap.set(v.toUpperCase(), v);
+        }
+        for (const prots of Object.values(kgIndex.drug_targets || {})) {
+          for (const p of Object.keys(prots)) {
+            protUpperMap.set(p.toUpperCase(), p);
+          }
+        }
+      }
+      return { ppiAdj, protUpperMap };
+    }
+
+    function resolveDrugBrowser(name, kgIndex) {
+      if (!kgIndex?.drug_names) return null;
+      const raw = String(name || "").trim().toLowerCase();
+      if (kgIndex.drug_names[raw]) return kgIndex.drug_names[raw];
+      const noPar = raw.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+      if (kgIndex.drug_names[noPar]) return kgIndex.drug_names[noPar];
+      return null;
+    }
+
+    function verifyClaimBrowser(claimId, triple, pairInfo, kgIndex, helper, diseaseGenesSet) {
+      const subj = String(triple.subject || "").trim();
+      const rel = String(triple.relation || "").trim();
+      const obj = String(triple.object || "").trim();
+      const relNorm = rel.toLowerCase().replace(/[\s-]+/g, "_");
+      const isNeg = /^(does_not_|not_|no_|lacks_|never_|fails_to_|unrelated_to)/.test(relNorm);
+
+      function resEntity(txt) {
+        const low = txt.toLowerCase();
+        if (pairInfo.id_a && (low === pairInfo.drug_a.toLowerCase() || low === pairInfo.name_a.toLowerCase())) {
+          return { kind: "drug", id: pairInfo.id_a, name: pairInfo.name_a };
+        }
+        if (pairInfo.id_b && (low === pairInfo.drug_b.toLowerCase() || low === pairInfo.name_b.toLowerCase())) {
+          return { kind: "drug", id: pairInfo.id_b, name: pairInfo.name_b };
+        }
+        const dm = resolveDrugBrowser(txt, kgIndex);
+        if (dm) return { kind: "drug", id: dm[0], name: dm[1] };
+
+        const up = txt.toUpperCase();
+        const parMatch = txt.match(/\(([^)]+)\)/);
+        const cands = [up, parMatch ? parMatch[1].trim().toUpperCase() : "", ...up.replace(/\([^)]*\)/g, " ").split(/[\s,/]+/)];
+        for (const c of cands) {
+          if (c && helper.protUpperMap.has(c)) {
+            const p = helper.protUpperMap.get(c);
+            return { kind: "protein", id: p, name: p };
+          }
+        }
+        return { kind: "unknown", id: txt, name: txt };
+      }
+
+      const eS = resEntity(subj);
+      const eO = resEntity(obj);
+
+      if (eS.kind === "drug" && eO.kind === "drug") {
+        return {
+          claim_id: claimId, subject: subj, relation: rel, object: obj,
+          kg_status: "Unverifiable",
+          kg_evidence: `Drug-drug claim (${eS.name}, ${rel}, ${eO.name}) excluded from PrimeKG verifier (DDI edges reserved solely for safety warnings).`,
+        };
+      }
+
+      if ((eS.kind === "drug" && eO.kind === "protein") || (eS.kind === "protein" && eO.kind === "drug")) {
+        const dEnt = eS.kind === "drug" ? eS : eO;
+        const pEnt = eS.kind === "protein" ? eS : eO;
+        const rels = kgIndex?.drug_targets?.[dEnt.id]?.[pEnt.name];
+        if (rels && rels.length) {
+          if (isNeg) {
+            return {
+              claim_id: claimId, subject: subj, relation: rel, object: obj,
+              kg_status: "Contradicted",
+              kg_evidence: `PrimeKG contradiction: claim asserts '${rel}' for ${dEnt.name} (${dEnt.id}) -> ${pEnt.name}, but drug_protein (${rels.join(", ")}) exists.`,
+            };
+          }
+          return {
+            claim_id: claimId, subject: subj, relation: rel, object: obj,
+            kg_status: "Supported",
+            kg_evidence: `PrimeKG edge: ${dEnt.name} (${dEnt.id}) -> drug_protein (${rels.join(", ")}) -> ${pEnt.name}.`,
+          };
+        }
+        return {
+          claim_id: claimId, subject: subj, relation: rel, object: obj,
+          kg_status: "Unverifiable",
+          kg_evidence: `No PrimeKG drug_protein edge between ${dEnt.name} (${dEnt.id}) and ${pEnt.name}.`,
+        };
+      }
+
+      if (eS.kind === "protein" && eO.kind === "protein") {
+        const hasEdge = helper.ppiAdj.get(eS.name)?.has(eO.name) || false;
+        if (hasEdge) {
+          if (isNeg) {
+            return {
+              claim_id: claimId, subject: subj, relation: rel, object: obj,
+              kg_status: "Contradicted",
+              kg_evidence: `PrimeKG contradiction: claim asserts '${rel}' between ${eS.name} and ${eO.name}, but protein_protein edge exists.`,
+            };
+          }
+          const modNote = diseaseGenesSet.has(eS.name.toUpperCase()) || diseaseGenesSet.has(eO.name.toUpperCase()) ? " (disease module gene)" : "";
+          return {
+            claim_id: claimId, subject: subj, relation: rel, object: obj,
+            kg_status: "Supported",
+            kg_evidence: `PrimeKG PPI edge: ${eS.name} -> protein_protein -> ${eO.name}${modNote}.`,
+          };
+        }
+        return {
+          claim_id: claimId, subject: subj, relation: rel, object: obj,
+          kg_status: "Unverifiable",
+          kg_evidence: `No direct PrimeKG protein_protein edge between ${eS.name} and ${eO.name} in browser KG index.`,
+        };
+      }
+
+      return {
+        claim_id: claimId, subject: subj, relation: rel, object: obj,
+        kg_status: "Unverifiable",
+        kg_evidence: `Entity unresolved in PrimeKG browser index (${subj}: ${eS.kind}, ${obj}: ${eO.kind}).`,
+      };
+    }
+
+    function buildLiveSubgraphAndDdi(drugA, drugB, idA, idB, kgIndex, helper, diseaseGenesSet) {
+      const nodes = [{ id: drugA, type: "drug" }, { id: drugB, type: "drug" }];
+      const nodeSet = new Set([drugA, drugB]);
+      const edges = [];
+
+      const addProtNode = (p) => {
+        if (!nodeSet.has(p)) {
+          nodeSet.add(p);
+          nodes.push({ id: p, type: diseaseGenesSet.has(p.toUpperCase()) ? "ad_gene" : "target" });
+        }
+      };
+
+      const targetsA = idA && kgIndex?.drug_targets?.[idA] ? Object.keys(kgIndex.drug_targets[idA]).slice(0, 3) : [];
+      const targetsB = idB && kgIndex?.drug_targets?.[idB] ? Object.keys(kgIndex.drug_targets[idB]).slice(0, 3) : [];
+
+      for (const t of targetsA) {
+        addProtNode(t);
+        edges.push({ source: drugA, target: t, relation: "drug_protein" });
+        const nbrs = [...(helper.ppiAdj.get(t) || [])].filter((n) => diseaseGenesSet.has(n.toUpperCase())).slice(0, 1);
+        for (const g of nbrs) {
+          addProtNode(g);
+          edges.push({ source: t, target: g, relation: "protein_protein" });
+        }
+      }
+      for (const t of targetsB) {
+        addProtNode(t);
+        edges.push({ source: drugB, target: t, relation: "drug_protein" });
+        const nbrs = [...(helper.ppiAdj.get(t) || [])].filter((n) => diseaseGenesSet.has(n.toUpperCase())).slice(0, 1);
+        for (const g of nbrs) {
+          addProtNode(g);
+          edges.push({ source: t, target: g, relation: "protein_protein" });
+        }
+      }
+
+      let hasDdi = false, ddiText = "";
+      if (idA && idB && kgIndex?.ddi_pairs) {
+        const key = idA <= idB ? `${idA}|${idB}` : `${idB}|${idA}`;
+        if (kgIndex.ddi_pairs[key]) {
+          hasDdi = true;
+          ddiText = `PrimeKG labels this DrugBank DDI as '${kgIndex.ddi_pairs[key]}'; excluded from verifier and flagged for safety review.`;
+        }
+      }
+
+      const ovA = targetsA.filter((t) => diseaseGenesSet.has(t.toUpperCase())).length;
+      const ovB = targetsB.filter((t) => diseaseGenesSet.has(t.toUpperCase())).length;
+      const sp = ovA > 0 || ovB > 0 ? 1 : edges.some((e) => e.relation === "protein_protein") ? 2 : 0;
+
+      return {
+        subgraph: { nodes, edges },
+        ddi_flag: { has_primekg_ddi_edge: hasDdi, warning_text: ddiText },
+        shortest_path_length: sp,
+        targetsCountA: idA && kgIndex?.drug_targets?.[idA] ? Object.keys(kgIndex.drug_targets[idA]).length : 0,
+        targetsCountB: idB && kgIndex?.drug_targets?.[idB] ? Object.keys(kgIndex.drug_targets[idB]).length : 0,
+      };
+    }
+
+    function normalizeVerdictBrowser(raw, fallbackText) {
+      const lblRaw = String(raw?.label || "Positive").trim().toLowerCase();
+      const label = lblRaw.startsWith("pos") ? "Positive" : "Negative";
+      let conf = parseFloat(raw?.confidence);
+      if (!Number.isFinite(conf)) conf = 0.65;
+      if (conf < 0.5) conf = Math.max(0.5, 1 - conf);
+      conf = Math.min(0.99, Math.max(0.5, conf));
+      return {
+        label,
+        confidence: Number(conf.toFixed(2)),
+        rationale: String(raw?.rationale || "").trim() || fallbackText,
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // Live Groq Form Handler
+    // -------------------------------------------------------------------------
+    document.getElementById("liveForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const apiKey = (document.getElementById("groqKeyInput").value || sessionStorage.getItem(SESSION_KEY_NAME) || "").trim();
+      if (!apiKey) {
+        setLiveStatus("Please enter a Groq API key (gsk_...) in the Live Groq Mode box first.", "err");
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY_NAME, apiKey);
+      updateKeyUI();
+
+      const diseaseName = document.getElementById("liveDiseaseSelect").value;
+      const drugA = document.getElementById("liveDrugA").value.trim();
+      const drugB = document.getElementById("liveDrugB").value.trim();
+      if (!drugA || !drugB) return;
+
+      const btn = document.getElementById("runLiveBtn");
+      btn.disabled = true;
+
+      try {
+        // Determine disease gene set from loaded results.json
+        const diseaseMap = { "Alzheimer's disease": "alzheimers", "Parkinson's disease": "parkinsons", "Type 2 Diabetes": "type2_diabetes" };
+        const dKey = diseaseMap[diseaseName] || activeDiseaseId || "alzheimers";
+        const kgIndex = appData?.kg_index || null;
+        const helper = buildBrowserKgHelper(kgIndex);
+        const diseaseGenesSet = new Set((kgIndex?.disease_genes?.[dKey] || []).map((g) => g.toUpperCase()));
+
+        const mA = resolveDrugBrowser(drugA, kgIndex);
+        const mB = resolveDrugBrowser(drugB, kgIndex);
+        const pairInfo = {
+          drug_a: drugA, drug_b: drugB,
+          id_a: mA ? mA[0] : null, name_a: mA ? mA[1] : drugA,
+          id_b: mB ? mB[0] : null, name_b: mB ? mB[1] : drugB,
+        };
+
+        // Step 1: Agent 1 (Advocate - gpt-oss-20b)
+        const advRes = await callGroqJson(
+          apiKey, MODEL_DEBATE,
+          `Agent 1 (Advocate) pharmacologist. Argue why ${drugA} + ${drugB} may treat ${diseaseName} using drug names and HGNC gene symbols. JSON only.`,
+          `Give 2-3 mechanistic triples (drug->gene or gene->gene) supporting ${drugA} + ${drugB} in ${diseaseName}. No drug-drug triples. JSON: {"summary":"<=2 sentences","claims":[{"subject":"...","relation":"inhibits|activates|targets|interacts_with","object":"HGNC_GENE"}]}`,
+          "Step 1/4: Agent 1 (Advocate)"
+        );
+        const advSum = advRes.summary || advRes.argument_summary || `Synergistic mechanism proposed for ${drugA} + ${drugB}.`;
+        const advRawClaims = Array.isArray(advRes.claims) && advRes.claims.length
+          ? advRes.claims.slice(0, 3)
+          : [{ subject: drugA, relation: "targets", object: drugB }];
+
+        // Step 2: Agent 2 (Skeptic - gpt-oss-20b)
+        const skpRes = await callGroqJson(
+          apiKey, MODEL_DEBATE,
+          `Agent 2 (Skeptic) pharmacologist. Challenge why ${drugA} + ${drugB} may fail in ${diseaseName} using drug names and HGNC symbols. JSON only.`,
+          `Give 2-3 critical triples challenging ${drugA} + ${drugB} in ${diseaseName}. Allowed: inhibits, activates, targets, interacts_with, does_not_target, does_not_interact_with. JSON: {"summary":"<=2 sentences","claims":[{"subject":"...","relation":"...","object":"..."}]}`,
+          "Step 2/4: Agent 2 (Skeptic)"
+        );
+        const skpSum = skpRes.summary || skpRes.argument_summary || `Potential redundancy or toxicity limits for ${drugA} + ${drugB}.`;
+        const skpRawClaims = Array.isArray(skpRes.claims) && skpRes.claims.length
+          ? skpRes.claims.slice(0, 3)
+          : [{ subject: drugB, relation: "does_not_target", object: "APP" }];
+
+        // Step 3: Agent 3 Deterministic PrimeKG Verifier in Browser
+        setLiveStatus("Step 3/4: Running deterministic Agent 3 PrimeKG verification...");
+        let cid = 1;
+        const advVerified = advRawClaims.map((c) => verifyClaimBrowser(`LIVE_C${cid++}`, c, pairInfo, kgIndex, helper, diseaseGenesSet));
+        const skpVerified = skpRawClaims.map((c) => verifyClaimBrowser(`LIVE_C${cid++}`, c, pairInfo, kgIndex, helper, diseaseGenesSet));
+
+        const kgGraphInfo = buildLiveSubgraphAndDdi(
+          drugA, drugB, pairInfo.id_a, pairInfo.id_b, kgIndex, helper, diseaseGenesSet
+        );
+
+        // Reuse precomputed z-scores if this exact pair exists in results.json
+        const existingPair = (appData?.diseases?.[dKey]?.pairs || []).find(
+          (p) =>
+            (p.drug_a.toLowerCase() === drugA.toLowerCase() && p.drug_b.toLowerCase() === drugB.toLowerCase()) ||
+            (p.drug_a.toLowerCase() === drugB.toLowerCase() && p.drug_b.toLowerCase() === drugA.toLowerCase())
+        );
+
+        const netMetrics = existingPair
+          ? existingPair.network_metrics
+          : {
+              proximity_z_a: 0.0,
+              proximity_z_b: 0.0,
+              separation_sab: 0.0,
+              shortest_path_length: kgGraphInfo.shortest_path_length,
+            };
+
+        // Step 4a: Agent 4 Judge LLM-Only (gpt-oss-120b)
+        const advShort = advRawClaims.map((c) => `(${c.subject},${c.relation},${c.object})`).join("; ");
+        const skpShort = skpRawClaims.map((c) => `(${c.subject},${c.relation},${c.object})`).join("; ");
+        const judgeOnlyRaw = await callGroqJson(
+          apiKey, MODEL_JUDGE,
+          `Agent 4 (Judge) for ${diseaseName}. Predict Positive or Negative efficacy from debate ONLY. Confidence 0.50-0.99. JSON only.`,
+          `Pair: ${drugA} + ${drugB}\nAdvocate: ${String(advSum).slice(0, 140)} | ${advShort}\nSkeptic: ${String(skpSum).slice(0, 140)} | ${skpShort}\nJSON: {"label":"Positive|Negative","confidence":0.50-0.99,"rationale":"<=2 sentences"}`,
+          "Step 4a/4: Agent 4 Judge (LLM-Only)",
+          480
+        );
+        const verdictOnly = normalizeVerdictBrowser(judgeOnlyRaw, `Live debate verdict for ${drugA} + ${drugB}.`);
+
+        // Step 4b: Agent 4 Judge LLM + KG Verified (gpt-oss-120b)
+        const advTagShort = advVerified.map((c) => `[${c.kg_status}] (${c.subject},${c.relation},${c.object})`).join("; ");
+        const skpTagShort = skpVerified.map((c) => `[${c.kg_status}] (${c.subject},${c.relation},${c.object})`).join("; ");
+        const ddiStr = kgGraphInfo.ddi_flag.has_primekg_ddi_edge ? "FLAGGED(safety warning)" : "None";
+        const kgNote = existingPair
+          ? `zA=${netMetrics.proximity_z_a.toFixed(2)}, zB=${netMetrics.proximity_z_b.toFixed(2)}, sAB=${netMetrics.separation_sab.toFixed(2)}, path=${netMetrics.shortest_path_length}`
+          : `PrimeKG targets A=${kgGraphInfo.targetsCountA}, B=${kgGraphInfo.targetsCountB}, path=${netMetrics.shortest_path_length} (null z-score precomputed in Colab)`;
+
+        const judgeKgRaw = await callGroqJson(
+          apiKey, MODEL_JUDGE,
+          `Agent 4 (KG Judge) for ${diseaseName}. Weigh debate + PrimeKG tags + network stats + DDI safety flag. JSON only.`,
+          `Pair: ${drugA} + ${drugB}\nAdvocate: ${advTagShort}\nSkeptic: ${skpTagShort}\nKG: ${kgNote}, DDI=${ddiStr}\nJSON: {"label":"Positive|Negative","confidence":0.50-0.99,"rationale":"<=2 sentences citing KG"}`,
+          "Step 4b/4: Agent 4 Judge (LLM + KG Verified)",
+          520
+        );
+        const verdictKg = normalizeVerdictBrowser(judgeKgRaw, `Live KG-verified verdict for ${drugA} + ${drugB}.`);
+
+        const allVerified = [...advVerified, ...skpVerified];
+        const supRatio = allVerified.filter((c) => c.kg_status === "Supported").length / Math.max(1, allVerified.length);
+        const kgProb = verdictKg.label === "Positive" ? verdictKg.confidence : 1 - verdictKg.confidence;
+        const liveScore = Number((0.7 * kgProb + 0.3 * supRatio).toFixed(4));
+
+        const newPairObj = {
+          pair_id: `LIVE_${Date.now().toString().slice(-4)}`,
+          drug_a: drugA,
+          drug_b: drugB,
+          ground_truth: existingPair ? existingPair.ground_truth : "Live Query",
+          pmid: existingPair ? existingPair.pmid : "",
+          pair_source: "Live Browser Groq Debate",
+          is_live: true,
+          ddi_flag: kgGraphInfo.ddi_flag,
+          network_metrics: netMetrics,
+          subgraph: existingPair ? existingPair.subgraph : kgGraphInfo.subgraph,
+          advocate_claims: advVerified,
+          skeptic_claims: skpVerified,
+          verdicts: { llm_only: verdictOnly, llm_kg_verified: verdictKg },
+          ranker_score: liveScore,
+        };
+
+        if (!livePairsByDisease[dKey]) livePairsByDisease[dKey] = [];
+        livePairsByDisease[dKey].unshift(newPairObj);
+        activeDiseaseId = dKey;
+        selectedPairId = newPairObj.pair_id;
+        renderAll();
+        setLiveStatus(`Completed live 4-agent debate for ${drugA} + ${drugB} (${diseaseName})! Inspecting result below.`, "ok");
+      } catch (err) {
+        setLiveStatus(`Live Groq run failed: ${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // Rendering Functions
+    // -------------------------------------------------------------------------
+    function getCombinedPairs(diseaseId) {
+      const base = appData?.diseases?.[diseaseId]?.pairs || [];
+      const live = livePairsByDisease[diseaseId] || [];
+      return [...live, ...base];
+    }
+
+    function renderSubgraph(subgraph, drugA, drugB) {
+      const svg = document.getElementById("subgraphSvg");
+      const nodes = subgraph?.nodes || [];
+      const edges = subgraph?.edges || [];
+      if (!nodes.length) {
+        svg.innerHTML = `<text x="380" y="145" text-anchor="middle" fill="#64748b" font-size="13">No PrimeKG drug_protein / protein_protein edges found for this pair.</text>`;
+        return;
+      }
+
+      const W = 760, H = 290;
+      const pos = {};
+      const drugs = nodes.filter((n) => n.type === "drug");
+      const targets = nodes.filter((n) => n.type === "target");
+      const dGenes = nodes.filter((n) => n.type === "ad_gene");
+
+      const dA = drugs.find((d) => d.id.toLowerCase() === drugA.toLowerCase()) || drugs[0];
+      const dB = drugs.find((d) => d.id.toLowerCase() === drugB.toLowerCase() && d.id !== dA?.id) || drugs.find((d) => d.id !== dA?.id);
+      if (dA) pos[dA.id] = { x: 90, y: H / 2 };
+      if (dB) pos[dB.id] = { x: W - 90, y: H / 2 };
+
+      const adj = new Map();
+      edges.forEach((e) => {
+        if (!adj.has(e.source)) adj.set(e.source, new Set());
+        if (!adj.has(e.target)) adj.set(e.target, new Set());
+        adj.get(e.source).add(e.target);
+        adj.get(e.target).add(e.source);
+      });
+
+      const leftT = [], rightT = [], midT = [];
+      targets.forEach((t) => {
+        const nbrs = adj.get(t.id) || new Set();
+        const hitA = dA && nbrs.has(dA.id);
+        const hitB = dB && nbrs.has(dB.id);
+        if (hitA && hitB) midT.push(t);
+        else if (hitB) rightT.push(t);
+        else leftT.push(t);
+      });
+
+      const placeCol = (list, x, y0, y1) => {
+        if (!list.length) return;
+        if (list.length === 1) { pos[list[0].id] = { x, y: (y0 + y1) / 2 }; return; }
+        const step = (y1 - y0) / (list.length - 1);
+        list.forEach((n, i) => { pos[n.id] = { x, y: y0 + i * step }; });
+      };
+
+      placeCol(leftT, 240, 52, H - 52);
+      placeCol(rightT, W - 240, 52, H - 52);
+      if (midT.length && dGenes.length) {
+        placeCol(midT, W / 2, 46, 120);
+        placeCol(dGenes, W / 2, 160, H - 44);
+      } else {
+        placeCol(midT, W / 2, 52, H - 52);
+        placeCol(dGenes, W / 2, 52, H - 52);
+      }
+
+      const styles = {
+        drug: { fill: "#eff6ff", stroke: "#2563eb", text: "#1e3a8a" },
+        target: { fill: "#faf5ff", stroke: "#9333ea", text: "#581c87" },
+        ad_gene: { fill: "#fff1f2", stroke: "#e11d48", text: "#881337" },
+      };
+
+      let out = `<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L8 5 L0 8.5 z" fill="#94a3b8"/></marker></defs>`;
+
+      edges.forEach((e) => {
+        const s = pos[e.source], t = pos[e.target];
+        if (!s || !t) return;
+        const dx = t.x - s.x, dy = t.y - s.y, dist = Math.hypot(dx, dy) || 1, pad = 26;
+        const x1 = s.x + (dx / dist) * pad, y1 = s.y + (dy / dist) * pad;
+        const x2 = t.x - (dx / dist) * pad, y2 = t.y - (dy / dist) * pad;
+        const dash = e.relation === "protein_protein" ? `stroke-dasharray="5 4"` : "";
+        out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="1.8" ${dash} marker-end="url(#arr)"><title>${esc(e.source)} --[${esc(e.relation)}]--> ${esc(e.target)}</title></line>`;
+      });
+
+      nodes.forEach((n) => {
+        const p = pos[n.id] || { x: W / 2, y: H / 2 };
+        const st = styles[n.type] || styles.target;
+        const label = n.id.length > 15 ? n.id.slice(0, 14) + "…" : n.id;
+        const w = Math.max(76, Math.min(144, label.length * 8 + 24));
+        out += `<g transform="translate(${p.x},${p.y})"><rect x="${-w / 2}" y="-17" width="${w}" height="34" rx="17" fill="${st.fill}" stroke="${st.stroke}" stroke-width="2"/><text text-anchor="middle" y="4" fill="${st.text}" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">${esc(label)}</text><title>${esc(n.id)} (${esc(n.type)})</title></g>`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    function renderInspector(pair) {
+      if (!pair) {
+        document.getElementById("inspTitle").textContent = "No pairs match filter";
+        return;
+      }
+      document.getElementById("inspTitle").textContent = `${pair.pair_id}: ${pair.drug_a} + ${pair.drug_b}`;
+      document.getElementById("inspMeta").textContent = `${pair.pair_source || ""}${pair.pmid ? " · PMID " + pair.pmid : ""}`;
+
+      const nm = pair.network_metrics;
+      document.getElementById("inspBadges").innerHTML = [
+        pair.is_live ? badgeHtml("LIVE GROQ", "b-purple") : "",
+        statusBadge(pair.ground_truth),
+        badgeHtml(`zA: ${fmtNum(nm.proximity_z_a)}`, nm.proximity_z_a < -1.65 ? "b-green" : "b-amber"),
+        badgeHtml(`zB: ${fmtNum(nm.proximity_z_b)}`, nm.proximity_z_b < -1.65 ? "b-green" : "b-amber"),
+        badgeHtml(`s_AB: ${fmtNum(nm.separation_sab)}`, nm.separation_sab >= 0 ? "b-blue" : "b-red"),
+        badgeHtml(`Path: ${nm.shortest_path_length}`, "b-slate"),
+      ].join("");
+
+      const ddiEl = document.getElementById("inspDdiAlert");
+      if (pair.ddi_flag?.has_primekg_ddi_edge) {
+        ddiEl.classList.remove("hidden");
+        ddiEl.innerHTML = `<strong>PrimeKG DrugBank DDI Safety Flag:</strong> ${esc(pair.ddi_flag.warning_text)}`;
+      } else {
+        ddiEl.classList.add("hidden");
+      }
+
+      renderSubgraph(pair.subgraph, pair.drug_a, pair.drug_b);
+
+      const renderClaims = (list, targetId) => {
+        const el = document.getElementById(targetId);
+        if (!list || !list.length) {
+          el.innerHTML = `<div class="claim-box" style="color:var(--subtle);">Pending Groq LLM debate — run <span class="mono">python run_pipeline.py</span> with <span class="mono">GROQ_API_KEY</span> or use Live Groq Mode above.</div>`;
+          return;
+        }
+        el.innerHTML = list.map((c) => `
+          <div class="claim-box">
+            <div class="claim-top">
+              <div class="claim-triple">${esc(c.claim_id)} (${esc(c.subject)}, <span style="color:var(--blue);">${esc(c.relation)}</span>, ${esc(c.object)})</div>
+              ${statusBadge(c.kg_status)}
+            </div>
+            <div class="claim-ev">${esc(c.kg_evidence)}</div>
+          </div>
+        `).join("");
+      };
+      renderClaims(pair.advocate_claims, "advClaims");
+      renderClaims(pair.skeptic_claims, "skpClaims");
+
+      const vg = document.getElementById("verdictsGrid");
+      if (!pair.verdicts) {
+        vg.innerHTML = `<div class="verdict-box" style="grid-column:1/-1;color:var(--muted);">Agent 4 verdicts pending Colab Groq run (or run this pair live above using your Groq key).</div>`;
+      } else {
+        const vo = pair.verdicts.llm_only;
+        const vk = pair.verdicts.llm_kg_verified;
+        vg.innerHTML = `
+          <div class="verdict-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="kpi-label">LLM-Only (No KG)</span>
+              ${statusBadge(vo.label)}
+            </div>
+            <div class="mono" style="font-size:12px;margin-top:6px;">Confidence: ${(vo.confidence * 100).toFixed(0)}%</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${vo.confidence * 100}%;background:#475569;"></div></div>
+            <div style="font-size:12.5px;color:var(--muted);">${esc(vo.rationale)}</div>
+          </div>
+          <div class="verdict-box kg">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="kpi-label" style="color:#075985;">LLM + KG Verified</span>
+              ${statusBadge(vk.label)}
+            </div>
+            <div class="mono" style="font-size:12px;margin-top:6px;">Calibrated Confidence: ${(vk.confidence * 100).toFixed(0)}%</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${vk.confidence * 100}%;"></div></div>
+            <div style="font-size:12.5px;color:var(--text);">${esc(vk.rationale)}</div>
+          </div>
+          <div class="verdict-box" style="background:#fff;">
+            <span class="kpi-label">Reference Label</span>
+            <div style="margin:8px 0;">${statusBadge(pair.ground_truth)}</div>
+            <div style="font-size:12px;color:var(--muted);">
+              ${pair.verdicts.llm_only.label !== pair.verdicts.llm_kg_verified.label
+                ? "<strong>KG Verification flipped verdict!</strong>"
+                : "Confidence calibrated by PrimeKG evidence."}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderAll() {
+      if (!appData?.diseases) return;
+      const dIds = Object.keys(appData.diseases);
+      if (!appData.diseases[activeDiseaseId]) activeDiseaseId = dIds[0];
+      const d = appData.diseases[activeDiseaseId];
+
+      // Disease tabs
+      document.getElementById("diseaseTabs").innerHTML = dIds.map((id) => {
+        const info = appData.diseases[id];
+        return `<button type="button" class="tab-btn ${id === activeDiseaseId ? "active" : ""}" data-did="${id}">${esc(info.name)} (${info.pair_count})</button>`;
+      }).join("");
+      document.querySelectorAll("#diseaseTabs .tab-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeDiseaseId = b.dataset.did;
+          selectedPairId = null;
+          renderAll();
+        });
+      });
+
+      // KPIs
+      const pairsAll = getCombinedPairs(activeDiseaseId);
+      const posN = pairsAll.filter((p) => p.ground_truth === "Positive").length;
+      const negN = pairsAll.filter((p) => p.ground_truth === "Negative").length;
+      const bestArm = (d.arms || []).filter((a) => a.mcc !== null).sort((a, b) => b.mcc - a.mcc)[0];
+
+      document.getElementById("kpiRow").innerHTML = `
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">Disease Gene Module</div>
+          <div class="kpi-value">${d.gene_count_lcc} <span style="font-size:14px;color:var(--subtle);">/ ${d.gene_count}</span></div>
+          <div class="kpi-note">${esc(d.gene_source)}</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">Evaluated Pairs</div>
+          <div class="kpi-value">${pairsAll.length}</div>
+          <div class="kpi-note">${posN} Positive · ${negN} Negative (${esc(d.pair_source)})</div>
+        </div>
+        <div class="card" style="margin:0;border-color:var(--amber-border);">
+          <div class="kpi-label">PrimeKG DDI Safety Flags</div>
+          <div class="kpi-value" style="color:var(--amber);">${d.ddi_flagged_count} <span style="font-size:13px;">/ ${d.pair_count}</span></div>
+          <div class="kpi-note">${(appData.primekg_mislabeled_ddi_edges || 0).toLocaleString()} raw DDI edges stripped</div>
+        </div>
+        <div class="card" style="margin:0;border-color:var(--green-border);">
+          <div class="kpi-label">Top Evaluated Arm</div>
+          <div class="kpi-value" style="color:var(--green);">${bestArm ? bestArm.balanced_acc.toFixed(2) : "—"} <span style="font-size:13px;">BalAcc</span></div>
+          <div class="kpi-note">${bestArm ? `${esc(bestArm.arm)} (MCC ${bestArm.mcc.toFixed(2)})` : "Pending"}</div>
+        </div>
+      `;
+
+      // Benchmark table
+      document.getElementById("benchTitle").textContent = `4-Arm 5-Fold Cross-Validation — ${d.name}`;
+      document.getElementById("benchSub").textContent = d.llm_completed
+        ? "Evaluated using 5-fold paper/pair-grouped CV (grouped by PMID)."
+        : "KG-Only and Naive Overlap are computed from PrimeKG; LLM arms show pending until run_pipeline.py executes with GROQ_API_KEY.";
+      const badge = document.getElementById("llmRunStatusBadge");
+      badge.textContent = d.llm_completed ? "Full Groq + KG Run Complete" : "KG Precomputed · Groq Pending";
+      badge.className = "badge mono " + (d.llm_completed ? "b-green" : "b-amber");
+
+      document.getElementById("benchBody").innerHTML = (d.arms || []).map((a) => `
+        <tr>
+          <td><strong>${esc(a.arm)}</strong></td>
+          <td class="num">${a.balanced_acc !== null ? a.balanced_acc.toFixed(3) : '<span class="badge b-amber">Pending Groq</span>'}</td>
+          <td class="num">${a.mcc !== null ? a.mcc.toFixed(3) : "—"}</td>
+          <td class="num">${a.auroc !== null ? a.auroc.toFixed(3) : "—"}</td>
+          <td class="num">${a.auprc !== null ? a.auprc.toFixed(3) : "—"}</td>
+        </tr>
+      `).join("");
+
+      // Filter pairs
+      const q = (document.getElementById("searchPairs").value || "").trim().toLowerCase();
+      const f = document.getElementById("filterPairs").value;
+      const filtered = pairsAll.filter((p) => {
+        if (f === "Positive" && p.ground_truth !== "Positive") return false;
+        if (f === "Negative" && p.ground_truth !== "Negative") return false;
+        if (f === "DDI" && !p.ddi_flag?.has_primekg_ddi_edge) return false;
+        if (q && !`${p.pair_id} ${p.drug_a} ${p.drug_b} ${p.pmid}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const activePair = filtered.find((p) => p.pair_id === selectedPairId) || filtered[0] || pairsAll[0];
+      if (activePair) selectedPairId = activePair.pair_id;
+
+      document.getElementById("pairsBody").innerHTML = filtered.map((p, idx) => {
+        const nm = p.network_metrics;
+        const sel = activePair && p.pair_id === activePair.pair_id ? "selected" : "";
+        return `
+          <tr class="pair-row ${sel}" data-pid="${esc(p.pair_id)}">
+            <td class="mono">#${idx + 1}</td>
+            <td><strong>${esc(p.drug_a)}</strong> + <strong>${esc(p.drug_b)}</strong> <span class="mono" style="font-size:11px;color:var(--subtle);">(${esc(p.pair_id)})</span></td>
+            <td>${statusBadge(p.ground_truth)}</td>
+            <td class="num">${fmtNum(nm.proximity_z_a)}</td>
+            <td class="num">${fmtNum(nm.proximity_z_b)}</td>
+            <td class="num">${fmtNum(nm.separation_sab)}</td>
+            <td class="num">${nm.shortest_path_length}</td>
+            <td>${p.ddi_flag?.has_primekg_ddi_edge ? badgeHtml("DDI Flag", "b-amber") : badgeHtml("Clean", "b-slate")}</td>
+            <td>${p.verdicts?.llm_only ? statusBadge(p.verdicts.llm_only.label) : '<span style="color:var(--subtle);font-size:12px;">Pending</span>'}</td>
+            <td>${p.verdicts?.llm_kg_verified ? statusBadge(p.verdicts.llm_kg_verified.label) : '<span style="color:var(--subtle);font-size:12px;">Pending</span>'}</td>
+            <td class="num"><strong>${fmtNum(p.ranker_score, 3)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#pairsBody .pair-row").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          selectedPairId = tr.dataset.pid;
+          renderAll();
+        });
+      });
+
+      renderInspector(activePair);
+    }
+
+    function hydrateResults(json) {
+      appData = json;
+      document.getElementById("loadErrorBanner").classList.add("hidden");
+
+      // Populate datalist for Live Groq Mode drug autocomplete
+      const dl = document.getElementById("primekgDrugList");
+      const seen = new Set();
+      const opts = [];
+      for (const pair of Object.values(json.kg_index?.drug_names || {})) {
+        const cname = pair[1];
+        if (!seen.has(cname)) {
+          seen.add(cname);
+          opts.push(`<option value="${esc(cname)}"></option>`);
+        }
+      }
+      dl.innerHTML = opts.slice(0, 1500).join("");
+      renderAll();
+    }
+
+    document.getElementById("searchPairs").addEventListener("input", renderAll);
+    document.getElementById("filterPairs").addEventListener("change", renderAll);
+
+    document.getElementById("manualResultsFile").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const text = await f.text();
+      hydrateResults(JSON.parse(text));
+    });
+
+    (async function init() {
+      updateKeyUI();
+      try {
+        const res = await fetch("./results.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        hydrateResults(await res.json());
+      } catch (err) {
+        document.getElementById("loadErrorBanner").classList.remove("hidden");
+        document.getElementById("loadErrorMsg").textContent =
+          `Could not fetch ./results.json (${err.message}). If opening directly from file://, serve locally via 'python -m http.server 8080' or choose results.json below.`;
+      }
+    })();
+  </script>
+</body>
+</html>
