@@ -73,7 +73,20 @@ CACHE_DIR = "pipeline_cache"
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 ADVOCATE_SKEPTIC_MODEL = "openai/gpt-oss-20b"
 JUDGE_MODEL = "openai/gpt-oss-120b"
-PROMPT_VERSION = "groq-v1.0"
+PROMPT_VERSION = "groq-v1.1"  # v1.1: judge returns calibrated p_positive with a defined label + prior
+
+# Shared judge instructions. The v1.0 judge saw a debate in which the Skeptic is always told
+# to attack the pair, was never told what "Positive" means, and had no prior, so it answered
+# "Negative" for all 50 pairs (MCC 0). Here: define the label, state the prior qualitatively
+# (no test labels are used), and ask for a probability instead of a forced label.
+JUDGE_RULES = (
+    "Agent 4 (Judge) for {disease}. Estimate p_positive = probability that a preclinical study "
+    "of this drug combination REPORTED a therapeutic benefit in {disease}. These pairs come from "
+    "published studies and most such studies report benefit, so start from a high prior; the "
+    "Skeptic is instructed to argue against every pair, so a critique alone is NOT evidence of "
+    "failure. Lower p_positive only for concrete evidence of antagonism, redundancy or lack of "
+    "efficacy. Use the full 0.01-0.99 range. JSON only."
+)
 MIN_CALL_INTERVAL_SEC = 4.0
 MAX_RETRIES_429 = 8
 
@@ -1264,6 +1277,21 @@ def normalize_claims_list(
 
 def normalize_verdict(raw_verdict: dict[str, Any], default_rationale: str) -> dict[str, Any]:
     """Normalize Judge output to {'label', 'confidence', 'rationale'}."""
+    # Preferred schema: judge returns p_positive = P(efficacy reported) in [0.01, 0.99].
+    # Label/confidence are derived from it so downstream code (verdict_to_pos_prob) is unchanged.
+    p_pos = raw_verdict.get("p_positive")
+    try:
+        p_pos = float(p_pos) if p_pos is not None else None
+    except (TypeError, ValueError):
+        p_pos = None
+    if p_pos is not None and 0.0 <= p_pos <= 1.0:
+        p_pos = float(np.clip(p_pos, 0.01, 0.99))
+        label = "Positive" if p_pos >= 0.5 else "Negative"
+        conf = round(max(p_pos, 1.0 - p_pos), 4)
+        rationale = str(raw_verdict.get("rationale", "")).strip() or default_rationale
+        return {"label": label, "confidence": conf, "rationale": rationale}
+
+    # Legacy schema (label + confidence for the chosen label).
     raw_lbl = str(raw_verdict.get("label", "Positive")).strip().lower()
     label = (
         "Positive"
@@ -1573,15 +1601,12 @@ def run_judge_llm_only(
     skp_t = "; ".join(
         f"({c['subject']},{c['relation']},{c['object']})" for c in skeptic["claims"]
     )
-    sys_prompt = (
-        f"Agent 4 (Judge) for {disease_name}. Predict Positive or Negative efficacy "
-        f"from debate ONLY. Confidence 0.50-0.99 for chosen label. JSON only."
-    )
+    sys_prompt = JUDGE_RULES.format(disease=disease_name) + " Use the debate ONLY."
     user_prompt = (
         f"Pair: {pair['drug_a']} + {pair['drug_b']}\n"
         f"Advocate: {_short_text(advocate['argument_summary'], 150)} | Claims: {adv_t}\n"
         f"Skeptic: {_short_text(skeptic['argument_summary'], 150)} | Claims: {skp_t}\n"
-        f'JSON: {{"label":"Positive|Negative","confidence":0.50-0.99,"rationale":"<=2 sentences"}}'
+        f'JSON: {{"p_positive":0.01-0.99,"rationale":"<=2 sentences"}}'
     )
     res = groq.generate_json(
         model,
@@ -1618,10 +1643,10 @@ def run_judge_llm_kg_verified(
     nm = net_info["network_metrics"]
     ddi_note = "FLAGGED(safety warning, ignore synergistic artifact)" if net_info["ddi_flag"]["has_primekg_ddi_edge"] else "None"
 
-    sys_prompt = (
-        f"Agent 4 (KG Judge) for {disease_name}. Weigh debate + PrimeKG tags + "
-        f"proximity z (< -1.65 sig) + separation s_AB (>=0 complementary). "
-        f"PrimeKG DDI is a safety flag, NOT synergy proof. JSON only."
+    sys_prompt = JUDGE_RULES.format(disease=disease_name) + (
+        " Also weigh PrimeKG tags + proximity z (< -1.65 significant) + separation s_AB "
+        "(>=0 complementary). Unverifiable means missing from the KG, NOT wrong. "
+        "PrimeKG DDI is a safety flag, NOT synergy proof."
     )
     user_prompt = (
         f"Pair: {pair['drug_a']} + {pair['drug_b']}\n"
@@ -1629,7 +1654,7 @@ def run_judge_llm_kg_verified(
         f"Skeptic ({_short_text(skeptic_summary, 110)}): {skp_t}\n"
         f"KG: zA={nm['proximity_z_a']:.2f}, zB={nm['proximity_z_b']:.2f}, "
         f"sAB={nm['separation_sab']:.2f}, path={nm['shortest_path_length']}, DDI={ddi_note}\n"
-        f'JSON: {{"label":"Positive|Negative","confidence":0.50-0.99,"rationale":"<=2 sentences citing KG"}}'
+        f'JSON: {{"p_positive":0.01-0.99,"rationale":"<=2 sentences citing KG"}}'
     )
     res = groq.generate_json(
         model,

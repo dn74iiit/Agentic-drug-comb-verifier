@@ -71,7 +71,7 @@ export function OverviewPage({ summaryMetrics, nullDistribution }: OverviewPageP
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Clean vs. Raw Rows
+              Audit-Clean vs. Raw Rows
             </span>
             <Database className="h-5 w-5 text-sky-600" />
           </div>
@@ -85,11 +85,11 @@ export function OverviewPage({ summaryMetrics, nullDistribution }: OverviewPageP
           </div>
           <p className="mt-2 text-xs text-slate-600">
             <span className="font-mono font-semibold text-rose-700">{stats.corrupted_rows_removed}</span>{' '}
-            corrupted/flagged removed ·{' '}
+            excluded by audit (toxins, non-drugs, bundles, duplicates) ·{' '}
             <span className="font-mono font-semibold text-emerald-700">
               {stats.clean_primekg_mapped_pairs}
             </span>{' '}
-            clean PrimeKG-mapped pairs
+            pairs usable in the PrimeKG evaluation (only 7 negatives)
           </p>
         </div>
 
