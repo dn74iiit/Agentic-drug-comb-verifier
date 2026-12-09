@@ -6,6 +6,7 @@ import { DataAuditPage } from './pages/DataAuditPage';
 import { HumanAuditPage } from './pages/HumanAuditPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { PairInspectorPage } from './pages/PairInspectorPage';
+import { RobustnessPage } from './pages/RobustnessPage';
 import type { PairEvaluation } from './types/schema';
 
 export default function App() {
@@ -83,6 +84,7 @@ export default function App() {
         {activeTab === 'human' && (
           <HumanAuditPage initialClaims={data.humanClaimAudit} />
         )}
+        {activeTab === 'robust' && <RobustnessPage />}
       </main>
 
       <LiveEvalModal

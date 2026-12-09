@@ -3,12 +3,13 @@ import {
   BarChart3,
   ClipboardCheck,
   Database,
+  FlaskConical,
   GitCompareArrows,
   Radio,
   ServerOff,
 } from 'lucide-react';
 
-export type PageTab = 'overview' | 'inspector' | 'audit' | 'human';
+export type PageTab = 'overview' | 'inspector' | 'audit' | 'human' | 'robust';
 
 interface NavbarProps {
   activeTab: PageTab;
@@ -29,6 +30,7 @@ const NAV_ITEMS: Array<{
   { id: 'inspector', label: 'Pair Inspector', shortLabel: 'Pair Inspector', icon: GitCompareArrows },
   { id: 'audit', label: 'Data & KG Audit', shortLabel: 'Data & KG Audit', icon: Database },
   { id: 'human', label: '50-Claim Human Audit', shortLabel: 'Human Audit', icon: ClipboardCheck },
+  { id: 'robust', label: 'Robustness', shortLabel: 'Robustness', icon: FlaskConical },
 ];
 
 export function Navbar({
@@ -41,6 +43,10 @@ export function Navbar({
 }: NavbarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div className="border-b border-slate-200 bg-slate-900 px-4 py-1 text-center text-[11px] text-slate-100 sm:text-xs">
+        Research prototype for a course project. Graph scores are not medical advice and do not show that any drug
+        combination is safe or effective.
+      </div>
       {isMock && (
         <div className="border-b border-amber-300 bg-amber-50 px-4 py-1.5 text-center text-xs sm:text-sm font-medium text-amber-950">
           <span className="inline-flex items-center gap-2">

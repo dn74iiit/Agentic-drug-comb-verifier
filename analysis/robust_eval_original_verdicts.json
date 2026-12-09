@@ -1,0 +1,64 @@
+{
+ "n": 50,
+ "pos": 43,
+ "neg": 7,
+ "KG-only (z-scores)": {
+  "auroc_mean": 0.256,
+  "auroc_ci95": [
+   0.013,
+   0.432
+  ],
+  "mcc_mean": -0.198,
+  "null_auroc_mean": 0.487,
+  "p_vs_null": 0.92,
+  "p_below_null": 0.085
+ },
+ "LLM-only (score)": {
+  "auroc_mean": 0.708,
+  "auroc_ci95": [
+   0.511,
+   0.868
+  ],
+  "mcc_mean": 0.0,
+  "null_auroc_mean": 0.5,
+  "p_vs_null": 0.032,
+  "p_below_null": 0.975
+ },
+ "LLM + KG verified (fused)": {
+  "auroc_mean": 0.192,
+  "auroc_ci95": [
+   0.0,
+   0.398
+  ],
+  "mcc_mean": -0.236,
+  "null_auroc_mean": 0.481,
+  "p_vs_null": 0.965,
+  "p_below_null": 0.04
+ },
+ "raw_feature_tests": {
+  "proximity_z_a": {
+   "raw_auroc": 0.591,
+   "p_two_sided": 0.452
+  },
+  "proximity_z_b": {
+   "raw_auroc": 0.422,
+   "p_two_sided": 0.515
+  },
+  "separation_sab": {
+   "raw_auroc": 0.532,
+   "p_two_sided": 0.808
+  },
+  "verified_ratio": {
+   "raw_auroc": 0.468,
+   "p_two_sided": 0.795
+  },
+  "judge_prob_with_kg": {
+   "raw_auroc": 0.482,
+   "p_two_sided": 0.889
+  },
+  "llm_only_prob": {
+   "raw_auroc": 0.708,
+   "p_two_sided": 0.058
+  }
+ }
+}

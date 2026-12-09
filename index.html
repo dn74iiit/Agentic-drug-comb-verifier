@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Safe Medicine Combination Finder</title>
+  <title>Medicine Combination Explorer (research prototype)</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -593,15 +593,18 @@
   </style>
 </head>
 <body>
+  <div style="background:#7c2d12;color:#fff;padding:8px 16px;text-align:center;font-size:13px;line-height:1.4;">
+    Research prototype for a course project. Not medical advice: it does not show that any medicine combination is safe or effective. Ask a doctor or pharmacist before combining medicines.
+  </div>
   <div class="container">
     <!-- Simple Top Header + 2 Clean Tabs -->
     <header class="header-box">
       <div class="header-top">
-        <h1>Safe Medicine Combination Finder</h1>
+        <h1>Medicine Combination Explorer</h1>
         <span class="combo-count-badge" id="comboCountBadge">1,124,250+ Medicine Combinations Available</span>
       </div>
       <p class="subtitle">
-        Pick a disease and two medicines to see if they work safely together—fact-checked by AI debate and a verified medical database.
+        Pick a disease and two medicines to see how an AI debate and a drug-target knowledge graph (PrimeKG) score them. This is a student research prototype; its scores are not validated predictions.
       </p>
       <div class="tabs-bar">
         <button type="button" class="tab-btn active" id="tabBtnPair">Check Medicine Pair</button>
@@ -982,7 +985,7 @@
 
       // 3. Safety Check (DrugBank DDI)
       const hasDdi = med1Obj.ddiSet.has(med2Obj.drugId) || med2Obj.ddiSet.has(med1Obj.drugId);
-      const safetyLabel = hasDdi ? "Caution — Interaction Warning" : "Safe — No Interaction Conflict";
+      const safetyLabel = hasDdi ? "Caution — Interaction Warning" : "No interaction record in DrugBank (not a safety guarantee)";
       const safetyCls = hasDdi ? "val-amber" : "val-green";
 
       // Deterministic Judge Synthesis
@@ -1107,7 +1110,7 @@
       const workCls = sab >= -0.02 ? "val-blue" : "val-red";
 
       const hasDdi = Boolean(pair.ddi_flag?.has_primekg_ddi_edge);
-      const safetyLabel = hasDdi ? "Caution — Interaction Warning" : "Safe — No Interaction Conflict";
+      const safetyLabel = hasDdi ? "Caution — Interaction Warning" : "No interaction record in DrugBank (not a safety guarantee)";
       const safetyCls = hasDdi ? "val-amber" : "val-green";
 
       const vOnly = pair.verdicts?.llm_only || { label: "Negative", confidence: 0.55, rationale: "" };
@@ -1360,7 +1363,7 @@
             <tr class="pair-row ${isSel}" data-da="${esc(p.drug_a)}" data-db="${esc(p.drug_b)}">
               <td><strong>#${idx + 1}</strong></td>
               <td><strong>${esc(p.drug_a)}</strong> + <strong>${esc(p.drug_b)}</strong></td>
-              <td><span class="status-pill ${hasDdi ? "pill-amber" : "pill-green"}">${hasDdi ? "Caution — Warning" : "Safe — No Conflict"}</span></td>
+              <td><span class="status-pill ${hasDdi ? "pill-amber" : "pill-green"}">${hasDdi ? "Caution — Warning" : "No record found"}</span></td>
               <td><span class="status-pill ${rec ? "pill-green" : "pill-red"}">${rec ? "Recommended" : "Not Recommended"}</span></td>
             </tr>
           `;

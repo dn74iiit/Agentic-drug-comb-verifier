@@ -1,0 +1,40 @@
+{
+  "is_mock": false,
+  "dataset_stats": {
+    "raw_rows": 280,
+    "corrupted_rows_removed": 121,
+    "clean_primekg_mapped_pairs": 50,
+    "primekg_mislabeled_ddi_edges": 2672628,
+    "memorization_probe_rate": 0.02
+  },
+  "arms": [
+    {
+      "arm": "Coated-LLM Naive Overlap",
+      "balanced_acc": 0.51,
+      "mcc": 0.0189,
+      "auroc": 0.51,
+      "auprc": 0.8624
+    },
+    {
+      "arm": "KG-Only (z-scores)",
+      "balanced_acc": 0.3389,
+      "mcc": -0.2266,
+      "auroc": 0.2807,
+      "auprc": 0.7706
+    },
+    {
+      "arm": "LLM-Only (No KG)",
+      "balanced_acc": 0.5963,
+      "mcc": 0.2058,
+      "auroc": 0.4884,
+      "auprc": 0.8386
+    },
+    {
+      "arm": "LLM + KG Verified",
+      "balanced_acc": 0.4568,
+      "mcc": -0.0624,
+      "auroc": 0.289,
+      "auprc": 0.7663
+    }
+  ]
+}
