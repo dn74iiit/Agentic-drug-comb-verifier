@@ -5,10 +5,10 @@
     "agent_role": "Advocate",
     "triple_text": "(Curcumin, inhibits, BACE1)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/31595422/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C14",
@@ -16,10 +16,10 @@
     "agent_role": "Advocate",
     "triple_text": "(Baclofen, targets, GABBR1)",
     "kg_status": "Supported",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/25540800/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C18",
@@ -27,10 +27,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Acamprosate, interacts_with, Baclofen)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/26542362/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C21",
@@ -38,10 +38,10 @@
     "agent_role": "Advocate",
     "triple_text": "(SREBF2, targets, ABCA1)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/33849389/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C29",
@@ -49,10 +49,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Galantamine, targets, CHRNA4)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
+    "human_status": "Unverifiable",
     "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C32",
@@ -60,10 +60,10 @@
     "agent_role": "Advocate",
     "triple_text": "(Memantine, targets, GRIN2A)",
     "kg_status": "Supported",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/24839611/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C43",
@@ -71,10 +71,10 @@
     "agent_role": "Advocate",
     "triple_text": "(LMTM, targets, MAPT)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
+    "human_status": "Unverifiable",
     "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C46",
@@ -82,10 +82,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Rivastigmine, targets, AChE)",
     "kg_status": "Supported",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/34269114/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C49",
@@ -93,10 +93,10 @@
     "agent_role": "Advocate",
     "triple_text": "(Insulin, activates, INSR)",
     "kg_status": "Supported",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/39029972/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C50",
@@ -104,10 +104,10 @@
     "agent_role": "Advocate",
     "triple_text": "(INSR, interacts_with, IRS1)",
     "kg_status": "Supported",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/38587367/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C52",
@@ -115,10 +115,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Insulin, inhibits, NAGLU)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "human_status": "Unverifiable",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/31309128/",
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C56",
@@ -126,10 +126,10 @@
     "agent_role": "Advocate",
     "triple_text": "(Naproxen, inhibits, PTGS2)",
     "kg_status": "Supported",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/39309859/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C58",
@@ -137,10 +137,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Naproxen, targets, PTGS2)",
     "kg_status": "Supported",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/39309859/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C63",
@@ -148,10 +148,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Metformin, inhibits, AMPK)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "human_status": "Refuted",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/28776086/",
+    "failure_category": "Wrong Mechanism",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C77",
@@ -159,10 +159,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Melatonin, interacts_with, ACHE)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "human_status": "Unverifiable",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/40141333/",
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C80",
@@ -192,10 +192,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(DEX, interacts_with, TOF)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "human_status": "Unverifiable",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/32291536/",
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C96",
@@ -225,10 +225,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Continuous progesterone therapy, does_not_target, Neuroprotective estrogen signaling pathways)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
+    "human_status": "Unverifiable",
     "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C111",
@@ -236,10 +236,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Cilostazol, targets, ADORA2A)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
+    "human_status": "Unverifiable",
     "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C112",
@@ -269,10 +269,10 @@
     "agent_role": "Advocate",
     "triple_text": "(Indomethacin, interacts_with, NFKB1)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "human_status": "Unverifiable",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/36915642/",
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C122",
@@ -280,10 +280,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(INDO, interacts_with, DEX)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "human_status": "Unverifiable",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/2123510/",
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C131",
@@ -346,10 +346,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(MEMANTINE, interacts_with, FLUOXETINE)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "human_status": "Unverifiable",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/38993656/",
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C170",
@@ -357,10 +357,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(MEMANTINE, targets, SLC6A4)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
+    "human_status": "Unverifiable",
     "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C171",
@@ -401,10 +401,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Erythropoietin, inhibits, ERK1/2 (MAPK1) signaling)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/30863710/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C205",
@@ -412,10 +412,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Curcumin, activates, ERK1/2 (MAPK1) signaling)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/17786026/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C210",
@@ -423,10 +423,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Hesperidin, does_not_target, CHRNA7)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
+    "human_status": "Unverifiable",
     "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C212",
@@ -445,10 +445,10 @@
     "agent_role": "Advocate",
     "triple_text": "(Epigallocatechin gallate, activates, NFE2L2)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/34942962/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C248",
@@ -456,10 +456,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Berberine, interacts_with, Curcumin)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/31841506/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C261",
@@ -490,7 +490,7 @@
     "triple_text": "(PPARA, interacts_with, ABCA1)",
     "kg_status": "Unverifiable",
     "human_status": "Pending",
-    "evidence_url": "",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/16162941/",
     "failure_category": "None",
     "reviewer_name": ""
   },
@@ -511,10 +511,10 @@
     "agent_role": "Advocate",
     "triple_text": "(Resveratrol, inhibits, NFkB)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/24020126/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C278",
@@ -533,10 +533,10 @@
     "agent_role": "Skeptic",
     "triple_text": "(Rifampicin, interacts_with, Resveratrol)",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
-    "evidence_url": "",
+    "human_status": "Supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/37913641/",
     "failure_category": "None",
-    "reviewer_name": ""
+    "reviewer_name": "Dhanush"
   },
   {
     "claim_id": "C285",
@@ -544,9 +544,9 @@
     "agent_role": "Skeptic",
     "triple_text": "(Metformin, inhibits, SIRT1 (HGNC: 10293))",
     "kg_status": "Unverifiable",
-    "human_status": "Pending",
+    "human_status": "Unverifiable",
     "evidence_url": "",
-    "failure_category": "None",
-    "reviewer_name": ""
+    "failure_category": "Hallucinated Target",
+    "reviewer_name": "Dhanush"
   }
 ]
