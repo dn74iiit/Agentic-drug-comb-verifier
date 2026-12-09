@@ -26,6 +26,9 @@
       --amber: #b45309;
       --amber-bg: #fffbeb;
       --amber-border: #fcd34d;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
@@ -56,19 +59,40 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
     h1 {
-      margin: 0 0 10px;
+      margin: 0;
       font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.2;
     }
 
+    .combo-count-badge {
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 2px solid var(--blue-border);
+      white-space: nowrap;
+    }
+
     .subtitle {
       margin: 0 0 22px;
       font-size: 18px;
       color: var(--muted);
-      max-width: 860px;
+      max-width: 880px;
     }
 
     .tabs-bar {
@@ -128,9 +152,10 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
       margin-bottom: 20px;
+      align-items: end;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .dropdown-grid {
         grid-template-columns: 1fr;
       }
@@ -142,6 +167,24 @@
       font-weight: 700;
       margin-bottom: 8px;
       color: var(--text);
+    }
+
+    .filter-input {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .filter-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #ffffff;
     }
 
     select {
@@ -165,10 +208,16 @@
 
     .action-row {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
+    }
+
+    .mode-hint {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .btn-primary {
@@ -186,6 +235,19 @@
 
     .btn-primary:hover {
       background: var(--blue-hover);
+    }
+
+    /* Prompt Banner when Step 3 not yet chosen */
+    .prompt-banner {
+      background: var(--blue-soft);
+      border: 2px solid var(--blue-border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue);
+      text-align: center;
     }
 
     /* Verdict Banner */
@@ -229,8 +291,19 @@
       font-size: 20px;
       font-weight: 700;
       color: var(--text);
-      margin: 0;
+      margin: 0 0 8px;
     }
+
+    .source-tag {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .tag-ai { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .tag-instant { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
 
     .rank-badge {
       font-size: 16px;
@@ -523,7 +596,10 @@
   <div class="container">
     <!-- Simple Top Header + 2 Clean Tabs -->
     <header class="header-box">
-      <h1>Safe Medicine Combination Finder</h1>
+      <div class="header-top">
+        <h1>Safe Medicine Combination Finder</h1>
+        <span class="combo-count-badge" id="comboCountBadge">1,124,250+ Medicine Combinations Available</span>
+      </div>
       <p class="subtitle">
         Pick a disease and two medicines to see if they work safely together—fact-checked by AI debate and a verified medical database.
       </p>
@@ -544,74 +620,89 @@
         <div class="dropdown-grid">
           <div class="field">
             <label for="diseaseSelect">Step 1: Select Disease</label>
+            <input type="text" class="filter-input" id="diseaseFilter" placeholder="Filter diseases..." aria-label="Filter diseases" />
             <select id="diseaseSelect"></select>
           </div>
+
           <div class="field">
             <label for="med1Select">Step 2: Select First Medicine</label>
+            <input type="text" class="filter-input" id="med1Filter" placeholder="Type to search 1,500+ medicines..." aria-label="Filter first medicine" />
             <select id="med1Select"></select>
           </div>
+
           <div class="field">
             <label for="med2Select">Step 3: Select Second Medicine</label>
+            <input type="text" class="filter-input" id="med2Filter" placeholder="Type to search 1,500+ medicines..." aria-label="Filter second medicine" />
             <select id="med2Select"></select>
           </div>
         </div>
+
         <div class="action-row">
+          <span class="mode-hint" id="selectorHint">Loading 1,520 PrimeKG medicines and 180 audited pairs...</span>
           <button type="button" class="btn-primary" id="showExplanationBtn">Show Full Explanation</button>
         </div>
       </section>
 
-      <!-- Big Verdict Banner + 3 Simple Summary Boxes -->
-      <section class="verdict-banner good" id="verdictBanner">
-        <div class="verdict-top">
-          <div>
-            <h2 class="verdict-headline" id="verdictHeadline">Loading...</h2>
-            <p class="verdict-pair-name" id="verdictPairName"></p>
+      <!-- Prompt shown when Med 1 changed and Med 2 is "-- Choose Second Medicine --" -->
+      <div id="chooseSecondPrompt" class="prompt-banner hidden">
+        Now choose a <strong>Second Medicine</strong> in Step 3 above (or pick a pair from the Top 10 table below) to see its fact-checked verdict.
+      </div>
+
+      <!-- Result Container -->
+      <div id="resultSection">
+        <section class="verdict-banner good" id="verdictBanner">
+          <div class="verdict-top">
+            <div>
+              <h2 class="verdict-headline" id="verdictHeadline">Loading...</h2>
+              <p class="verdict-pair-name" id="verdictPairName"></p>
+              <span class="source-tag tag-ai" id="verdictSourceTag"></span>
+            </div>
+            <div class="rank-badge" id="verdictRankBadge"></div>
           </div>
-          <div class="rank-badge" id="verdictRankBadge"></div>
-        </div>
 
-        <div class="conf-wrap">
-          <div class="conf-label">
-            <span>Confidence Level</span>
-            <span id="verdictConfText"></span>
+          <div class="conf-wrap">
+            <div class="conf-label">
+              <span>Confidence Level</span>
+              <span id="verdictConfText"></span>
+            </div>
+            <div class="conf-track">
+              <div class="conf-fill" id="verdictConfFill" style="width: 0%;"></div>
+            </div>
           </div>
-          <div class="conf-track">
-            <div class="conf-fill" id="verdictConfFill" style="width: 0%;"></div>
-          </div>
-        </div>
 
-        <div class="summary-3" id="summaryBoxes"></div>
-        <p class="raw-tech-note" id="rawTechNote"></p>
-      </section>
+          <div class="summary-3" id="summaryBoxes"></div>
+          <p class="raw-tech-note" id="rawTechNote"></p>
+        </section>
 
-      <!-- 4-Step AI Debate & Fact-Check Cards (2x2 Large Cards) -->
-      <section class="cards-2x2">
-        <article class="debate-card">
-          <h3>Card 1 — Supporter AI (Why it might help)</h3>
-          <ul class="bullet-list" id="supporterList"></ul>
-        </article>
+        <!-- 4-Step AI Debate & Fact-Check Cards (2x2 Large Cards) -->
+        <section class="cards-2x2">
+          <article class="debate-card">
+            <h3>Card 1 — Supporter AI (Why it might help)</h3>
+            <ul class="bullet-list" id="supporterList"></ul>
+          </article>
 
-        <article class="debate-card">
-          <h3>Card 2 — Critic AI (Risks &amp; concerns)</h3>
-          <ul class="bullet-list" id="criticList"></ul>
-        </article>
+          <article class="debate-card">
+            <h3>Card 2 — Critic AI (Risks &amp; concerns)</h3>
+            <ul class="bullet-list" id="criticList"></ul>
+          </article>
 
-        <article class="debate-card">
-          <h3>Card 3 — Medical Database Fact-Check (PrimeKG)</h3>
-          <div id="factCheckList"></div>
-        </article>
+          <article class="debate-card">
+            <h3>Card 3 — Medical Database Fact-Check (PrimeKG)</h3>
+            <div id="factCheckList"></div>
+          </article>
 
-        <article class="debate-card">
-          <h3>Card 4 — Final Judge Decision</h3>
-          <div class="judge-split" id="judgeSplit"></div>
-          <p class="judge-explanation" id="judgeExplanation"></p>
-        </article>
-      </section>
+          <article class="debate-card">
+            <h3>Card 4 — Final Judge Decision</h3>
+            <div class="judge-split" id="judgeSplit"></div>
+            <p class="judge-explanation" id="judgeExplanation"></p>
+          </article>
+        </section>
+      </div>
 
       <!-- Top-10 Recommended Pairs List -->
       <section class="card">
-        <h2 class="card-title" id="top10Title">Top 10 Pairs for Selected Disease</h2>
-        <p class="card-sub">Click any row below to inspect its full AI debate and fact-check above.</p>
+        <h2 class="card-title" id="top10Title">Top 10 Audited Pairs for Selected Disease</h2>
+        <p class="card-sub">Click any row below to load those two medicines and inspect the full explanation above.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -635,7 +726,7 @@
       <section class="card">
         <h2 class="card-title">System Validation &amp; Database Audit</h2>
         <p class="card-sub">
-          Technical benchmark metrics (5-fold cross-validation grouped by source paper) and PrimeKG safety checks.
+          Technical benchmark metrics (5-fold cross-validation grouped by source paper) and full PrimeKG drug-index statistics.
         </p>
         <div class="stats-4" id="researchStatsGrid"></div>
       </section>
@@ -685,9 +776,19 @@
 
   <script>
     let resultsData = null;
+    let drugIndexData = null;
+
+    // Fast in-memory lookups built on boot
+    let allMedicineList = [];      // [{ key, name, drugId, ddiSet, targetSet }]
+    let medByKey = new Map();      // key -> medObj
+    let medByNameLower = new Map();// lower name -> medObj
+    let medById = new Map();       // DB_ID -> medObj
+    let diseaseGeneSets = {};      // diseaseKey -> Set<UPPER_GENE>
+    let ppiNeighborSets = new Map();// protein -> Set<neighbor>
+
     let currentDiseaseKey = "";
-    let currentMed1 = "";
-    let currentMed2 = "";
+    let currentMed1Key = "";
+    let currentMed2Key = "";
 
     function esc(val) {
       return String(val ?? "")
@@ -701,295 +802,566 @@
       return typeof val === "number" && Number.isFinite(val) ? val.toFixed(digits) : "—";
     }
 
-    function getSortedPairs(diseaseKey) {
+    function twoSentences(text) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (!clean) return "";
+      return clean.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
+    }
+
+    // -------------------------------------------------------------------------
+    // Index Builders
+    // -------------------------------------------------------------------------
+    function buildLookups() {
+      allMedicineList = [];
+      medByKey.clear();
+      medByNameLower.clear();
+      medById.clear();
+      diseaseGeneSets = {};
+      ppiNeighborSets.clear();
+
+      // 1. Disease gene sets & 1-hop PPI neighbors from drug_index.json
+      for (const [dk, genes] of Object.entries(drugIndexData.disease_genes || {})) {
+        diseaseGeneSets[dk] = new Set(genes.map((g) => String(g).toUpperCase()));
+      }
+      for (const [prot, nbrs] of Object.entries(drugIndexData.target_ppi_neighbors || {})) {
+        ppiNeighborSets.set(prot, new Set(nbrs));
+      }
+
+      // 2. Load 1,520+ PrimeKG drugs from drug_index.json
+      for (const [did, info] of Object.entries(drugIndexData.drugs || {})) {
+        const obj = {
+          key: did,
+          drugId: did,
+          name: info.name,
+          targets: info.targets || [],
+          targetSet: new Set(info.targets || []),
+          ddiSet: new Set(info.ddi_partners || []),
+        };
+        allMedicineList.push(obj);
+        medByKey.set(did, obj);
+        medById.set(did, obj);
+        medByNameLower.set(info.name.toLowerCase(), obj);
+      }
+
+      // 3. Register aliases from results.json kg_index & ensure any non-target cohort drugs exist
+      const kgNames = resultsData.kg_index?.drug_names || {};
+      for (const [aliasLower, pair] of Object.entries(kgNames)) {
+        const did = pair[0];
+        if (medById.has(did) && !medByNameLower.has(aliasLower)) {
+          medByNameLower.set(aliasLower, medById.get(did));
+        }
+      }
+
+      for (const dInfo of Object.values(resultsData.diseases || {})) {
+        for (const p of dInfo.pairs || []) {
+          for (const rawName of [p.drug_a, p.drug_b]) {
+            const low = rawName.trim().toLowerCase();
+            if (!medByNameLower.has(low)) {
+              const mapped = kgNames[low];
+              const mappedId = mapped ? mapped[0] : null;
+              if (mappedId && medById.has(mappedId)) {
+                medByNameLower.set(low, medById.get(mappedId));
+              } else {
+                const extraKey = `NAME:${rawName.trim()}`;
+                if (!medByKey.has(extraKey)) {
+                  const extraObj = {
+                    key: extraKey,
+                    drugId: mappedId || extraKey,
+                    name: rawName.trim(),
+                    targets: [],
+                    targetSet: new Set(),
+                    ddiSet: new Set(),
+                  };
+                  allMedicineList.push(extraObj);
+                  medByKey.set(extraKey, extraObj);
+                  medByNameLower.set(low, extraObj);
+                }
+              }
+            }
+          }
+        }
+      }
+
+      allMedicineList.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function resolveMedObjByName(name) {
+      const low = String(name || "").trim().toLowerCase();
+      if (medByNameLower.has(low)) return medByNameLower.get(low);
+      const noPar = low.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+      return medByNameLower.get(noPar) || null;
+    }
+
+    function getSortedAuditedPairs(diseaseKey) {
       const pairs = resultsData?.diseases?.[diseaseKey]?.pairs || [];
       return [...pairs].sort((a, b) => (b.ranker_score ?? 0) - (a.ranker_score ?? 0));
     }
 
-    function getUniqueMeds(pairs) {
-      const meds = new Set();
-      pairs.forEach((p) => {
-        meds.add(p.drug_a);
-        meds.add(p.drug_b);
-      });
-      return [...meds].sort((a, b) => a.localeCompare(b));
+    function findPrecomputedPair(diseaseKey, med1Obj, med2Obj) {
+      if (!med1Obj || !med2Obj) return null;
+      const pairs = getSortedAuditedPairs(diseaseKey);
+      const m1Low = med1Obj.name.toLowerCase();
+      const m2Low = med2Obj.name.toLowerCase();
+
+      // 1. Exact display name match
+      for (let i = 0; i < pairs.length; i++) {
+        const p = pairs[i];
+        const a = p.drug_a.toLowerCase();
+        const b = p.drug_b.toLowerCase();
+        if ((a === m1Low && b === m2Low) || (a === m2Low && b === m1Low)) {
+          return { pair: p, rank: i + 1, total: pairs.length };
+        }
+      }
+
+      // 2. Canonical DrugBank ID match (handles synonyms like DHA vs Doconexent)
+      for (let i = 0; i < pairs.length; i++) {
+        const p = pairs[i];
+        const idA = resolveMedObjByName(p.drug_a)?.drugId;
+        const idB = resolveMedObjByName(p.drug_b)?.drugId;
+        if (idA && idB && ((idA === med1Obj.drugId && idB === med2Obj.drugId) || (idA === med2Obj.drugId && idB === med1Obj.drugId))) {
+          return { pair: p, rank: i + 1, total: pairs.length };
+        }
+      }
+      return null;
     }
 
-    function getPartnerMeds(pairs, med1) {
-      const partners = new Set();
-      pairs.forEach((p) => {
-        if (p.drug_a === med1) partners.add(p.drug_b);
-        else if (p.drug_b === med1) partners.add(p.drug_a);
-      });
-      return [...partners].sort((a, b) => a.localeCompare(b));
+    // -------------------------------------------------------------------------
+    // Instant In-Browser PrimeKG Evaluator for 1.1M+ Pairs
+    // -------------------------------------------------------------------------
+    function evaluateInstantPrimeKGPair(med1Obj, med2Obj, diseaseKey) {
+      const disease = resultsData.diseases[diseaseKey];
+      const dGenes = diseaseGeneSets[diseaseKey] || new Set();
+      const t1 = med1Obj.targets || [];
+      const t2 = med2Obj.targets || [];
+
+      function analyzeDrug(targets) {
+        const directHits = [];
+        const oneHopHits = []; // { target, gene }
+        for (const t of targets) {
+          if (dGenes.has(t.toUpperCase())) {
+            directHits.push(t);
+          } else {
+            const nbrs = ppiNeighborSets.get(t);
+            if (nbrs) {
+              for (const nb of nbrs) {
+                if (dGenes.has(nb.toUpperCase())) {
+                  oneHopHits.push({ target: t, gene: nb });
+                  break;
+                }
+              }
+            }
+          }
+        }
+        const totalHitCount = directHits.length + oneHopHits.length;
+        const hitRate = targets.length ? totalHitCount / targets.length : 0;
+        return { directHits, oneHopHits, totalHitCount, hitRate };
+      }
+
+      const r1 = analyzeDrug(t1);
+      const r2 = analyzeDrug(t2);
+
+      // 1. Target Match Score
+      let matchLabel = "Weak Match";
+      let matchCls = "val-amber";
+      if ((r1.directHits.length > 0 && r2.directHits.length > 0) || (r1.hitRate >= 0.35 && r2.hitRate >= 0.35 && (r1.directHits.length + r2.directHits.length) >= 1)) {
+        matchLabel = "Strong Match";
+        matchCls = "val-green";
+      } else if ((r1.totalHitCount > 0 && r2.totalHitCount > 0) || (r1.directHits.length + r2.directHits.length >= 1)) {
+        matchLabel = "Moderate Match";
+        matchCls = "val-blue";
+      }
+
+      // 2. Pathway Strategy (Complementary vs Overlapping)
+      const sharedTargets = t1.filter((t) => med2Obj.targetSet.has(t));
+      const sameDrug = med1Obj.key === med2Obj.key;
+      const isComplementary = !sameDrug && sharedTargets.length === 0 && t1.length > 0 && t2.length > 0;
+      const workLabel = isComplementary
+        ? "Complementary (Attacks disease from 2 angles)"
+        : "Overlapping (Redundant effect)";
+      const workCls = isComplementary ? "val-blue" : "val-red";
+
+      // 3. Safety Check (DrugBank DDI)
+      const hasDdi = med1Obj.ddiSet.has(med2Obj.drugId) || med2Obj.ddiSet.has(med1Obj.drugId);
+      const safetyLabel = hasDdi ? "Caution — Interaction Warning" : "Safe — No Interaction Conflict";
+      const safetyCls = hasDdi ? "val-amber" : "val-green";
+
+      // Deterministic Judge Synthesis
+      const aiGuessPos = t1.length > 0 && t2.length > 0 && sharedTargets.length === 0;
+      let finalPos = false;
+      if (!sameDrug) {
+        if (matchLabel === "Strong Match" && isComplementary) finalPos = true;
+        else if (matchLabel === "Moderate Match" && isComplementary && !hasDdi) finalPos = true;
+      }
+
+      let conf = 0.62;
+      if (finalPos) {
+        conf = matchLabel === "Strong Match" ? 0.86 : 0.76;
+        if (hasDdi) conf -= 0.12;
+      } else {
+        conf = sameDrug ? 0.95 : (matchLabel === "Weak Match" ? 0.78 : 0.71);
+        if (hasDdi) conf = Math.min(0.92, conf + 0.08);
+      }
+      conf = Math.round(conf * 100);
+
+      // 4-Card Plain-English Content
+      const supBullets = [];
+      if (t1.length) supBullets.push(`${med1Obj.name} acts on ${t1.length} known protein target${t1.length > 1 ? "s" : ""} (including ${t1.slice(0, 3).join(", ")}).`);
+      if (t2.length) supBullets.push(`${med2Obj.name} acts on ${t2.length} known protein target${t2.length > 1 ? "s" : ""} (including ${t2.slice(0, 3).join(", ")}).`);
+      if (r1.directHits.length || r1.oneHopHits.length) {
+        const g1 = r1.directHits[0] || r1.oneHopHits[0].gene;
+        supBullets.push(`${med1Obj.name} connects directly or within 1 step to ${disease.name} gene ${g1}.`);
+      }
+      if (r2.directHits.length || r2.oneHopHits.length) {
+        const g2 = r2.directHits[0] || r2.oneHopHits[0].gene;
+        supBullets.push(`${med2Obj.name} connects directly or within 1 step to ${disease.name} gene ${g2}.`);
+      }
+      if (isComplementary) {
+        supBullets.push(`Their protein targets do not collide, letting them attack ${disease.name} from two separate angles.`);
+      }
+
+      const critBullets = [];
+      if (sameDrug) critBullets.push(`You selected the exact same medicine twice (${med1Obj.name}).`);
+      if (sharedTargets.length) {
+        critBullets.push(`Overlapping targets: both medicines act on ${sharedTargets.slice(0, 4).join(", ")}, risking redundant effects or receptor competition.`);
+      }
+      if (hasDdi) {
+        critBullets.push(`DrugBank safety flag: a known drug-drug interaction record exists between ${med1Obj.name} and ${med2Obj.name}.`);
+      }
+      if (r1.totalHitCount === 0) {
+        critBullets.push(`${med1Obj.name} has no direct or 1-step protein connection to known ${disease.name} genes in PrimeKG.`);
+      }
+      if (r2.totalHitCount === 0) {
+        critBullets.push(`${med2Obj.name} has no direct or 1-step protein connection to known ${disease.name} genes in PrimeKG.`);
+      }
+      if (!critBullets.length) {
+        critBullets.push(`Even with clean database connections, clinical dosing and side effects require doctor oversight.`);
+      }
+
+      const claims = [];
+      if (t1[0]) claims.push({ text: `${med1Obj.name} targets ${t1[0]}`, status: "Supported" });
+      if (r1.oneHopHits[0]) claims.push({ text: `${r1.oneHopHits[0].target} connects to ${disease.name} gene ${r1.oneHopHits[0].gene}`, status: "Supported" });
+      else if (r1.directHits[0]) claims.push({ text: `${r1.directHits[0]} is directly linked to ${disease.name}`, status: "Supported" });
+      else claims.push({ text: `${med1Obj.name} reaches ${disease.name} genes within 1 hop`, status: "Unverifiable" });
+
+      if (t2[0]) claims.push({ text: `${med2Obj.name} targets ${t2[0]}`, status: "Supported" });
+      if (r2.oneHopHits[0]) claims.push({ text: `${r2.oneHopHits[0].target} connects to ${disease.name} gene ${r2.oneHopHits[0].gene}`, status: "Supported" });
+      else if (r2.directHits[0]) claims.push({ text: `${r2.directHits[0]} is directly linked to ${disease.name}`, status: "Supported" });
+      else claims.push({ text: `${med2Obj.name} reaches ${disease.name} genes within 1 hop`, status: "Unverifiable" });
+
+      if (sharedTargets.length) {
+        claims.push({ text: `${med1Obj.name} and ${med2Obj.name} both target ${sharedTargets[0]}`, status: "Supported" });
+      }
+
+      const aiGuessWord = aiGuessPos ? "Recommended" : "Not Recommended";
+      const finalWord = finalPos ? "Recommended" : "Not Recommended";
+      const explanation = finalPos
+        ? `PrimeKG confirms ${med1Obj.name} and ${med2Obj.name} act on separate targets (${t1.length} and ${t2.length} proteins) that reach ${disease.name} genes (${r1.totalHitCount + r2.totalHitCount} total target links)${hasDdi ? ", though a DrugBank interaction warning lowers confidence." : " with no known DrugBank interaction warning."}`
+        : `PrimeKG check advises against pairing ${med1Obj.name} and ${med2Obj.name} for ${disease.name}: ${sharedTargets.length ? `both collide on ${sharedTargets.slice(0, 2).join(", ")}` : (matchLabel === "Weak Match" ? "insufficient target links to disease genes" : "interaction warning outweighs modest target match")}.`;
+
+      const techNote = `Instant PrimeKG Graph Check: ${med1Obj.name} hits ${r1.directHits.length} direct + ${r1.oneHopHits.length} 1-hop disease genes (out of ${t1.length} targets) | ${med2Obj.name} hits ${r2.directHits.length} direct + ${r2.oneHopHits.length} 1-hop disease genes (out of ${t2.length} targets) | Shared targets = ${sharedTargets.length} | DrugBank interaction flag = ${hasDdi ? "Present" : "None"}`;
+
+      return {
+        isPrecomputed: false,
+        drugA: med1Obj.name,
+        drugB: med2Obj.name,
+        diseaseName: disease.name,
+        recommended: finalPos,
+        confPct: conf,
+        rankText: "Instant Database + Graph Check",
+        matchLabel, matchCls,
+        workLabel, workCls,
+        safetyLabel, safetyCls,
+        supBullets,
+        critBullets,
+        claims,
+        aiGuessWord,
+        aiGuessConf: aiGuessPos ? 66 : 64,
+        finalWord,
+        explanation,
+        techNote,
+      };
     }
 
-    function findPair(pairs, med1, med2) {
-      return (
-        pairs.find(
-          (p) =>
-            (p.drug_a === med1 && p.drug_b === med2) ||
-            (p.drug_a === med2 && p.drug_b === med1)
-        ) || pairs[0]
-      );
-    }
-
-    // Plain-English Mappers
-    function getMatchInfo(nm) {
-      const za = nm?.proximity_z_a ?? 0;
-      const zb = nm?.proximity_z_b ?? 0;
+    // -------------------------------------------------------------------------
+    // Pre-Computed Pair Adapter (for 180 pairs in results.json)
+    // -------------------------------------------------------------------------
+    function adaptPrecomputedPair(found, diseaseName) {
+      const { pair, rank, total } = found;
+      const nm = pair.network_metrics || {};
+      const za = nm.proximity_z_a ?? 0;
+      const zb = nm.proximity_z_b ?? 0;
       const minZ = Math.min(za, zb);
       const maxZ = Math.max(za, zb);
+
+      let matchLabel = "Weak Match", matchCls = "val-amber";
       if ((za < -1.65 && zb < -1.65) || (minZ < -1.65 && maxZ < 0)) {
-        return { label: "Strong Match", cls: "val-green" };
+        matchLabel = "Strong Match"; matchCls = "val-green";
+      } else if (minZ < -0.5) {
+        matchLabel = "Moderate Match"; matchCls = "val-blue";
       }
-      if (minZ < -0.5) {
-        return { label: "Moderate Match", cls: "val-blue" };
-      }
-      return { label: "Weak Match", cls: "val-amber" };
-    }
 
-    function getWorkTogetherInfo(nm) {
-      const sab = nm?.separation_sab ?? 0;
+      const sab = nm.separation_sab ?? 0;
+      const workLabel = sab >= -0.02
+        ? "Complementary (Attacks disease from 2 angles)"
+        : "Overlapping (Redundant effect)";
+      const workCls = sab >= -0.02 ? "val-blue" : "val-red";
+
+      const hasDdi = Boolean(pair.ddi_flag?.has_primekg_ddi_edge);
+      const safetyLabel = hasDdi ? "Caution — Interaction Warning" : "Safe — No Interaction Conflict";
+      const safetyCls = hasDdi ? "val-amber" : "val-green";
+
+      const vOnly = pair.verdicts?.llm_only || { label: "Negative", confidence: 0.55, rationale: "" };
+      const vKg = pair.verdicts?.llm_kg_verified || { label: "Negative", confidence: 0.55, rationale: "" };
+      const finalPos = vKg.label === "Positive";
+      const aiGuessWord = vOnly.label === "Positive" ? "Recommended" : "Not Recommended";
+      const finalWord = finalPos ? "Recommended" : "Not Recommended";
+
+      const supBullets = (pair.advocate_claims || []).map(
+        (c) => `${c.subject} ${String(c.relation || "relates to").replace(/_/g, " ")} ${c.object}`
+      );
       if (sab >= -0.02) {
-        return { label: "Complementary (Attacks disease from 2 angles)", cls: "val-blue" };
+        supBullets.push(`Both medicines act along complementary biological pathways for ${diseaseName}.`);
       }
-      return { label: "Overlapping (Redundant effect)", cls: "val-red" };
+
+      const critBullets = (pair.skeptic_claims || []).map(
+        (c) => `Concern: ${c.subject} ${String(c.relation || "relates to").replace(/_/g, " ")} ${c.object}`
+      );
+      if (hasDdi) critBullets.push(`Safety concern: a known DrugBank interaction warning exists between these medicines.`);
+      if (matchLabel === "Weak Match") critBullets.push(`Weak target match: at least one medicine lacks strong links to ${diseaseName} genes.`);
+
+      const claims = [...(pair.advocate_claims || []), ...(pair.skeptic_claims || [])].map((c) => ({
+        text: `${c.subject} ${String(c.relation || "relates to").replace(/_/g, " ")} ${c.object}`,
+        status: c.kg_status,
+      }));
+
+      const changed = vOnly.label !== vKg.label;
+      const prefix = changed
+        ? `Fact-checking flipped the initial AI guess from ${aiGuessWord} to ${finalWord}. `
+        : `Fact-checking confirmed the initial AI guess (${finalWord}) and calibrated confidence. `;
+
+      return {
+        isPrecomputed: true,
+        pairId: pair.pair_id,
+        drugA: pair.drug_a,
+        drugB: pair.drug_b,
+        diseaseName,
+        recommended: finalPos,
+        confPct: Math.round((vKg.confidence || 0.5) * 100),
+        rankText: `Ranked #${rank} out of ${total} audited pairs`,
+        matchLabel, matchCls,
+        workLabel, workCls,
+        safetyLabel, safetyCls,
+        supBullets: supBullets.length ? supBullets : [`Supports dual-pathway modulation for ${diseaseName}.`],
+        critBullets: critBullets.length ? critBullets : [`Standard clinical dosing caution advised.`],
+        claims,
+        aiGuessWord,
+        aiGuessConf: Math.round((vOnly.confidence || 0.5) * 100),
+        finalWord,
+        explanation: twoSentences(prefix + (vKg.rationale || vOnly.rationale || "")),
+        techNote: `Pre-computed 4-Agent + PrimeKG metrics: Target proximity z = ${fmtNum(za, 2)}, ${fmtNum(zb, 2)} | Pathway separation = ${fmtNum(sab, 2)} | Shortest graph hops = ${nm.shortest_path_length ?? "—"} | DrugBank interaction flag = ${hasDdi ? "Present" : "None"}`,
+      };
     }
 
-    function getSafetyInfo(ddiFlag) {
-      if (ddiFlag?.has_primekg_ddi_edge) {
-        return { label: "Caution — Interaction Warning", short: "Caution — Warning", cls: "val-amber", pill: "pill-amber" };
-      }
-      return { label: "Safe — No Interaction Conflict", short: "Safe — No Conflict", cls: "val-green", pill: "pill-green" };
-    }
-
-    function claimToPlainSentence(c) {
-      const rel = String(c.relation || "relates to").replace(/_/g, " ");
-      return `${c.subject} ${rel} ${c.object}`;
-    }
-
-    function factStatusBadge(kgStatus) {
-      if (kgStatus === "Supported") return { label: "Verified Fact", cls: "pill-green" };
-      if (kgStatus === "Contradicted") return { label: "False Claim Caught", cls: "pill-red" };
-      return { label: "Unproven in Database", cls: "pill-amber" };
-    }
-
-    function twoSentences(text) {
-      const clean = String(text || "").replace(/\s+/g, " ").trim();
-      if (!clean) return "";
-      const parts = clean.split(/(?<=[.!?])\s+/);
-      return parts.slice(0, 2).join(" ");
-    }
-
-    // Tab Switching
-    document.getElementById("tabBtnPair").addEventListener("click", () => {
-      document.getElementById("tabBtnPair").classList.add("active");
-      document.getElementById("tabBtnResearch").classList.remove("active");
-      document.getElementById("tabPanelPair").classList.remove("hidden");
-      document.getElementById("tabPanelResearch").classList.add("hidden");
-    });
-
-    document.getElementById("tabBtnResearch").addEventListener("click", () => {
-      document.getElementById("tabBtnResearch").classList.add("active");
-      document.getElementById("tabBtnPair").classList.remove("active");
-      document.getElementById("tabPanelResearch").classList.remove("hidden");
-      document.getElementById("tabPanelPair").classList.add("hidden");
-      renderResearchTab();
-    });
-
-    // Dropdown Population & Sync
-    function populateDiseaseSelect() {
+    // -------------------------------------------------------------------------
+    // Dropdown Population & Filtering (NO Forced Auto-Selection in Step 3)
+    // -------------------------------------------------------------------------
+    function renderDiseaseDropdown() {
+      const filterQ = (document.getElementById("diseaseFilter").value || "").trim().toLowerCase();
       const keys = Object.keys(resultsData.diseases);
       if (!currentDiseaseKey || !resultsData.diseases[currentDiseaseKey]) {
         currentDiseaseKey = keys[0];
       }
-      const html = keys
+      const filtered = keys.filter((k) => !filterQ || resultsData.diseases[k].name.toLowerCase().includes(filterQ));
+      const toShow = filtered.length ? filtered : keys;
+      if (!toShow.includes(currentDiseaseKey)) currentDiseaseKey = toShow[0];
+
+      document.getElementById("diseaseSelect").innerHTML = toShow
         .map((k) => {
           const d = resultsData.diseases[k];
-          return `<option value="${esc(k)}" ${k === currentDiseaseKey ? "selected" : ""}>${esc(d.name)} (${d.pair_count} pairs)</option>`;
+          return `<option value="${esc(k)}" ${k === currentDiseaseKey ? "selected" : ""}>${esc(d.name)} (${d.pair_count} audited pairs)</option>`;
         })
         .join("");
 
-      document.getElementById("diseaseSelect").innerHTML = html;
       const rSel = document.getElementById("researchDiseaseSelect");
       const prevR = rSel.value || currentDiseaseKey;
-      rSel.innerHTML = keys
-        .map((k) => `<option value="${esc(k)}">${esc(resultsData.diseases[k].name)}</option>`)
-        .join("");
+      rSel.innerHTML = keys.map((k) => `<option value="${esc(k)}">${esc(resultsData.diseases[k].name)}</option>`).join("");
       rSel.value = resultsData.diseases[prevR] ? prevR : currentDiseaseKey;
     }
 
-    function populateMedDropdowns(preserveMed1 = false) {
-      const pairs = getSortedPairs(currentDiseaseKey);
-      const meds = getUniqueMeds(pairs);
-      if (!preserveMed1 || !meds.includes(currentMed1)) {
-        currentMed1 = pairs[0]?.drug_a || meds[0] || "";
-      }
-      const m1Sel = document.getElementById("med1Select");
-      m1Sel.innerHTML = meds
-        .map((m) => `<option value="${esc(m)}" ${m === currentMed1 ? "selected" : ""}>${esc(m)}</option>`)
-        .join("");
+    function renderMed1Dropdown() {
+      const q = (document.getElementById("med1Filter").value || "").trim().toLowerCase();
+      const auditedPairs = getSortedAuditedPairs(currentDiseaseKey);
+      const auditedSet = new Set();
+      auditedPairs.forEach((p) => {
+        const m1 = resolveMedObjByName(p.drug_a);
+        const m2 = resolveMedObjByName(p.drug_b);
+        if (m1) auditedSet.add(m1.key);
+        if (m2) auditedSet.add(m2.key);
+      });
 
-      const partners = getPartnerMeds(pairs, currentMed1);
-      if (!partners.includes(currentMed2)) {
-        const topPartner = pairs.find((p) => p.drug_a === currentMed1 || p.drug_b === currentMed1);
-        currentMed2 = topPartner
-          ? (topPartner.drug_a === currentMed1 ? topPartner.drug_b : topPartner.drug_a)
-          : (partners[0] || "");
+      const matches = allMedicineList.filter((m) => !q || m.name.toLowerCase().includes(q));
+      const auditedMeds = matches.filter((m) => auditedSet.has(m.key));
+      const otherMeds = matches.filter((m) => !auditedSet.has(m.key));
+
+      if (!currentMed1Key || !medByKey.has(currentMed1Key)) {
+        const topObj = resolveMedObjByName(auditedPairs[0]?.drug_a);
+        currentMed1Key = topObj ? topObj.key : (allMedicineList[0]?.key || "");
       }
-      const m2Sel = document.getElementById("med2Select");
-      m2Sel.innerHTML = partners
-        .map((m) => `<option value="${esc(m)}" ${m === currentMed2 ? "selected" : ""}>${esc(m)}</option>`)
-        .join("");
+
+      let html = "";
+      if (auditedMeds.length) {
+        html += `<optgroup label="★ Audited Medicines in ${esc(resultsData.diseases[currentDiseaseKey].name)} (${auditedMeds.length})">`;
+        html += auditedMeds.map((m) => `<option value="${esc(m.key)}" ${m.key === currentMed1Key ? "selected" : ""}>★ ${esc(m.name)}</option>`).join("");
+        html += `</optgroup>`;
+      }
+      if (otherMeds.length) {
+        html += `<optgroup label="All Other PrimeKG Medicines (${otherMeds.length})">`;
+        html += otherMeds.map((m) => `<option value="${esc(m.key)}" ${m.key === currentMed1Key ? "selected" : ""}>${esc(m.name)}</option>`).join("");
+        html += `</optgroup>`;
+      }
+      if (!html) {
+        html = `<option value="">No medicines match "${esc(q)}"</option>`;
+      }
+      document.getElementById("med1Select").innerHTML = html;
     }
 
-    document.getElementById("diseaseSelect").addEventListener("change", (e) => {
-      currentDiseaseKey = e.target.value;
-      populateMedDropdowns(false);
-      renderPairResult();
-    });
+    function renderMed2Dropdown() {
+      const q = (document.getElementById("med2Filter").value || "").trim().toLowerCase();
+      const med1Obj = medByKey.get(currentMed1Key);
+      const auditedPairs = getSortedAuditedPairs(currentDiseaseKey);
 
-    document.getElementById("med1Select").addEventListener("change", (e) => {
-      currentMed1 = e.target.value;
-      populateMedDropdowns(true);
-      renderPairResult();
-    });
+      // Collect partners that have a pre-computed 4-agent result with Med 1
+      const auditedPartnerKeys = new Set();
+      if (med1Obj) {
+        auditedPairs.forEach((p) => {
+          const objA = resolveMedObjByName(p.drug_a);
+          const objB = resolveMedObjByName(p.drug_b);
+          if (objA && objA.drugId === med1Obj.drugId && objB) auditedPartnerKeys.add(objB.key);
+          else if (objB && objB.drugId === med1Obj.drugId && objA) auditedPartnerKeys.add(objA.key);
+        });
+      }
 
-    document.getElementById("med2Select").addEventListener("change", (e) => {
-      currentMed2 = e.target.value;
-      renderPairResult();
-    });
+      const matches = allMedicineList.filter((m) => m.key !== currentMed1Key && (!q || m.name.toLowerCase().includes(q)));
+      const auditedPartners = matches.filter((m) => auditedPartnerKeys.has(m.key));
+      const otherMeds = matches.filter((m) => !auditedPartnerKeys.has(m.key));
 
-    document.getElementById("showExplanationBtn").addEventListener("click", () => {
-      renderPairResult();
-      document.getElementById("verdictBanner").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+      let html = `<option value="" ${!currentMed2Key ? "selected" : ""}>-- Choose Second Medicine --</option>`;
+      if (auditedPartners.length) {
+        html += `<optgroup label="★ Full 4-Agent AI + Database Audited Partners (${auditedPartners.length})">`;
+        html += auditedPartners.map((m) => `<option value="${esc(m.key)}" ${m.key === currentMed2Key ? "selected" : ""}>★ ${esc(m.name)}</option>`).join("");
+        html += `</optgroup>`;
+      }
+      if (otherMeds.length) {
+        html += `<optgroup label="All Other PrimeKG Medicines (Instant Database + Graph Check: ${otherMeds.length})">`;
+        html += otherMeds.map((m) => `<option value="${esc(m.key)}" ${m.key === currentMed2Key ? "selected" : ""}>${esc(m.name)}</option>`).join("");
+        html += `</optgroup>`;
+      }
+      document.getElementById("med2Select").innerHTML = html;
+    }
 
-    // Render Tab 1 Result + 4 Cards + Top 10 List
-    function renderPairResult() {
+    // -------------------------------------------------------------------------
+    // Render Result View & Top-10 Table
+    // -------------------------------------------------------------------------
+    function renderCurrentView() {
       const disease = resultsData.diseases[currentDiseaseKey];
-      const sortedPairs = getSortedPairs(currentDiseaseKey);
-      const pair = findPair(sortedPairs, currentMed1, currentMed2);
-      if (!pair) return;
+      const sortedPairs = getSortedAuditedPairs(currentDiseaseKey);
+      const med1Obj = medByKey.get(currentMed1Key);
+      const med2Obj = currentMed2Key ? medByKey.get(currentMed2Key) : null;
 
-      const rankIndex = sortedPairs.findIndex((p) => p.pair_id === pair.pair_id) + 1;
-      const vOnly = pair.verdicts?.llm_only || { label: "Negative", confidence: 0.5, rationale: "" };
-      const vKg = pair.verdicts?.llm_kg_verified || { label: "Negative", confidence: 0.5, rationale: "" };
-      const isRec = vKg.label === "Positive";
-      const confPct = Math.round((vKg.confidence || 0.5) * 100);
+      let activePrecomputedId = null;
 
-      // 1. Verdict Banner
-      const banner = document.getElementById("verdictBanner");
-      banner.className = `verdict-banner ${isRec ? "good" : "bad"}`;
-      document.getElementById("verdictHeadline").textContent = isRec
-        ? "RECOMMENDED COMBINATION"
-        : "NOT RECOMMENDED";
-      document.getElementById("verdictPairName").textContent = `${pair.drug_a} + ${pair.drug_b} (${disease.name})`;
-      document.getElementById("verdictRankBadge").textContent = `Ranked #${rankIndex} out of ${sortedPairs.length} pairs`;
-      document.getElementById("verdictConfText").textContent = `${confPct}% Confidence`;
-      document.getElementById("verdictConfFill").style.width = `${confPct}%`;
+      if (!med1Obj || !med2Obj) {
+        document.getElementById("chooseSecondPrompt").classList.remove("hidden");
+        document.getElementById("resultSection").classList.add("hidden");
+        document.getElementById("selectorHint").textContent = "Step 3: Choose a second medicine from 1,500+ options above.";
+      } else {
+        document.getElementById("chooseSecondPrompt").classList.add("hidden");
+        document.getElementById("resultSection").classList.remove("hidden");
 
-      // 3 Summary Boxes
-      const nm = pair.network_metrics || {};
-      const matchInfo = getMatchInfo(nm);
-      const workInfo = getWorkTogetherInfo(nm);
-      const safetyInfo = getSafetyInfo(pair.ddi_flag);
+        const pre = findPrecomputedPair(currentDiseaseKey, med1Obj, med2Obj);
+        const view = pre
+          ? adaptPrecomputedPair(pre, disease.name)
+          : evaluateInstantPrimeKGPair(med1Obj, med2Obj, currentDiseaseKey);
 
-      document.getElementById("summaryBoxes").innerHTML = `
-        <div class="summary-box">
-          <div class="summary-box-title">Disease Target Match</div>
-          <div class="summary-box-value ${matchInfo.cls}">${esc(matchInfo.label)}</div>
-        </div>
-        <div class="summary-box">
-          <div class="summary-box-title">How They Work Together</div>
-          <div class="summary-box-value ${workInfo.cls}">${esc(workInfo.label)}</div>
-        </div>
-        <div class="summary-box">
-          <div class="summary-box-title">Safety Check</div>
-          <div class="summary-box-value ${safetyInfo.cls}">${esc(safetyInfo.label)}</div>
-        </div>
-      `;
+        if (pre) activePrecomputedId = pre.pair.pair_id;
 
-      document.getElementById("rawTechNote").textContent =
-        `Technical reference values: Target proximity z = ${fmtNum(nm.proximity_z_a, 2)}, ${fmtNum(nm.proximity_z_b, 2)} | Pathway separation = ${fmtNum(nm.separation_sab, 2)} | Shortest graph hops = ${nm.shortest_path_length ?? "—"} | DrugBank interaction flag = ${pair.ddi_flag?.has_primekg_ddi_edge ? "Present" : "None"}`;
+        document.getElementById("selectorHint").textContent = view.isPrecomputed
+          ? "Showing full pre-computed 4-Agent AI + PrimeKG evaluation."
+          : "Showing instant in-browser PrimeKG database + graph check.";
 
-      // 2. 4-Step Debate Cards
-      const advClaims = pair.advocate_claims || [];
-      const skpClaims = pair.skeptic_claims || [];
+        const banner = document.getElementById("verdictBanner");
+        banner.className = `verdict-banner ${view.recommended ? "good" : "bad"}`;
+        document.getElementById("verdictHeadline").textContent = view.recommended
+          ? "RECOMMENDED COMBINATION"
+          : "NOT RECOMMENDED";
+        document.getElementById("verdictPairName").textContent = `${view.drugA} + ${view.drugB} (${view.diseaseName})`;
 
-      const advBullets = advClaims.map((c) => `<li>${esc(claimToPlainSentence(c))}</li>`);
-      if (workInfo.label.startsWith("Complementary")) {
-        advBullets.push(`<li>Both medicines appear to act along complementary biological pathways for ${esc(disease.name)}.</li>`);
+        const sTag = document.getElementById("verdictSourceTag");
+        sTag.textContent = view.isPrecomputed
+          ? "Full 4-Agent AI + Database Audited Pair"
+          : "Instant PrimeKG Graph Check (1.1M+ Pair Mode)";
+        sTag.className = `source-tag ${view.isPrecomputed ? "tag-ai" : "tag-instant"}`;
+
+        document.getElementById("verdictRankBadge").textContent = view.rankText;
+        document.getElementById("verdictConfText").textContent = `${view.confPct}% Confidence`;
+        document.getElementById("verdictConfFill").style.width = `${view.confPct}%`;
+
+        document.getElementById("summaryBoxes").innerHTML = `
+          <div class="summary-box">
+            <div class="summary-box-title">Disease Target Match</div>
+            <div class="summary-box-value ${view.matchCls}">${esc(view.matchLabel)}</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-box-title">How They Work Together</div>
+            <div class="summary-box-value ${view.workCls}">${esc(view.workLabel)}</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-box-title">Safety Check</div>
+            <div class="summary-box-value ${view.safetyCls}">${esc(view.safetyLabel)}</div>
+          </div>
+        `;
+        document.getElementById("rawTechNote").textContent = view.techNote;
+
+        document.getElementById("supporterList").innerHTML = view.supBullets.map((b) => `<li>${esc(b)}</li>`).join("");
+        document.getElementById("criticList").innerHTML = view.critBullets.map((b) => `<li>${esc(b)}</li>`).join("");
+
+        document.getElementById("factCheckList").innerHTML = view.claims.length
+          ? view.claims.map((c) => {
+              const cls = c.status === "Supported" ? "pill-green" : c.status === "Contradicted" ? "pill-red" : "pill-amber";
+              const lbl = c.status === "Supported" ? "Verified Fact" : c.status === "Contradicted" ? "False Claim Caught" : "Unproven in Database";
+              return `<div class="claim-row"><div class="claim-text">${esc(c.text)}</div><span class="status-pill ${cls}">${lbl}</span></div>`;
+            }).join("")
+          : `<p style="margin:0;color:var(--muted);">No biological claims recorded for this pair.</p>`;
+
+        document.getElementById("judgeSplit").innerHTML = `
+          <div class="judge-side">
+            <div class="judge-side-lbl">${view.isPrecomputed ? "What AI Guessed Alone" : "Initial Target Check"}</div>
+            <div class="judge-side-verdict ${view.aiGuessWord === "Recommended" ? "val-green" : "val-red"}">${view.aiGuessWord}</div>
+            <div style="font-size:15px;color:var(--muted);">${view.aiGuessConf}% confidence</div>
+          </div>
+          <div class="judge-side verified">
+            <div class="judge-side-lbl">Final Verdict After Fact-Checking</div>
+            <div class="judge-side-verdict ${view.recommended ? "val-green" : "val-red"}">${view.finalWord}</div>
+            <div style="font-size:15px;color:var(--muted);">${view.confPct}% confidence</div>
+          </div>
+        `;
+        document.getElementById("judgeExplanation").textContent = view.explanation;
       }
-      document.getElementById("supporterList").innerHTML = advBullets.length
-        ? advBullets.join("")
-        : `<li>May offer dual-pathway support for ${esc(disease.name)}.</li>`;
 
-      const skpBullets = skpClaims.map((c) => `<li>Concern: ${esc(claimToPlainSentence(c))}</li>`);
-      if (pair.ddi_flag?.has_primekg_ddi_edge) {
-        skpBullets.push(`<li>Safety concern: a known drug interaction warning exists between these medicines.</li>`);
-      }
-      if (matchInfo.label === "Weak Match") {
-        skpBullets.push(`<li>Weak target match: at least one medicine lacks strong links to ${esc(disease.name)} genes.</li>`);
-      }
-      document.getElementById("criticList").innerHTML = skpBullets.length
-        ? skpBullets.join("")
-        : `<li>No specific mechanism risks flagged beyond standard clinical caution.</li>`;
-
-      const allClaims = [...advClaims, ...skpClaims];
-      document.getElementById("factCheckList").innerHTML = allClaims.length
-        ? allClaims
-            .map((c) => {
-              const st = factStatusBadge(c.kg_status);
-              return `
-                <div class="claim-row">
-                  <div class="claim-text">${esc(claimToPlainSentence(c))}</div>
-                  <span class="status-pill ${st.cls}">${esc(st.label)}</span>
-                </div>
-              `;
-            })
-            .join("")
-        : `<p style="margin:0;color:var(--muted);">No biological claims recorded for this pair.</p>`;
-
-      const aiGuessWord = vOnly.label === "Positive" ? "Recommended" : "Not Recommended";
-      const kgFinalWord = vKg.label === "Positive" ? "Recommended" : "Not Recommended";
-      const changed = vOnly.label !== vKg.label;
-      const changeSummary = changed
-        ? `Fact-checking against the medical database flipped the initial AI guess from ${aiGuessWord} to ${kgFinalWord}. `
-        : `Fact-checking confirmed the initial AI assessment (${kgFinalWord}) and calibrated the final confidence score. `;
-
-      document.getElementById("judgeSplit").innerHTML = `
-        <div class="judge-side">
-          <div class="judge-side-lbl">What AI Guessed Alone</div>
-          <div class="judge-side-verdict ${vOnly.label === "Positive" ? "val-green" : "val-red"}">${aiGuessWord}</div>
-          <div style="font-size:15px;color:var(--muted);">${Math.round((vOnly.confidence || 0.5) * 100)}% confidence</div>
-        </div>
-        <div class="judge-side verified">
-          <div class="judge-side-lbl">Final Verdict After Fact-Checking</div>
-          <div class="judge-side-verdict ${vKg.label === "Positive" ? "val-green" : "val-red"}">${kgFinalWord}</div>
-          <div style="font-size:15px;color:var(--muted);">${confPct}% confidence</div>
-        </div>
-      `;
-
-      document.getElementById("judgeExplanation").textContent =
-        twoSentences(changeSummary + (vKg.rationale || vOnly.rationale || ""));
-
-      // 3. Top-10 Recommended Pairs List
+      // Top 10 Pre-computed Table
       const top10 = sortedPairs.slice(0, 10);
-      document.getElementById("top10Title").textContent = `Top ${top10.length} Pairs — ${disease.name}`;
+      document.getElementById("top10Title").textContent = `Top ${top10.length} Audited Pairs — ${disease.name}`;
       document.getElementById("top10Body").innerHTML = top10
         .map((p, idx) => {
-          const sInfo = getSafetyInfo(p.ddi_flag);
-          const fLabel = p.verdicts?.llm_kg_verified?.label === "Positive" ? "Recommended" : "Not Recommended";
-          const fPill = p.verdicts?.llm_kg_verified?.label === "Positive" ? "pill-green" : "pill-red";
-          const isSel = p.pair_id === pair.pair_id ? "selected" : "";
+          const hasDdi = Boolean(p.ddi_flag?.has_primekg_ddi_edge);
+          const rec = p.verdicts?.llm_kg_verified?.label === "Positive";
+          const isSel = activePrecomputedId && p.pair_id === activePrecomputedId ? "selected" : "";
           return `
             <tr class="pair-row ${isSel}" data-da="${esc(p.drug_a)}" data-db="${esc(p.drug_b)}">
               <td><strong>#${idx + 1}</strong></td>
               <td><strong>${esc(p.drug_a)}</strong> + <strong>${esc(p.drug_b)}</strong></td>
-              <td><span class="status-pill ${sInfo.pill}">${esc(sInfo.short)}</span></td>
-              <td><span class="status-pill ${fPill}">${fLabel}</span></td>
+              <td><span class="status-pill ${hasDdi ? "pill-amber" : "pill-green"}">${hasDdi ? "Caution — Warning" : "Safe — No Conflict"}</span></td>
+              <td><span class="status-pill ${rec ? "pill-green" : "pill-red"}">${rec ? "Recommended" : "Not Recommended"}</span></td>
             </tr>
           `;
         })
@@ -997,20 +1369,28 @@
 
       document.querySelectorAll("#top10Body .pair-row").forEach((row) => {
         row.addEventListener("click", () => {
-          currentMed1 = row.dataset.da;
-          currentMed2 = row.dataset.db;
-          populateMedDropdowns(true);
-          renderPairResult();
+          const objA = resolveMedObjByName(row.dataset.da);
+          const objB = resolveMedObjByName(row.dataset.db);
+          document.getElementById("med1Filter").value = "";
+          document.getElementById("med2Filter").value = "";
+          currentMed1Key = objA ? objA.key : currentMed1Key;
+          currentMed2Key = objB ? objB.key : "";
+          renderMed1Dropdown();
+          renderMed2Dropdown();
+          renderCurrentView();
           document.getElementById("selectorCard").scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
     }
 
-    // Render Tab 2 (Research & Accuracy Data)
+    // -------------------------------------------------------------------------
+    // Tab 2: Research & Accuracy Data
+    // -------------------------------------------------------------------------
     function renderResearchTab() {
       if (!resultsData?.diseases) return;
       const keys = Object.keys(resultsData.diseases);
-      const totalPairs = keys.reduce((s, k) => s + (resultsData.diseases[k].pair_count || 0), 0);
+      const totalAuditedPairs = keys.reduce((s, k) => s + (resultsData.diseases[k].pair_count || 0), 0);
+      const meta = drugIndexData?.meta || {};
 
       document.getElementById("researchStatsGrid").innerHTML = `
         <div class="stat-box">
@@ -1019,9 +1399,9 @@
           <div style="font-size:15px;color:var(--muted);">3 Groq+KG Deep Debate · ${keys.length - 3} PrimeKG</div>
         </div>
         <div class="stat-box">
-          <div class="summary-box-title">Total Evaluated Pairs</div>
-          <div class="stat-num">${totalPairs}</div>
-          <div style="font-size:15px;color:var(--muted);">Includes 50 audited AD pairs (from 280 raw)</div>
+          <div class="summary-box-title">PrimeKG Pairs Indexed</div>
+          <div class="stat-num">${(meta.combination_count || 1154440).toLocaleString("en-US")}</div>
+          <div style="font-size:15px;color:var(--muted);">${(meta.drug_count || 1520).toLocaleString("en-US")} drugs · ${totalAuditedPairs} deep-audited</div>
         </div>
         <div class="stat-box">
           <div class="summary-box-title">Stripped DrugBank DDIs</div>
@@ -1072,21 +1452,104 @@
         .join("");
     }
 
+    // -------------------------------------------------------------------------
+    // Event Wiring
+    // -------------------------------------------------------------------------
+    document.getElementById("tabBtnPair").addEventListener("click", () => {
+      document.getElementById("tabBtnPair").classList.add("active");
+      document.getElementById("tabBtnResearch").classList.remove("active");
+      document.getElementById("tabPanelPair").classList.remove("hidden");
+      document.getElementById("tabPanelResearch").classList.add("hidden");
+    });
+
+    document.getElementById("tabBtnResearch").addEventListener("click", () => {
+      document.getElementById("tabBtnResearch").classList.add("active");
+      document.getElementById("tabBtnPair").classList.remove("active");
+      document.getElementById("tabPanelResearch").classList.remove("hidden");
+      document.getElementById("tabPanelPair").classList.add("hidden");
+      renderResearchTab();
+    });
+
+    document.getElementById("diseaseFilter").addEventListener("input", () => {
+      renderDiseaseDropdown();
+      currentMed1Key = "";
+      currentMed2Key = "";
+      renderMed1Dropdown();
+      renderMed2Dropdown();
+      renderCurrentView();
+    });
+
+    document.getElementById("diseaseSelect").addEventListener("change", (e) => {
+      currentDiseaseKey = e.target.value;
+      document.getElementById("med1Filter").value = "";
+      document.getElementById("med2Filter").value = "";
+      currentMed1Key = "";
+      currentMed2Key = "";
+      renderMed1Dropdown();
+      renderMed2Dropdown();
+      renderCurrentView();
+    });
+
+    document.getElementById("med1Filter").addEventListener("input", renderMed1Dropdown);
+    document.getElementById("med2Filter").addEventListener("input", renderMed2Dropdown);
+
+    document.getElementById("med1Select").addEventListener("change", (e) => {
+      currentMed1Key = e.target.value;
+      // Never auto-lock Step 3 when Step 2 changes: reset Step 3 cleanly
+      currentMed2Key = "";
+      document.getElementById("med2Filter").value = "";
+      renderMed2Dropdown();
+      renderCurrentView();
+    });
+
+    document.getElementById("med2Select").addEventListener("change", (e) => {
+      currentMed2Key = e.target.value;
+      renderCurrentView();
+    });
+
+    document.getElementById("showExplanationBtn").addEventListener("click", () => {
+      renderCurrentView();
+      const targetEl = currentMed2Key
+        ? document.getElementById("verdictBanner")
+        : document.getElementById("chooseSecondPrompt");
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     document.getElementById("researchDiseaseSelect").addEventListener("change", renderResearchTab);
 
-    // Boot from ./results.json
+    // -------------------------------------------------------------------------
+    // Boot: Load both ./results.json and ./drug_index.json
+    // -------------------------------------------------------------------------
     (async function init() {
       try {
-        const res = await fetch("./results.json", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        resultsData = await res.json();
-        populateDiseaseSelect();
-        populateMedDropdowns(false);
-        renderPairResult();
+        const [resR, resD] = await Promise.all([
+          fetch("./results.json", { cache: "no-store" }),
+          fetch("./drug_index.json", { cache: "no-store" }),
+        ]);
+        if (!resR.ok) throw new Error(`results.json HTTP ${resR.status}`);
+        if (!resD.ok) throw new Error(`drug_index.json HTTP ${resD.status}`);
+        resultsData = await resR.json();
+        drugIndexData = await resD.json();
+
+        buildLookups();
+
+        const totalCombos = drugIndexData?.meta?.combination_count || 1154440;
+        document.getElementById("comboCountBadge").textContent =
+          `1,124,250+ Medicine Combinations Available (${totalCombos.toLocaleString("en-US")} indexed)`;
+
+        renderDiseaseDropdown();
+        const topPair = getSortedAuditedPairs(currentDiseaseKey)[0];
+        if (topPair) {
+          currentMed1Key = resolveMedObjByName(topPair.drug_a)?.key || "";
+          currentMed2Key = resolveMedObjByName(topPair.drug_b)?.key || "";
+        }
+        renderMed1Dropdown();
+        renderMed2Dropdown();
+        renderCurrentView();
       } catch (err) {
         const errBox = document.getElementById("loadErrorBox");
         errBox.classList.remove("hidden");
-        errBox.textContent = `Unable to load ./results.json (${err.message}). If viewing locally, start a server (e.g., python -m http.server 8080) or open the live GitHub Pages URL.`;
+        errBox.textContent = `Unable to load ./results.json and ./drug_index.json (${err.message}). If viewing locally, serve over HTTP (e.g., python -m http.server 8080) or open your GitHub Pages URL.`;
       }
     })();
   </script>
