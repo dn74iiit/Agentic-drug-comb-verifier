@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -32,7 +33,13 @@ function formatCompactMillions(n: number): string {
 }
 
 export function OverviewPage({ summaryMetrics, nullDistribution }: OverviewPageProps) {
-  const { dataset_stats: stats, arms } = summaryMetrics;
+  const { dataset_stats: stats, arms: defaultArms, arms_tier1, arms_tier2 } = summaryMetrics;
+  const hasTierToggle = Boolean(arms_tier1?.length && arms_tier2?.length);
+  const [selectedTier, setSelectedTier] = useState<'tier2' | 'tier1'>('tier2');
+  const arms =
+    hasTierToggle && selectedTier === 'tier1'
+      ? (arms_tier1 ?? defaultArms)
+      : (arms_tier2 ?? defaultArms);
   const cleanRows = stats.raw_rows - stats.corrupted_rows_removed;
 
   const bestArm = arms.reduce(
@@ -89,7 +96,11 @@ export function OverviewPage({ summaryMetrics, nullDistribution }: OverviewPageP
             <span className="font-mono font-semibold text-emerald-700">
               {stats.clean_primekg_mapped_pairs}
             </span>{' '}
-            pairs usable in the PrimeKG evaluation (only 7 negatives)
+            Tier 1 lit pairs ·{' '}
+            <span className="font-mono font-semibold text-sky-700">
+              {stats.tier2_balanced_pairs ?? stats.clean_primekg_mapped_pairs}
+            </span>{' '}
+            Tier 2 balanced (1:1)
           </p>
         </div>
 
@@ -163,9 +174,35 @@ export function OverviewPage({ summaryMetrics, nullDistribution }: OverviewPageP
                 4-Arm Benchmark Comparison
               </h2>
               <p className="text-sm text-slate-600">
-                Imbalance-robust evaluation comparing Naive Overlap, KG-Only, LLM-Only, and LLM + KG Verified.
+                Imbalance-robust evaluation comparing Naive Overlap, KG-Only, LLM-Only, and LLM + KG + PubMed RAG.
               </p>
             </div>
+            {hasTierToggle && (
+              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium">
+                <button
+                  type="button"
+                  onClick={() => setSelectedTier('tier2')}
+                  className={`rounded-md px-2.5 py-1 transition-colors ${
+                    selectedTier === 'tier2'
+                      ? 'bg-slate-900 text-white'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Tier 2 Balanced (n={stats.tier2_balanced_pairs ?? 86})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedTier('tier1')}
+                  className={`rounded-md px-2.5 py-1 transition-colors ${
+                    selectedTier === 'tier1'
+                      ? 'bg-slate-900 text-white'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Tier 1 Lit (n={stats.clean_primekg_mapped_pairs})
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="h-80 w-full">

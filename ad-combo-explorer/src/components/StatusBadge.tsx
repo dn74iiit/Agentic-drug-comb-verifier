@@ -26,12 +26,14 @@ export function variantForStatus(label: string): BadgeVariant {
       return 'emerald';
     case 'Negative':
     case 'Contradicted':
+    case 'Refuted':
     case 'Retracted':
     case 'Non-AD':
     case 'Label Conflict':
     case 'False':
       return 'rose';
     case 'Unverifiable':
+    case 'Unsupported':
     case 'Non-Drug/Toxin':
     case 'Duplicate':
     case 'Unclear':

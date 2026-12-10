@@ -1,0 +1,226 @@
+{
+  "n_overlap_unverifiable": 23,
+  "exact_3class_agreement": 0.6087,
+  "exact_3class_matches": 14,
+  "binary_supported_agreement": 0.6087,
+  "binary_supported_matches": 14,
+  "cohen_kappa_3class": 0.2099,
+  "cohen_kappa_binary": 0.0461,
+  "confusion_matrix": {
+    "Refuted -> Refuted": 1,
+    "Supported -> Refuted": 1,
+    "Supported -> Supported": 1,
+    "Supported -> Unsupported": 7,
+    "Unsupported -> Supported": 1,
+    "Unsupported -> Unsupported": 12
+  },
+  "per_claim": [
+    {
+      "claim_id": "C3",
+      "triple_text": "(Curcumin, inhibits, BACE1)",
+      "human_label": "Supported",
+      "groq_rag_label": "Supported",
+      "groq_rag_pmid": "39724945",
+      "human_pmid": "31595422",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C18",
+      "triple_text": "(Acamprosate, interacts_with, Baclofen)",
+      "human_label": "Supported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "26542362",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C21",
+      "triple_text": "(SREBF2, targets, ABCA1)",
+      "human_label": "Supported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "33849389",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C29",
+      "triple_text": "(Galantamine, targets, CHRNA4)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C43",
+      "triple_text": "(LMTM, targets, MAPT)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C52",
+      "triple_text": "(Insulin, inhibits, NAGLU)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "31309128",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C63",
+      "triple_text": "(Metformin, inhibits, AMPK)",
+      "human_label": "Refuted",
+      "groq_rag_label": "Refuted",
+      "groq_rag_pmid": "35197629",
+      "human_pmid": "28776086",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C77",
+      "triple_text": "(Melatonin, interacts_with, ACHE)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "40141333",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C95",
+      "triple_text": "(DEX, interacts_with, TOF)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Supported",
+      "groq_rag_pmid": "32458079",
+      "human_pmid": "32291536",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C107",
+      "triple_text": "(Continuous progesterone therapy, does_not_target, Neuroprotective estrogen signaling pathways)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C111",
+      "triple_text": "(Cilostazol, targets, ADORA2A)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C121",
+      "triple_text": "(Indomethacin, interacts_with, NFKB1)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "36915642",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C122",
+      "triple_text": "(INDO, interacts_with, DEX)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "2123510",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C169",
+      "triple_text": "(MEMANTINE, interacts_with, FLUOXETINE)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "38993656",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C170",
+      "triple_text": "(MEMANTINE, targets, SLC6A4)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C204",
+      "triple_text": "(Erythropoietin, inhibits, ERK1/2 (MAPK1) signaling)",
+      "human_label": "Supported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "30863710",
+      "human_pmid": "30863710",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C205",
+      "triple_text": "(Curcumin, activates, ERK1/2 (MAPK1) signaling)",
+      "human_label": "Supported",
+      "groq_rag_label": "Refuted",
+      "groq_rag_pmid": "39507234",
+      "human_pmid": "17786026",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C210",
+      "triple_text": "(Hesperidin, does_not_target, CHRNA7)",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "",
+      "exact_match": true
+    },
+    {
+      "claim_id": "C217",
+      "triple_text": "(Epigallocatechin gallate, activates, NFE2L2)",
+      "human_label": "Supported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "34942962",
+      "human_pmid": "34942962",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C248",
+      "triple_text": "(Berberine, interacts_with, Curcumin)",
+      "human_label": "Supported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "31841506",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C277",
+      "triple_text": "(Resveratrol, inhibits, NFkB)",
+      "human_label": "Supported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "24020126",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C280",
+      "triple_text": "(Rifampicin, interacts_with, Resveratrol)",
+      "human_label": "Supported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "25302422",
+      "human_pmid": "37913641",
+      "exact_match": false
+    },
+    {
+      "claim_id": "C285",
+      "triple_text": "(Metformin, inhibits, SIRT1 (HGNC: 10293))",
+      "human_label": "Unsupported",
+      "groq_rag_label": "Unsupported",
+      "groq_rag_pmid": "",
+      "human_pmid": "",
+      "exact_match": true
+    }
+  ]
+}

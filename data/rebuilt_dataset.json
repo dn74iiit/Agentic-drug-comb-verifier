@@ -8,6 +8,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00163",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -19,6 +21,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB00843",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -30,6 +34,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": "DB07767",
+  "map_method_a": "unmatched",
+  "map_method_b": "lower",
   "tier": 1
  },
  {
@@ -41,6 +47,8 @@
   "audit_status": "Kept",
   "id_a": "DB08162",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -52,6 +60,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB12116",
   "id_b": "DB07767",
+  "map_method_a": "synonym",
+  "map_method_b": "lower",
   "tier": 2
  },
  {
@@ -63,6 +73,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB01076",
   "id_b": "DB00328",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -74,6 +86,8 @@
   "audit_status": "Kept",
   "id_a": "DB11672",
   "id_b": "DB03756",
+  "map_method_a": "exact",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -85,6 +99,8 @@
   "audit_status": "Kept",
   "id_a": "DB11672",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -96,6 +112,8 @@
   "audit_status": "Kept",
   "id_a": "DB11672",
   "id_b": "DB12116",
+  "map_method_a": "exact",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -107,6 +125,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB12034",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -118,6 +138,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00175",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -129,6 +151,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -140,6 +164,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -151,6 +177,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -162,6 +190,8 @@
   "audit_status": "Kept",
   "id_a": "DB03756",
   "id_b": null,
+  "map_method_a": "synonym",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -173,6 +203,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -184,6 +216,8 @@
   "audit_status": "Kept",
   "id_a": "DB00659",
   "id_b": "DB00181",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -195,6 +229,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -206,6 +242,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -217,6 +255,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -228,6 +268,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -239,6 +281,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -250,6 +294,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -261,6 +307,8 @@
   "audit_status": "Kept",
   "id_a": "DB01076",
   "id_b": "DB02509",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -272,6 +320,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -283,6 +333,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -294,6 +346,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -305,6 +359,8 @@
   "audit_status": "Kept",
   "id_a": "DB00184",
   "id_b": "DB00674",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -316,6 +372,8 @@
   "audit_status": "Kept",
   "id_a": "DB01043",
   "id_b": "DB00843",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -327,6 +385,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -338,6 +398,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -349,6 +411,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -360,6 +424,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB01356",
   "id_b": null,
+  "map_method_a": "synonym",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -371,6 +437,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -382,6 +450,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -393,6 +463,8 @@
   "audit_status": "Kept",
   "id_a": "DB00396",
   "id_b": "DB00783",
+  "map_method_a": "exact",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -404,6 +476,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -415,6 +489,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -426,6 +502,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -437,6 +515,8 @@
   "audit_status": "Label Conflict",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -448,6 +528,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -459,6 +541,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -470,6 +554,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -481,6 +567,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -492,6 +580,8 @@
   "audit_status": "Kept",
   "id_a": "DB08167",
   "id_b": "DB00989",
+  "map_method_a": "synonym",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -503,6 +593,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB01645",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -514,6 +606,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -525,6 +619,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -536,6 +632,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -547,6 +645,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00674",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -558,6 +658,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB01043",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -569,6 +671,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -580,6 +684,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00674",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -591,6 +697,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB01043",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -602,6 +710,8 @@
   "audit_status": "Label Conflict",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -613,6 +723,8 @@
   "audit_status": "Kept",
   "id_a": "DB00731",
   "id_b": "DB00030",
+  "map_method_a": "exact",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -623,8 +735,10 @@
   "pmid": "35093435",
   "audit_status": "Kept",
   "id_a": "DB00030",
-  "id_b": null,
-  "tier": 1
+  "id_b": "DB00163",
+  "map_method_a": "synonym",
+  "map_method_b": "salt_stripped",
+  "tier": 3
  },
  {
   "row_id": 58,
@@ -635,6 +749,8 @@
   "audit_status": "Kept",
   "id_a": "DB00989",
   "id_b": "DB00788",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -646,6 +762,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00989",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -657,6 +775,8 @@
   "audit_status": "Kept",
   "id_a": "DB01043",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -668,6 +788,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -679,6 +801,8 @@
   "audit_status": "Kept",
   "id_a": "DB00331",
   "id_b": "DB06176",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -690,6 +814,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -701,6 +827,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB01037",
   "id_b": "DB00843",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -712,6 +840,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -723,6 +853,8 @@
   "audit_status": "Kept",
   "id_a": "DB11672",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -734,6 +866,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -745,6 +879,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -756,6 +892,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB00877",
   "id_b": "DB02546",
+  "map_method_a": "synonym",
+  "map_method_b": "strip_paren",
   "tier": 3
  },
  {
@@ -767,6 +905,8 @@
   "audit_status": "Kept",
   "id_a": "DB00065",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -778,6 +918,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -789,6 +931,8 @@
   "audit_status": "Kept",
   "id_a": "DB01656",
   "id_b": "DB00862",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -800,6 +944,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -811,6 +957,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -822,6 +970,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -833,6 +983,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -844,6 +996,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB01043",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -855,6 +1009,8 @@
   "audit_status": "Kept",
   "id_a": "DB01065",
   "id_b": "DB00674",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -866,6 +1022,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -877,6 +1035,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -888,6 +1048,8 @@
   "audit_status": "Kept",
   "id_a": "DB00843",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -899,6 +1061,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -910,6 +1074,8 @@
   "audit_status": "Kept",
   "id_a": "DB00843",
   "id_b": "DB00806",
+  "map_method_a": "strip_paren",
+  "map_method_b": "strip_paren",
   "tier": 3
  },
  {
@@ -921,6 +1087,8 @@
   "audit_status": "Kept",
   "id_a": "DB04864",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -932,6 +1100,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -943,6 +1113,8 @@
   "audit_status": "Kept",
   "id_a": "DB00163",
   "id_b": null,
+  "map_method_a": "synonym",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -954,6 +1126,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB09061",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -965,6 +1139,8 @@
   "audit_status": "Kept",
   "id_a": "DB00412",
   "id_b": "DB02546",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -976,6 +1152,8 @@
   "audit_status": "Kept",
   "id_a": "DB01234",
   "id_b": "DB08895",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -987,6 +1165,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -998,6 +1178,8 @@
   "audit_status": "Kept",
   "id_a": "DB00783",
   "id_b": "DB00396",
+  "map_method_a": "synonym",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -1009,6 +1191,8 @@
   "audit_status": "Kept",
   "id_a": "DB00783",
   "id_b": "DB00396",
+  "map_method_a": "synonym",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -1020,6 +1204,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1031,6 +1217,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1042,6 +1230,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1053,6 +1243,8 @@
   "audit_status": "Kept",
   "id_a": "DB00843",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1064,6 +1256,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1075,6 +1269,8 @@
   "audit_status": "Kept",
   "id_a": "DB01166",
   "id_b": "DB00201",
+  "map_method_a": "strip_paren",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -1086,6 +1282,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1097,6 +1295,8 @@
   "audit_status": "Kept",
   "id_a": "DB00843",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1108,6 +1308,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00175",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -1119,6 +1321,8 @@
   "audit_status": "Kept",
   "id_a": "DB00843",
   "id_b": "DB00904",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -1130,6 +1334,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1141,6 +1347,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1152,6 +1360,8 @@
   "audit_status": "Kept",
   "id_a": "DB00328",
   "id_b": "DB01234",
+  "map_method_a": "strip_paren",
+  "map_method_b": "strip_paren",
   "tier": 3
  },
  {
@@ -1163,6 +1373,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1174,6 +1386,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1185,6 +1399,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1196,6 +1412,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1207,6 +1425,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1218,6 +1438,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1229,6 +1451,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00118",
+  "map_method_a": "unmatched",
+  "map_method_b": "synonym",
   "tier": 1
  },
  {
@@ -1240,6 +1464,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1251,6 +1477,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1262,6 +1490,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1273,6 +1503,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1284,6 +1516,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1295,6 +1529,8 @@
   "audit_status": "Kept",
   "id_a": "DB06749",
   "id_b": "DB06750",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 2
  },
  {
@@ -1306,6 +1542,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB04864",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -1317,6 +1555,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1328,6 +1568,8 @@
   "audit_status": "Kept",
   "id_a": "DB00500",
   "id_b": "DB00605",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -1339,6 +1581,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1350,6 +1594,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1361,6 +1607,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1372,6 +1620,8 @@
   "audit_status": "Kept",
   "id_a": "DB04815",
   "id_b": "DB09130",
+  "map_method_a": "strip_paren",
+  "map_method_b": "strip_paren",
   "tier": 2
  },
  {
@@ -1383,6 +1633,8 @@
   "audit_status": "Kept",
   "id_a": "DB06480",
   "id_b": "DB00843",
+  "map_method_a": "strip_paren",
+  "map_method_b": "strip_paren",
   "tier": 3
  },
  {
@@ -1394,6 +1646,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00163",
+  "map_method_a": "unmatched",
+  "map_method_b": "synonym",
   "tier": 1
  },
  {
@@ -1405,6 +1659,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1416,6 +1672,8 @@
   "audit_status": "Kept",
   "id_a": "DB01043",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1427,6 +1685,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1438,6 +1698,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1449,6 +1711,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1460,6 +1724,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1471,6 +1737,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1482,6 +1750,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1493,6 +1763,8 @@
   "audit_status": "Non-AD",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1504,6 +1776,8 @@
   "audit_status": "Kept",
   "id_a": "DB12116",
   "id_b": "DB13961",
+  "map_method_a": "synonym",
+  "map_method_b": "lower",
   "tier": 3
  },
  {
@@ -1515,6 +1789,8 @@
   "audit_status": "Kept",
   "id_a": "DB01043",
   "id_b": "DB00158",
+  "map_method_a": "exact",
+  "map_method_b": "lower",
   "tier": 3
  },
  {
@@ -1526,6 +1802,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1537,6 +1815,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB01065",
   "id_b": "DB02709",
+  "map_method_a": "exact",
+  "map_method_b": "strip_paren",
   "tier": 3
  },
  {
@@ -1548,6 +1828,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1559,6 +1841,8 @@
   "audit_status": "Kept",
   "id_a": "DB00843",
   "id_b": "DB00783",
+  "map_method_a": "exact",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -1570,6 +1854,8 @@
   "audit_status": "Kept",
   "id_a": "DB00254",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1581,6 +1867,8 @@
   "audit_status": "Kept",
   "id_a": "DB00674",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1592,6 +1880,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1603,6 +1893,8 @@
   "audit_status": "Kept",
   "id_a": "DB01043",
   "id_b": "DB00472",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -1614,6 +1906,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1625,6 +1919,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1636,6 +1932,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00641",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -1647,6 +1945,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1658,6 +1958,8 @@
   "audit_status": "Kept",
   "id_a": "DB00814",
   "id_b": "DB01037",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -1669,6 +1971,8 @@
   "audit_status": "Kept",
   "id_a": "DB01132",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1680,6 +1984,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1691,6 +1997,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1702,6 +2010,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB02557",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -1713,6 +2023,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1724,6 +2036,8 @@
   "audit_status": "Kept",
   "id_a": "DB03106",
   "id_b": "DB05289",
+  "map_method_a": "lower",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -1735,6 +2049,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1746,6 +2062,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1757,6 +2075,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1768,6 +2088,8 @@
   "audit_status": "Kept",
   "id_a": "DB04942",
   "id_b": null,
+  "map_method_a": "in_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1779,6 +2101,8 @@
   "audit_status": "Kept",
   "id_a": "DB00843",
   "id_b": "DB06712",
+  "map_method_a": "strip_paren",
+  "map_method_b": "strip_paren",
   "tier": 3
  },
  {
@@ -1790,6 +2114,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1801,6 +2127,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1812,6 +2140,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "synonym",
   "tier": 1
  },
  {
@@ -1823,6 +2153,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1834,6 +2166,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1845,6 +2179,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1856,6 +2192,8 @@
   "audit_status": "Kept",
   "id_a": "DB03756",
   "id_b": "DB00307",
+  "map_method_a": "synonym",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -1867,6 +2205,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB01132",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -1878,6 +2218,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1889,6 +2231,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1900,6 +2244,8 @@
   "audit_status": "Kept",
   "id_a": "DB00608",
   "id_b": "DB04815",
+  "map_method_a": "strip_paren",
+  "map_method_b": "strip_paren",
   "tier": 2
  },
  {
@@ -1911,6 +2257,8 @@
   "audit_status": "Kept",
   "id_a": "DB00016",
   "id_b": "DB11672",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -1922,6 +2270,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1933,6 +2283,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1944,6 +2296,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -1955,6 +2309,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB01420",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -1966,6 +2322,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -1977,6 +2335,8 @@
   "audit_status": "Kept",
   "id_a": "DB04703",
   "id_b": "DB00843",
+  "map_method_a": "strip_paren",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -1988,6 +2348,8 @@
   "audit_status": "Kept",
   "id_a": "DB01043",
   "id_b": "DB00674",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -1999,6 +2361,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2010,6 +2374,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB00843",
   "id_b": "DB11957",
+  "map_method_a": "exact",
+  "map_method_b": "strip_paren",
   "tier": 2
  },
  {
@@ -2021,6 +2387,8 @@
   "audit_status": "Kept",
   "id_a": "DB03106",
   "id_b": null,
+  "map_method_a": "lower",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2032,6 +2400,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -2043,6 +2413,8 @@
   "audit_status": "Kept",
   "id_a": "DB12116",
   "id_b": "DB01132",
+  "map_method_a": "strip_paren",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -2054,6 +2426,8 @@
   "audit_status": "Non-AD",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2065,6 +2439,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2076,6 +2452,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2087,6 +2465,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2098,6 +2478,8 @@
   "audit_status": "Label Conflict",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2109,6 +2491,8 @@
   "audit_status": "Duplicate",
   "id_a": "DB11135",
   "id_b": "DB01593",
+  "map_method_a": "strip_paren",
+  "map_method_b": "strip_paren",
   "tier": 3
  },
  {
@@ -2120,6 +2504,8 @@
   "audit_status": "Kept",
   "id_a": "DB13105",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2131,6 +2517,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2142,6 +2530,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2153,6 +2543,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2164,6 +2556,8 @@
   "audit_status": "Kept",
   "id_a": "DB00133",
   "id_b": null,
+  "map_method_a": "synonym",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2175,6 +2569,8 @@
   "audit_status": "Kept",
   "id_a": "DB01356",
   "id_b": null,
+  "map_method_a": "synonym",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2186,6 +2582,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2197,6 +2595,8 @@
   "audit_status": "Kept",
   "id_a": "DB00749",
   "id_b": "DB00163",
+  "map_method_a": "exact",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -2208,6 +2608,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2219,6 +2621,8 @@
   "audit_status": "Kept",
   "id_a": "DB01076",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2230,6 +2634,8 @@
   "audit_status": "Kept",
   "id_a": "DB11842",
   "id_b": "DB11720",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 2
  },
  {
@@ -2241,6 +2647,8 @@
   "audit_status": "Non-AD",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2252,6 +2660,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2263,6 +2673,8 @@
   "audit_status": "Non-AD",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2274,6 +2686,8 @@
   "audit_status": "Kept",
   "id_a": "DB01261",
   "id_b": "DB04216",
+  "map_method_a": "strip_paren",
+  "map_method_b": "strip_paren",
   "tier": 3
  },
  {
@@ -2285,6 +2699,8 @@
   "audit_status": "Kept",
   "id_a": "DB01956",
   "id_b": "DB00151",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -2296,6 +2712,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2307,6 +2725,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2318,6 +2738,8 @@
   "audit_status": "Kept",
   "id_a": "DB00989",
   "id_b": null,
+  "map_method_a": "exact",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2329,6 +2751,8 @@
   "audit_status": "Kept",
   "id_a": "DB04115",
   "id_b": "DB11672",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -2340,6 +2764,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2351,6 +2777,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2362,6 +2790,8 @@
   "audit_status": "Kept",
   "id_a": "DB00331",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2373,6 +2803,8 @@
   "audit_status": "Kept",
   "id_a": "DB00421",
   "id_b": "DB00700",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -2384,6 +2816,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2395,6 +2829,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB02659",
+  "map_method_a": "unmatched",
+  "map_method_b": "lower",
   "tier": 1
  },
  {
@@ -2406,6 +2842,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -2417,6 +2855,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2428,6 +2868,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2439,6 +2881,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB11672",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -2450,6 +2894,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2461,6 +2907,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2472,6 +2920,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2483,6 +2933,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2494,6 +2946,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2505,6 +2959,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2516,6 +2972,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2527,6 +2985,8 @@
   "audit_status": "Kept",
   "id_a": "DB01005",
   "id_b": "DB03756",
+  "map_method_a": "exact",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -2538,6 +2998,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2549,6 +3011,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2560,6 +3024,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2571,6 +3037,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2582,6 +3050,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2593,6 +3063,8 @@
   "audit_status": "Kept",
   "id_a": "DB01241",
   "id_b": "DB00755",
+  "map_method_a": "strip_paren",
+  "map_method_b": "synonym",
   "tier": 3
  },
  {
@@ -2604,6 +3076,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2615,6 +3089,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2626,6 +3102,8 @@
   "audit_status": "Kept",
   "id_a": "DB09210",
   "id_b": "DB00201",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 2
  },
  {
@@ -2637,6 +3115,8 @@
   "audit_status": "Kept",
   "id_a": "DB01045",
   "id_b": "DB02709",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -2648,6 +3128,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2659,6 +3141,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2670,6 +3154,8 @@
   "audit_status": "Duplicate",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2681,6 +3167,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2692,6 +3180,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2703,6 +3193,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00945",
+  "map_method_a": "unmatched",
+  "map_method_b": "synonym",
   "tier": 1
  },
  {
@@ -2714,6 +3206,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -2725,6 +3219,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2736,6 +3232,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2747,6 +3245,8 @@
   "audit_status": "Kept",
   "id_a": "DB00877",
   "id_b": null,
+  "map_method_a": "synonym",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2758,6 +3258,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB01956",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -2769,6 +3271,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2780,6 +3284,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00184",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -2791,6 +3297,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2802,6 +3310,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2813,6 +3323,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2824,6 +3336,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2835,6 +3349,8 @@
   "audit_status": "Retracted",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2846,6 +3362,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2857,6 +3375,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2868,6 +3388,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2879,6 +3401,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2890,6 +3414,8 @@
   "audit_status": "Kept",
   "id_a": "DB11672",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2901,6 +3427,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB01043",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -2912,6 +3440,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2923,6 +3453,8 @@
   "audit_status": "Non-Drug/Toxin",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2934,6 +3466,8 @@
   "audit_status": "Non-AD",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  },
  {
@@ -2945,6 +3479,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2956,6 +3492,8 @@
   "audit_status": "Kept",
   "id_a": "DB00331",
   "id_b": "DB00163",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -2967,6 +3505,8 @@
   "audit_status": "Kept",
   "id_a": "DB00143",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2978,6 +3518,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -2989,6 +3531,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB09322",
+  "map_method_a": "unmatched",
+  "map_method_b": "strip_paren",
   "tier": 1
  },
  {
@@ -3000,6 +3544,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -3011,6 +3557,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -3022,6 +3570,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": "DB00843",
+  "map_method_a": "unmatched",
+  "map_method_b": "exact",
   "tier": 1
  },
  {
@@ -3033,6 +3583,8 @@
   "audit_status": "Kept",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "unmatched",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -3044,6 +3596,8 @@
   "audit_status": "Kept",
   "id_a": "DB06138",
   "id_b": "DB00843",
+  "map_method_a": "exact",
+  "map_method_b": "exact",
   "tier": 3
  },
  {
@@ -3055,6 +3609,8 @@
   "audit_status": "Kept",
   "id_a": "DB01119",
   "id_b": null,
+  "map_method_a": "strip_paren",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -3066,6 +3622,8 @@
   "audit_status": "Kept",
   "id_a": "DB00877",
   "id_b": null,
+  "map_method_a": "synonym",
+  "map_method_b": "unmatched",
   "tier": 1
  },
  {
@@ -3077,6 +3635,8 @@
   "audit_status": "Non-AD",
   "id_a": null,
   "id_b": null,
+  "map_method_a": "skipped",
+  "map_method_b": "skipped",
   "tier": 0
  }
 ]

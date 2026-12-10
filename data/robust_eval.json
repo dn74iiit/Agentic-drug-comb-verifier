@@ -1,0 +1,180 @@
+{
+  "tier1": {
+    "n": 59,
+    "pos": 43,
+    "neg": 16,
+    "arms": {
+      "Coated-LLM Naive Overlap": {
+        "auroc_mean": 0.5109,
+        "auroc_ci95": [
+          0.3902,
+          0.6295
+        ],
+        "auprc_mean": 0.7332,
+        "balanced_acc_mean": 0.5109,
+        "mcc_mean": 0.0241,
+        "null_auroc_mean": 0.5011,
+        "p_vs_null": 0.6014,
+        "p_below_null": 0.6953
+      },
+      "KG-Only (z-scores)": {
+        "auroc_mean": 0.5092,
+        "auroc_ci95": [
+          0.3653,
+          0.6924
+        ],
+        "auprc_mean": 0.7375,
+        "balanced_acc_mean": 0.5074,
+        "mcc_mean": 0.0134,
+        "null_auroc_mean": 0.4797,
+        "p_vs_null": 0.4486,
+        "p_below_null": 0.5524
+      },
+      "LLM-Only (Judge v1.1, 3-pass)": {
+        "auroc_mean": 0.6105,
+        "auroc_ci95": [
+          0.4362,
+          0.7656
+        ],
+        "auprc_mean": 0.8045,
+        "balanced_acc_mean": 0.5,
+        "mcc_mean": 0.0,
+        "null_auroc_mean": 0.496,
+        "p_vs_null": 0.0989,
+        "p_below_null": 0.9021
+      },
+      "LLM + KG + PubMed RAG": {
+        "auroc_mean": 0.4653,
+        "auroc_ci95": [
+          0.3174,
+          0.6345
+        ],
+        "auprc_mean": 0.7356,
+        "balanced_acc_mean": 0.4861,
+        "mcc_mean": -0.0249,
+        "null_auroc_mean": 0.4815,
+        "p_vs_null": 0.5564,
+        "p_below_null": 0.4446
+      }
+    },
+    "raw_feature_tests": {
+      "proximity_z_a": {
+        "raw_auroc": 0.686,
+        "p_two_sided": 0.0345
+      },
+      "proximity_z_b": {
+        "raw_auroc": 0.4956,
+        "p_two_sided": 0.9645
+      },
+      "separation_sab": {
+        "raw_auroc": 0.4375,
+        "p_two_sided": 0.4678
+      },
+      "rag_supported_ratio": {
+        "raw_auroc": 0.4949,
+        "p_two_sided": 0.9535
+      },
+      "rag_refuted_ratio": {
+        "raw_auroc": 0.5698,
+        "p_two_sided": 0.2934
+      },
+      "judge_prob_kg_rag": {
+        "raw_auroc": 0.444,
+        "p_two_sided": 0.5052
+      },
+      "llm_only_prob": {
+        "raw_auroc": 0.6105,
+        "p_two_sided": 0.2044
+      }
+    }
+  },
+  "tier2": {
+    "n": 86,
+    "pos": 43,
+    "neg": 43,
+    "arms": {
+      "Coated-LLM Naive Overlap": {
+        "auroc_mean": 0.5349,
+        "auroc_ci95": [
+          0.461,
+          0.6154
+        ],
+        "auprc_mean": 0.5209,
+        "balanced_acc_mean": 0.5349,
+        "mcc_mean": 0.0919,
+        "null_auroc_mean": 0.5017,
+        "p_vs_null": 0.2977,
+        "p_below_null": 0.8581
+      },
+      "KG-Only (z-scores)": {
+        "auroc_mean": 0.5578,
+        "auroc_ci95": [
+          0.4326,
+          0.684
+        ],
+        "auprc_mean": 0.5348,
+        "balanced_acc_mean": 0.5735,
+        "mcc_mean": 0.1496,
+        "null_auroc_mean": 0.4884,
+        "p_vs_null": 0.2308,
+        "p_below_null": 0.7702
+      },
+      "LLM-Only (Judge v1.1, 3-pass)": {
+        "auroc_mean": 0.7845,
+        "auroc_ci95": [
+          0.6878,
+          0.8701
+        ],
+        "auprc_mean": 0.7496,
+        "balanced_acc_mean": 0.5,
+        "mcc_mean": 0.0,
+        "null_auroc_mean": 0.4975,
+        "p_vs_null": 0.001,
+        "p_below_null": 1.0
+      },
+      "LLM + KG + PubMed RAG": {
+        "auroc_mean": 0.6205,
+        "auroc_ci95": [
+          0.5085,
+          0.7367
+        ],
+        "auprc_mean": 0.6006,
+        "balanced_acc_mean": 0.5653,
+        "mcc_mean": 0.1309,
+        "null_auroc_mean": 0.4885,
+        "p_vs_null": 0.041,
+        "p_below_null": 0.96
+      }
+    },
+    "raw_feature_tests": {
+      "proximity_z_a": {
+        "raw_auroc": 0.5187,
+        "p_two_sided": 0.7821
+      },
+      "proximity_z_b": {
+        "raw_auroc": 0.5014,
+        "p_two_sided": 0.9855
+      },
+      "separation_sab": {
+        "raw_auroc": 0.3629,
+        "p_two_sided": 0.0285
+      },
+      "rag_supported_ratio": {
+        "raw_auroc": 0.5581,
+        "p_two_sided": 0.3538
+      },
+      "rag_refuted_ratio": {
+        "raw_auroc": 0.5708,
+        "p_two_sided": 0.1294
+      },
+      "judge_prob_kg_rag": {
+        "raw_auroc": 0.6858,
+        "p_two_sided": 0.0025
+      },
+      "llm_only_prob": {
+        "raw_auroc": 0.7845,
+        "p_two_sided": 0.0005
+      }
+    }
+  }
+}

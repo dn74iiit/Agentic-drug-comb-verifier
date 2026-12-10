@@ -37,10 +37,12 @@ import os
 import random
 import re
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -73,19 +75,18 @@ CACHE_DIR = "pipeline_cache"
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 ADVOCATE_SKEPTIC_MODEL = "openai/gpt-oss-20b"
 JUDGE_MODEL = "openai/gpt-oss-120b"
-PROMPT_VERSION = "groq-v1.1"  # v1.1: judge returns calibrated p_positive with a defined label + prior
+PROMPT_VERSION = "groq-v1.2-rag"  # v1.2: merges PrimeKG + Blind PubMed RAG statuses and 3-pass temp=0.3 Judge v1.1
+JUDGE_PASSES = 3
+JUDGE_TEMPERATURE = 0.3
 
-# Shared judge instructions. The v1.0 judge saw a debate in which the Skeptic is always told
-# to attack the pair, was never told what "Positive" means, and had no prior, so it answered
-# "Negative" for all 50 pairs (MCC 0). Here: define the label, state the prior qualitatively
-# (no test labels are used), and ask for a probability instead of a forced label.
+# Shared judge instructions. Judge v1.1 adds an explicit positive outcome definition and qualitative
+# prior; v1.2 merges PubMed RAG evidence and keeps Unsupported strictly neutral.
 JUDGE_RULES = (
-    "Agent 4 (Judge) for {disease}. Estimate p_positive = probability that a preclinical study "
-    "of this drug combination REPORTED a therapeutic benefit in {disease}. These pairs come from "
-    "published studies and most such studies report benefit, so start from a high prior; the "
-    "Skeptic is instructed to argue against every pair, so a critique alone is NOT evidence of "
-    "failure. Lower p_positive only for concrete evidence of antagonism, redundancy or lack of "
-    "efficacy. Use the full 0.01-0.99 range. JSON only."
+    "Agent 4 (Judge) for {disease}. Estimate p_positive = probability that this drug combination "
+    "provides a real therapeutic benefit in {disease}. Treat the debate fairly: the Skeptic is "
+    "instructed to attack every pair, so critique alone is NOT proof of failure; weigh actual "
+    "antagonism, redundancy, or absent efficacy against plausible complementary synergy. "
+    "Use the full 0.01-0.99 range. JSON only."
 )
 MIN_CALL_INTERVAL_SEC = 4.0
 MAX_RETRIES_429 = 8
@@ -308,6 +309,33 @@ def map_drug_to_primekg(
         if cand in SYNONYM_MAP and SYNONYM_MAP[cand] in kg_lower:
             did, kname = kg_lower[SYNONYM_MAP[cand]]
             return did, kname, "synonym"
+
+    # Salt/ester stripping fallback (e.g. hydrochloride, mesylate, fumarate, succinate)
+    cur = no_par
+    for _ in range(3):
+        stripped = False
+        for suf in (
+            "dihydrochloride", "hydrochloride", "hcl", "mesylate", "methanesulfonate",
+            "fumarate", "maleate", "tartrate", "bitartrate", "citrate", "succinate",
+            "hemisuccinate", "sulfate", "sulphate", "phosphate", "besylate", "tosylate",
+            "bromide", "hydrobromide", "chloride", "sodium", "disodium", "potassium",
+            "calcium", "acetate", "propionate", "monohydrate", "dihydrate", "hydrate",
+        ):
+            for sep in (" ", "-", ", "):
+                if cur.endswith(sep + suf):
+                    cur = cur[: -len(sep + suf)].strip(" ,-")
+                    stripped = True
+                    break
+            if stripped:
+                break
+        if not stripped or not cur:
+            break
+        if cur in kg_lower:
+            did, kname = kg_lower[cur]
+            return did, kname, "salt_stripped"
+        if cur in SYNONYM_MAP and SYNONYM_MAP[cur] in kg_lower:
+            did, kname = kg_lower[SYNONYM_MAP[cur]]
+            return did, kname, "salt_synonym"
 
     return None, None, "unmatched"
 
@@ -1027,26 +1055,45 @@ def compute_all_network_metrics(
 class GroqRunner:
     """
     Free Groq OpenAI-compatible API runner with:
-      - `groq_cache.json` atomic disk persistence per call
-      - `min_interval_sec=4.0` pacing between uncached calls (< 8,000 TPM)
-      - HTTP 429 auto-retry respecting `retry-after` header
+      - `groq_cache.json` thread-safe atomic disk persistence per call
+      - Multi-key pool support (`GROQ_API_KEYS` / comma-separated keys) with
+        independent per-key rate-limit spacing (< 8,000 TPM per org key)
+      - HTTP 429 auto-retry respecting `retry-after` header & daily-limit failover
     """
 
     def __init__(
         self,
-        api_key: str,
+        api_key: str | list[str],
         cache_path: Path,
         min_interval_sec: float = MIN_CALL_INTERVAL_SEC,
     ) -> None:
-        if not api_key:
+        raw_keys = (
+            re.split(r"[,\s;]+", api_key.strip())
+            if isinstance(api_key, str)
+            else list(api_key)
+        )
+        keys: list[str] = []
+        seen_k: set[str] = set()
+        for k in raw_keys:
+            ks = str(k or "").strip()
+            if ks and ks not in seen_k:
+                seen_k.add(ks)
+                keys.append(ks)
+        if not keys:
             raise RuntimeError(
-                "GROQ_API_KEY environment variable is not set. "
+                "GROQ_API_KEY / GROQ_API_KEYS environment variable is not set. "
                 "Export GROQ_API_KEY='gsk_...' or run with --kg-precompute-only / --test-graph-only."
             )
-        self.api_key = api_key
+        self.api_keys: list[str] = keys
+        self.api_key = keys[0]
         self.cache_path = cache_path
         self.min_interval_sec = float(min_interval_sec)
-        self.last_call_ts = 0.0
+        self._key_locks = [threading.Lock() for _ in keys]
+        self._last_call_ts = [0.0 for _ in keys]
+        self._exhausted_slots: set[int] = set()
+        self._rr_lock = threading.Lock()
+        self._rr_idx = 0
+        self._cache_lock = threading.Lock()
         self.cache: dict[str, Any] = {}
         try:
             import certifi
@@ -1064,21 +1111,52 @@ class GroqRunner:
                     print(f"Loaded {len(self.cache)} cached Groq responses from {cache_path}")
             except json.JSONDecodeError:
                 print(f"WARNING: Could not parse {cache_path}; starting fresh cache.")
+        if len(self.api_keys) > 1:
+            print(f"GroqRunner initialized with {len(self.api_keys)} independent API keys (parallel mode).")
 
     def _save_cache(self) -> None:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_path = self.cache_path.with_suffix(".json.tmp")
+        tmp_path = self.cache_path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
         tmp_path.write_text(json.dumps(self.cache, indent=2), encoding="utf-8")
+        for _ in range(5):
+            try:
+                os.replace(tmp_path, self.cache_path)
+                return
+            except PermissionError:
+                time.sleep(0.05)
         os.replace(tmp_path, self.cache_path)
 
     @staticmethod
-    def _make_key(model: str, system_prompt: str, user_prompt: str) -> str:
-        raw = f"{PROMPT_VERSION}|{model}|{system_prompt}|{user_prompt}"
+    def _make_key(
+        model: str,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.0,
+        pass_idx: int = 0,
+    ) -> str:
+        # Preserve legacy groq-v1.1 cache keys for deterministic temp=0, pass 0 Advocate/Skeptic calls
+        ver = "groq-v1.1" if (temperature == 0.0 and pass_idx == 0) else PROMPT_VERSION
+        extra = f"|t={temperature:.2f}|p={pass_idx}" if (temperature > 0.0 or pass_idx > 0) else ""
+        raw = f"{ver}|{model}|{system_prompt}|{user_prompt}{extra}"
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
-    def _wait_rate_limit(self) -> None:
-        if self.last_call_ts > 0:
-            elapsed = time.time() - self.last_call_ts
+    def _next_key_slot(self, preferred: int | None = None) -> int:
+        with self._rr_lock:
+            n = len(self.api_keys)
+            if preferred is not None and (0 <= preferred < n) and preferred not in self._exhausted_slots:
+                return preferred
+            for _ in range(n):
+                slot = self._rr_idx % n
+                self._rr_idx += 1
+                if slot not in self._exhausted_slots:
+                    return slot
+            # Reset exhausted set if all were flagged so caller gets a clean retry/error
+            return 0
+
+    def _wait_rate_limit(self, slot: int) -> None:
+        last_ts = self._last_call_ts[slot]
+        if last_ts > 0:
+            elapsed = time.time() - last_ts
             if elapsed < self.min_interval_sec:
                 time.sleep(self.min_interval_sec - elapsed)
 
@@ -1088,8 +1166,10 @@ class GroqRunner:
         system_prompt: str,
         user_prompt: str,
         max_tokens: int = 420,
+        temperature: float = 0.0,
         use_reasoning_low: bool = True,
         use_json_format: bool = True,
+        preferred_slot: int | None = None,
     ) -> str:
         payload: dict[str, Any] = {
             "model": model,
@@ -1097,7 +1177,7 @@ class GroqRunner:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "temperature": 0.0,
+            "temperature": float(temperature),
             "max_tokens": max_tokens,
         }
         if use_reasoning_low:
@@ -1108,69 +1188,88 @@ class GroqRunner:
         body = json.dumps(payload).encode("utf-8")
 
         for attempt in range(1, MAX_RETRIES_429 + 1):
-            self._wait_rate_limit()
-            req = urllib.request.Request(
-                GROQ_API_URL,
-                data=body,
-                method="POST",
-                headers={
-                    "Authorization": f"Bearer {self.api_key}",
-                    "Content-Type": "application/json",
-                    "User-Agent": "AD-Combo-Verifier/1.0",
-                },
-            )
-            try:
-                self.last_call_ts = time.time()
-                with urllib.request.urlopen(
-                    req, timeout=60, context=self.ssl_context
-                ) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                choices = data.get("choices") or []
-                if not choices:
-                    return ""
-                msg = choices[0].get("message") or {}
-                return str(msg.get("content") or "").strip()
-            except urllib.error.HTTPError as err:
-                err_body = ""
+            slot = self._next_key_slot(preferred_slot)
+            key_val = self.api_keys[slot]
+            with self._key_locks[slot]:
+                self._wait_rate_limit(slot)
+                req = urllib.request.Request(
+                    GROQ_API_URL,
+                    data=body,
+                    method="POST",
+                    headers={
+                        "Authorization": f"Bearer {key_val}",
+                        "Content-Type": "application/json",
+                        "User-Agent": "AD-Combo-Verifier/1.0",
+                    },
+                )
                 try:
-                    err_body = err.read().decode("utf-8", errors="replace")
-                except Exception:
-                    pass
-                if err.code == 429:
-                    retry_hdr = err.headers.get("retry-after") or err.headers.get("Retry-After")
+                    self._last_call_ts[slot] = time.time()
+                    with urllib.request.urlopen(
+                        req, timeout=60, context=self.ssl_context
+                    ) as resp:
+                        data = json.loads(resp.read().decode("utf-8"))
+                    choices = data.get("choices") or []
+                    if not choices:
+                        return ""
+                    msg = choices[0].get("message") or {}
+                    return str(msg.get("content") or "").strip()
+                except urllib.error.HTTPError as err:
+                    err_body = ""
                     try:
-                        wait_s = max(float(retry_hdr) + 0.5, self.min_interval_sec)
-                    except (TypeError, ValueError):
-                        wait_s = min(60.0, self.min_interval_sec * (2 ** min(attempt, 4)))
-                    print(
-                        f"  [Groq 429] Attempt {attempt}/{MAX_RETRIES_429}: "
-                        f"sleeping {wait_s:.1f}s (retry-after={retry_hdr})..."
-                    )
-                    time.sleep(wait_s)
-                    continue
-                if err.code == 400 and (use_reasoning_low or use_json_format):
-                    # Retry without optional GPT-OSS / JSON-mode fields if rejected
-                    return self._post_chat(
-                        model,
-                        system_prompt,
-                        user_prompt,
-                        max_tokens=max_tokens,
-                        use_reasoning_low=False,
-                        use_json_format=False,
-                    )
-                if err.code in {500, 502, 503, 504} and attempt < MAX_RETRIES_429:
-                    wait_s = self.min_interval_sec * attempt
-                    print(f"  [Groq HTTP {err.code}] Retrying in {wait_s:.1f}s...")
-                    time.sleep(wait_s)
-                    continue
-                raise RuntimeError(f"Groq HTTP {err.code}: {err_body[:300]}") from err
-            except (urllib.error.URLError, TimeoutError) as err:
-                if attempt < MAX_RETRIES_429:
-                    wait_s = self.min_interval_sec * attempt
-                    print(f"  [Groq network error: {err}] Retrying in {wait_s:.1f}s...")
-                    time.sleep(wait_s)
-                    continue
-                raise
+                        err_body = err.read().decode("utf-8", errors="replace")
+                    except Exception:
+                        pass
+                    if err.code == 429:
+                        low_body = err_body.lower()
+                        if (
+                            ("per day" in low_body or "rpd" in low_body or "tpd" in low_body)
+                            and len(self.api_keys) > 1
+                        ):
+                            with self._rr_lock:
+                                self._exhausted_slots.add(slot)
+                                remaining = len(self.api_keys) - len(self._exhausted_slots)
+                            print(
+                                f"  [Groq key#{slot + 1} daily cap reached] Failing over ({remaining} keys left)..."
+                            )
+                            preferred_slot = None
+                            if remaining > 0:
+                                continue
+                        retry_hdr = err.headers.get("retry-after") or err.headers.get("Retry-After")
+                        try:
+                            wait_s = max(float(retry_hdr) + 0.5, self.min_interval_sec)
+                        except (TypeError, ValueError):
+                            wait_s = min(60.0, self.min_interval_sec * (2 ** min(attempt, 4)))
+                        print(
+                            f"  [Groq key#{slot + 1} 429] Attempt {attempt}/{MAX_RETRIES_429}: "
+                            f"sleeping {wait_s:.1f}s (retry-after={retry_hdr})..."
+                        )
+                        time.sleep(wait_s)
+                        continue
+                    if err.code == 400 and (use_reasoning_low or use_json_format):
+                        # Retry without optional GPT-OSS / JSON-mode fields if rejected
+                        return self._post_chat(
+                            model,
+                            system_prompt,
+                            user_prompt,
+                            max_tokens=max_tokens,
+                            temperature=temperature,
+                            use_reasoning_low=False,
+                            use_json_format=False,
+                            preferred_slot=slot,
+                        )
+                    if err.code in {500, 502, 503, 504} and attempt < MAX_RETRIES_429:
+                        wait_s = self.min_interval_sec * attempt
+                        print(f"  [Groq key#{slot + 1} HTTP {err.code}] Retrying in {wait_s:.1f}s...")
+                        time.sleep(wait_s)
+                        continue
+                    raise RuntimeError(f"Groq HTTP {err.code}: {err_body[:300]}") from err
+                except (urllib.error.URLError, TimeoutError) as err:
+                    if attempt < MAX_RETRIES_429:
+                        wait_s = self.min_interval_sec * attempt
+                        print(f"  [Groq key#{slot + 1} network error: {err}] Retrying in {wait_s:.1f}s...")
+                        time.sleep(wait_s)
+                        continue
+                    raise
 
         raise RuntimeError(f"Groq API exhausted {MAX_RETRIES_429} retries on 429/transient errors.")
 
@@ -1179,25 +1278,44 @@ class GroqRunner:
         model: str,
         system_prompt: str,
         user_prompt: str,
-        meta: dict[str, str],
+        meta: dict[str, Any],
         max_tokens: int = 420,
+        temperature: float = 0.0,
+        pass_idx: int = 0,
+        preferred_slot: int | None = None,
     ) -> dict[str, Any]:
-        key = self._make_key(model, system_prompt, user_prompt)
-        if key in self.cache and isinstance(self.cache[key].get("parsed"), dict):
-            return self.cache[key]["parsed"]
+        key = self._make_key(
+            model,
+            system_prompt,
+            user_prompt,
+            temperature=temperature,
+            pass_idx=pass_idx,
+        )
+        with self._cache_lock:
+            cached = self.cache.get(key)
+            if isinstance(cached, dict) and isinstance(cached.get("parsed"), dict):
+                return cached["parsed"]
 
-        raw = self._post_chat(model, system_prompt, user_prompt, max_tokens=max_tokens)
+        raw = self._post_chat(
+            model,
+            system_prompt,
+            user_prompt,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            preferred_slot=preferred_slot,
+        )
         parsed = extract_json_object(raw)
         if parsed is None:
             parsed = {"_raw_fallback": raw}
 
-        self.cache[key] = {
-            "model": model,
-            "meta": meta,
-            "raw": raw,
-            "parsed": parsed,
-        }
-        self._save_cache()
+        with self._cache_lock:
+            self.cache[key] = {
+                "model": model,
+                "meta": meta,
+                "raw": raw,
+                "parsed": parsed,
+            }
+            self._save_cache()
         return parsed
 
 
@@ -1276,22 +1394,19 @@ def normalize_claims_list(
 
 
 def normalize_verdict(raw_verdict: dict[str, Any], default_rationale: str) -> dict[str, Any]:
-    """Normalize Judge output to {'label', 'confidence', 'rationale'}."""
-    # Preferred schema: judge returns p_positive = P(efficacy reported) in [0.01, 0.99].
-    # Label/confidence are derived from it so downstream code (verdict_to_pos_prob) is unchanged.
+    """Normalize single Judge pass to {'label', 'confidence', 'p_positive', 'rationale'}."""
     p_pos = raw_verdict.get("p_positive")
     try:
         p_pos = float(p_pos) if p_pos is not None else None
     except (TypeError, ValueError):
         p_pos = None
     if p_pos is not None and 0.0 <= p_pos <= 1.0:
-        p_pos = float(np.clip(p_pos, 0.01, 0.99))
+        p_pos = round(float(np.clip(p_pos, 0.01, 0.99)), 4)
         label = "Positive" if p_pos >= 0.5 else "Negative"
         conf = round(max(p_pos, 1.0 - p_pos), 4)
         rationale = str(raw_verdict.get("rationale", "")).strip() or default_rationale
-        return {"label": label, "confidence": conf, "rationale": rationale}
+        return {"label": label, "confidence": conf, "p_positive": p_pos, "rationale": rationale}
 
-    # Legacy schema (label + confidence for the chosen label).
     raw_lbl = str(raw_verdict.get("label", "Positive")).strip().lower()
     label = (
         "Positive"
@@ -1305,8 +1420,28 @@ def normalize_verdict(raw_verdict: dict[str, Any], default_rationale: str) -> di
     if conf < 0.5:
         conf = max(0.50, 1.0 - conf)
     conf = round(float(np.clip(conf, 0.50, 0.99)), 4)
+    p_pos = conf if label == "Positive" else round(1.0 - conf, 4)
     rationale = str(raw_verdict.get("rationale", "")).strip() or default_rationale
-    return {"label": label, "confidence": conf, "rationale": rationale}
+    return {"label": label, "confidence": conf, "p_positive": p_pos, "rationale": rationale}
+
+
+def aggregate_judge_passes(
+    pass_verdicts: list[dict[str, Any]], default_rationale: str
+) -> dict[str, Any]:
+    """Average p_positive across N stochastic Judge passes (temperature=0.3)."""
+    p_list = [round(float(v["p_positive"]), 4) for v in pass_verdicts]
+    mean_p = round(float(np.clip(np.mean(p_list), 0.01, 0.99)), 4)
+    label = "Positive" if mean_p >= 0.5 else "Negative"
+    conf = round(max(mean_p, 1.0 - mean_p), 4)
+    best_v = min(pass_verdicts, key=lambda v: abs(float(v["p_positive"]) - mean_p))
+    rationale = best_v.get("rationale") or default_rationale
+    return {
+        "label": label,
+        "confidence": conf,
+        "p_positive": mean_p,
+        "p_positive_passes": p_list,
+        "rationale": rationale,
+    }
 
 
 def _short_text(text: str, max_chars: int = 180) -> str:
@@ -1593,8 +1728,11 @@ def run_judge_llm_only(
     advocate: dict[str, Any],
     skeptic: dict[str, Any],
     disease_name: str,
+    n_passes: int = JUDGE_PASSES,
+    temperature: float = JUDGE_TEMPERATURE,
+    preferred_slot: int | None = None,
 ) -> dict[str, Any]:
-    """Agent 4 (a): Judge using Advocate + Skeptic debate ONLY (< 350 tokens)."""
+    """Agent 4 (a): 3-pass Judge (temp=0.3) using Advocate + Skeptic debate ONLY."""
     adv_t = "; ".join(
         f"({c['subject']},{c['relation']},{c['object']})" for c in advocate["claims"]
     )
@@ -1608,16 +1746,26 @@ def run_judge_llm_only(
         f"Skeptic: {_short_text(skeptic['argument_summary'], 150)} | Claims: {skp_t}\n"
         f'JSON: {{"p_positive":0.01-0.99,"rationale":"<=2 sentences"}}'
     )
-    res = groq.generate_json(
-        model,
-        sys_prompt,
-        user_prompt,
-        meta={"pair_id": pair["pair_id"], "role": "judge_llm_only", "disease": disease_name},
-        max_tokens=480,
-    )
-    return normalize_verdict(
-        res, f"Debate-based verdict for {pair['drug_a']} + {pair['drug_b']}."
-    )
+    default_rat = f"Debate-based verdict for {pair['drug_a']} + {pair['drug_b']}."
+    pass_verdicts: list[dict[str, Any]] = []
+    for p_idx in range(1, n_passes + 1):
+        res = groq.generate_json(
+            model,
+            sys_prompt,
+            user_prompt,
+            meta={
+                "pair_id": pair["pair_id"],
+                "role": "judge_llm_only",
+                "disease": disease_name,
+                "pass": p_idx,
+            },
+            max_tokens=480,
+            temperature=temperature,
+            pass_idx=p_idx,
+            preferred_slot=preferred_slot,
+        )
+        pass_verdicts.append(normalize_verdict(res, default_rat))
+    return aggregate_judge_passes(pass_verdicts, default_rat)
 
 
 def run_judge_llm_kg_verified(
@@ -1630,22 +1778,28 @@ def run_judge_llm_kg_verified(
     skp_verified: list[dict[str, str]],
     net_info: dict[str, Any],
     disease_name: str,
+    n_passes: int = JUDGE_PASSES,
+    temperature: float = JUDGE_TEMPERATURE,
+    preferred_slot: int | None = None,
 ) -> dict[str, Any]:
-    """Agent 4 (b): Judge with debate + KG tags + z-scores + s_AB + DDI (< 350 tokens)."""
-    adv_t = "; ".join(
-        f"[{c['kg_status']}] ({c['subject']},{c['relation']},{c['object']})"
-        for c in adv_verified
-    )
-    skp_t = "; ".join(
-        f"[{c['kg_status']}] ({c['subject']},{c['relation']},{c['object']})"
-        for c in skp_verified
-    )
+    """Agent 4 (b): 3-pass Judge (temp=0.3) with debate + merged KG/PubMed RAG tags + network math."""
+    def _fmt(c: dict[str, str]) -> str:
+        st = c.get("rag_status") or c.get("kg_status", "Unsupported")
+        if st == "Unverifiable":
+            st = "Unsupported"
+        pm = f" PMID:{c['rag_pmid']}" if c.get("rag_pmid") else ""
+        return f"[{st}{pm}] ({c['subject']},{c['relation']},{c['object']})"
+
+    adv_t = "; ".join(_fmt(c) for c in adv_verified)
+    skp_t = "; ".join(_fmt(c) for c in skp_verified)
     nm = net_info["network_metrics"]
-    ddi_note = "FLAGGED(safety warning, ignore synergistic artifact)" if net_info["ddi_flag"]["has_primekg_ddi_edge"] else "None"
+    ddi_note = "FLAGGED(safety warning, NOT synergy)" if net_info["ddi_flag"]["has_primekg_ddi_edge"] else "None"
 
     sys_prompt = JUDGE_RULES.format(disease=disease_name) + (
-        " Also weigh PrimeKG tags + proximity z (< -1.65 significant) + separation s_AB "
-        "(>=0 complementary). Unverifiable means missing from the KG, NOT wrong. "
+        " Weigh PrimeKG + PubMed RAG tags with network proximity z (< -1.65 significant) and "
+        "separation s_AB (>=0 complementary). Claim tag rules: treat [Supported] as positive "
+        "mechanistic evidence; treat [Refuted] or [Contradicted] as strong negative evidence; "
+        "treat [Unsupported] as NEUTRAL (missing literature evidence, NOT falsification). "
         "PrimeKG DDI is a safety flag, NOT synergy proof."
     )
     user_prompt = (
@@ -1654,20 +1808,31 @@ def run_judge_llm_kg_verified(
         f"Skeptic ({_short_text(skeptic_summary, 110)}): {skp_t}\n"
         f"KG: zA={nm['proximity_z_a']:.2f}, zB={nm['proximity_z_b']:.2f}, "
         f"sAB={nm['separation_sab']:.2f}, path={nm['shortest_path_length']}, DDI={ddi_note}\n"
-        f'JSON: {{"p_positive":0.01-0.99,"rationale":"<=2 sentences citing KG"}}'
+        f'JSON: {{"p_positive":0.01-0.99,"rationale":"<=2 sentences citing evidence"}}'
     )
-    res = groq.generate_json(
-        model,
-        sys_prompt,
-        user_prompt,
-        meta={"pair_id": pair["pair_id"], "role": "judge_llm_kg", "disease": disease_name},
-        max_tokens=520,
+    default_rat = (
+        f"KG+RAG verdict for {pair['drug_a']} + {pair['drug_b']} "
+        f"(z_A={nm['proximity_z_a']:.2f}, z_B={nm['proximity_z_b']:.2f}, s_AB={nm['separation_sab']:.2f})."
     )
-    return normalize_verdict(
-        res,
-        f"KG-calibrated verdict for {pair['drug_a']} + {pair['drug_b']} "
-        f"(z_A={nm['proximity_z_a']:.2f}, z_B={nm['proximity_z_b']:.2f}, s_AB={nm['separation_sab']:.2f}).",
-    )
+    pass_verdicts: list[dict[str, Any]] = []
+    for p_idx in range(1, n_passes + 1):
+        res = groq.generate_json(
+            model,
+            sys_prompt,
+            user_prompt,
+            meta={
+                "pair_id": pair["pair_id"],
+                "role": "judge_llm_kg_rag",
+                "disease": disease_name,
+                "pass": p_idx,
+            },
+            max_tokens=520,
+            temperature=temperature,
+            pass_idx=p_idx,
+            preferred_slot=preferred_slot,
+        )
+        pass_verdicts.append(normalize_verdict(res, default_rat))
+    return aggregate_judge_passes(pass_verdicts, default_rat)
 
 
 # =============================================================================
@@ -1729,7 +1894,10 @@ def run_cv_logistic_arm(
 
 
 def verdict_to_pos_prob(verdict: dict[str, Any]) -> tuple[int, float]:
-    """Convert {'label', 'confidence'} into binary prediction + P(Positive) score."""
+    """Convert verdict dict into binary prediction + P(Positive) score."""
+    if "p_positive" in verdict and verdict["p_positive"] is not None:
+        p = float(verdict["p_positive"])
+        return (1 if p >= 0.5 else 0), p
     conf = float(verdict["confidence"])
     if verdict["label"] == "Positive":
         return 1, conf
@@ -1811,18 +1979,22 @@ def evaluate_four_arms(
         llm_only_probs[i] = prob_i
     arm3_metrics = compute_binary_metrics(y, llm_only_preds, llm_only_probs)
 
-    # Arm 4: LLM + KG Verified (Regularized Logistic Ranker)
-    X_fused = np.zeros((len(pair_evaluations), 5), dtype=float)
+    # Arm 4: LLM + KG + PubMed RAG (Regularized Logistic Ranker)
+    # Uses Supported ratio & Refuted/Contradicted ratio (treating Unsupported strictly neutral)
+    X_fused = np.zeros((len(pair_evaluations), 6), dtype=float)
     for i, p in enumerate(pair_evaluations):
         claims = p["advocate_claims"] + p["skeptic_claims"]
-        n_sup = sum(1 for c in claims if c["kg_status"] == "Supported")
-        verified_ratio = float(n_sup) / max(1, len(claims))
+        n_sup = sum(1 for c in claims if (c.get("rag_status") or c.get("kg_status")) == "Supported")
+        n_ref = sum(1 for c in claims if (c.get("rag_status") or c.get("kg_status")) in {"Refuted", "Contradicted"})
+        sup_ratio = float(n_sup) / max(1, len(claims))
+        ref_ratio = float(n_ref) / max(1, len(claims))
         _, j_prob = verdict_to_pos_prob(p["verdicts"]["llm_kg_verified"])
         X_fused[i] = [
             p["network_metrics"]["proximity_z_a"],
             p["network_metrics"]["proximity_z_b"],
             p["network_metrics"]["separation_sab"],
-            verified_ratio,
+            sup_ratio,
+            ref_ratio,
             j_prob,
         ]
 
@@ -1834,7 +2006,7 @@ def evaluate_four_arms(
             {"arm": "Coated-LLM Naive Overlap", **arm1_metrics},
             {"arm": "KG-Only (z-scores)", **arm2_metrics},
             {"arm": "LLM-Only (No KG)", **arm3_metrics},
-            {"arm": "LLM + KG Verified", **arm4_metrics},
+            {"arm": "LLM + KG + PubMed RAG", **arm4_metrics},
         ],
         [round(float(x), 4) for x in fused_prob],
     )
@@ -1979,6 +2151,38 @@ def write_json(path: Path, payload: Any, compact: bool = False) -> None:
 # =============================================================================
 # COHORT RUNNER
 # =============================================================================
+def _norm_tkey(subj: str, rel: str, obj: str) -> str:
+    return "|||".join(re.sub(r"\s+", " ", str(x).strip().lower()) for x in (subj, rel, obj))
+
+
+def _apply_rag_resolution(
+    claim: dict[str, str],
+    rag_resolutions: dict[str, dict[str, Any]],
+) -> dict[str, str]:
+    out = dict(claim)
+    kg_st = out.get("kg_status", "Unverifiable")
+    if kg_st in ("Supported", "Contradicted"):
+        out["rag_status"] = kg_st
+        out.setdefault("rag_pmid", "")
+        out.setdefault("rag_source", "PrimeKG")
+        out.setdefault("rag_evidence", out.get("kg_evidence", ""))
+        return out
+
+    tk = _norm_tkey(out["subject"], out["relation"], out["object"])
+    rec = rag_resolutions.get(tk)
+    if rec:
+        out["rag_status"] = rec.get("rag_status", "Unsupported")
+        out["rag_pmid"] = rec.get("rag_pmid", "")
+        out["rag_source"] = rec.get("rag_source", "Blind PubMed+Groq RAG")
+        out["rag_evidence"] = rec.get("rag_evidence", "")
+    else:
+        out["rag_status"] = "Unsupported"
+        out["rag_pmid"] = ""
+        out["rag_source"] = "Unresolved"
+        out["rag_evidence"] = out.get("kg_evidence", "")
+    return out
+
+
 def evaluate_disease_cohort(
     disease_key: str,
     disease_name: str,
@@ -1993,9 +2197,12 @@ def evaluate_disease_cohort(
     run_probe: bool,
     dry_graph_only: bool,
     kg_precompute_only: bool,
+    stage: str = "all",
+    seeded_pairs_by_id: dict[str, dict[str, Any]] | None = None,
+    rag_resolutions: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Run graph math, optional Groq 4-agent debate + Agent 3 verifier, and 5-fold CV."""
-    print(f"\n=== EVALUATING COHORT: {disease_name} ({len(mapped_pairs)} pairs) ===")
+    """Run graph math, optional Groq Advocate/Skeptic + PrimeKG verifier, RAG merge, and 3-pass Judge v1.1."""
+    print(f"\n=== EVALUATING COHORT: {disease_name} ({len(mapped_pairs)} pairs, stage={stage}) ===")
     pair_net_metrics, raw_path_summary, genes_in_lcc = compute_all_network_metrics(
         mapped_pairs, kg, disease_genes_upper, n_null_samples, ppi_context
     )
@@ -2003,144 +2210,275 @@ def evaluate_disease_cohort(
     llm_active = groq is not None
     pair_evaluations: list[dict[str, Any]] = []
     claim_counter = 1
+    seeded_pairs_by_id = seeded_pairs_by_id or {}
+    rag_resolutions = rag_resolutions or {}
 
-    for idx, pair in enumerate(mapped_pairs, start=1):
-        pid = pair["pair_id"]
-        net_info = pair_net_metrics[pid]
+    # Advance claim_counter cleanly past any seeded claims
+    for sp in seeded_pairs_by_id.values():
+        for cl in sp.get("advocate_claims", []) + sp.get("skeptic_claims", []):
+            m = re.search(r"(\d+)", str(cl.get("claim_id", "")))
+            if m:
+                claim_counter = max(claim_counter, int(m.group(1)) + 1)
 
-        if llm_active:
-            assert groq is not None
-            t_p = time.time()
-            probe_res = (
-                run_memorization_probe(
-                    groq, advocate_model, pair["drug_a"], pair["drug_b"], disease_name, pid
-                )
-                if run_probe
-                else {"recalled": False}
+    can_parallel_judge = (
+        llm_active
+        and groq is not None
+        and stage == "judge"
+        and len(groq.api_keys) > 1
+        and all(
+            (p["pair_id"] in seeded_pairs_by_id)
+            and seeded_pairs_by_id[p["pair_id"]].get("advocate_claims")
+            and seeded_pairs_by_id[p["pair_id"]].get("skeptic_claims")
+            for p in mapped_pairs
+        )
+    )
+
+    if can_parallel_judge:
+        assert groq is not None
+        n_workers = min(len(groq.api_keys), len(mapped_pairs))
+        print(f"Running parallel 3-pass Judge v1.1 across {n_workers} Groq API keys ({len(mapped_pairs)} pairs)...")
+        ordered_results: list[dict[str, Any] | None] = [None] * len(mapped_pairs)
+        print_lock = threading.Lock()
+
+        def _worker_judge(pos_idx: int, pair_item: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+            pid_w = pair_item["pair_id"]
+            net_w = pair_net_metrics[pid_w]
+            seeded_w = seeded_pairs_by_id[pid_w]
+            slot = pos_idx % len(groq.api_keys)
+            t_w = time.time()
+            probe_w = {"recalled": bool(seeded_w.get("memorization_recalled", False))}
+            adv_v = [dict(c) for c in seeded_w["advocate_claims"]]
+            skp_v = [dict(c) for c in seeded_w["skeptic_claims"]]
+            if rag_resolutions:
+                adv_v = [_apply_rag_resolution(c, rag_resolutions) for c in adv_v]
+                skp_v = [_apply_rag_resolution(c, rag_resolutions) for c in skp_v]
+            adv_r = {
+                "argument_summary": f"Advocate mechanistic arguments for {pair_item['drug_a']} + {pair_item['drug_b']}.",
+                "claims": adv_v,
+            }
+            skp_r = {
+                "argument_summary": f"Skeptic mechanistic critiques for {pair_item['drug_a']} + {pair_item['drug_b']}.",
+                "claims": skp_v,
+            }
+            v_only = run_judge_llm_only(
+                groq, judge_model, pair_item, adv_r, skp_r, disease_name, preferred_slot=slot
             )
-            adv_raw = run_advocate_agent(
-                groq, advocate_model, pair["drug_a"], pair["drug_b"], disease_name, pid
-            )
-            skp_raw = run_skeptic_agent(
-                groq, advocate_model, pair["drug_a"], pair["drug_b"], disease_name, pid
-            )
-            verdict_llm_only = run_judge_llm_only(
-                groq, judge_model, pair, adv_raw, skp_raw, disease_name
-            )
-            adv_verified = [
-                verify_single_claim(
-                    f"C{claim_counter + j}",
-                    c,
-                    pair,
-                    kg,
-                    disease_genes_upper,
-                    disease_name,
-                )
-                for j, c in enumerate(adv_raw["claims"])
-            ]
-            claim_counter += len(adv_verified)
-            skp_verified = [
-                verify_single_claim(
-                    f"C{claim_counter + j}",
-                    c,
-                    pair,
-                    kg,
-                    disease_genes_upper,
-                    disease_name,
-                )
-                for j, c in enumerate(skp_raw["claims"])
-            ]
-            claim_counter += len(skp_verified)
-            verdict_llm_kg = run_judge_llm_kg_verified(
+            v_kg = run_judge_llm_kg_verified(
                 groq,
                 judge_model,
-                pair,
-                adv_raw["argument_summary"],
-                skp_raw["argument_summary"],
-                adv_verified,
-                skp_verified,
-                net_info,
+                pair_item,
+                adv_r["argument_summary"],
+                skp_r["argument_summary"],
+                adv_v,
+                skp_v,
+                net_w,
                 disease_name,
+                preferred_slot=slot,
             )
-            print(
-                f"  [{idx:02d}/{len(mapped_pairs)}] {pid} ({pair['drug_a']} + {pair['drug_b']}) "
-                f"| GT={pair['ground_truth']} | LLM={verdict_llm_only['label']} "
-                f"| LLM+KG={verdict_llm_kg['label']} | {time.time() - t_p:.1f}s"
-            )
-        elif dry_graph_only:
-            ta_list = sorted(kg["drug_to_proteins"].get(pair["id_a"], {}).keys())
-            tb_list = sorted(kg["drug_to_proteins"].get(pair["id_b"], {}).keys())
-            probe_res = {"recalled": False}
-            adv_raw = {
-                "argument_summary": "Graph-only dry run.",
-                "claims": [
-                    {"subject": pair["drug_a"], "relation": "targets", "object": ta_list[0] if ta_list else "UNKNOWN_A"},
-                    {"subject": pair["drug_b"], "relation": "targets", "object": tb_list[0] if tb_list else "UNKNOWN_B"},
-                ],
+            with print_lock:
+                print(
+                    f"  [key#{slot + 1} | {pos_idx + 1:02d}/{len(mapped_pairs)}] {pid_w} "
+                    f"({pair_item['drug_a']} + {pair_item['drug_b']}) | GT={pair_item['ground_truth']} "
+                    f"| LLM_p={v_only['p_positive']:.2f} | KG+RAG_p={v_kg['p_positive']:.2f} | {time.time() - t_w:.1f}s"
+                )
+            rec_out = {
+                "pair_id": pid_w,
+                "drug_a": pair_item["drug_a"],
+                "drug_b": pair_item["drug_b"],
+                "ground_truth": pair_item["ground_truth"],
+                "pmid": pair_item["pmid"],
+                "pair_source": pair_item.get("pair_source", ""),
+                "benchmark_tier": pair_item.get("benchmark_tier", "Tier 1"),
+                "memorization_recalled": bool(probe_w["recalled"]),
+                "ddi_flag": net_w["ddi_flag"],
+                "network_metrics": net_w["network_metrics"],
+                "pair_proximity_z": net_w["pair_proximity_z"],
+                "subgraph": net_w["subgraph"],
+                "advocate_claims": adv_v,
+                "skeptic_claims": skp_v,
+                "verdicts": {
+                    "llm_only": v_only,
+                    "llm_kg_verified": v_kg,
+                },
             }
-            skp_raw = {
-                "argument_summary": "Graph-only dry run skeptic.",
-                "claims": [
-                    {"subject": pair["drug_a"], "relation": "does_not_target", "object": ta_list[0] if ta_list else "UNKNOWN_A"},
-                    {"subject": pair["drug_a"], "relation": "interacts_with", "object": pair["drug_b"]},
-                ],
-            }
-            adv_verified = [
-                verify_single_claim(f"C{claim_counter + j}", c, pair, kg, disease_genes_upper, disease_name)
-                for j, c in enumerate(adv_raw["claims"])
-            ]
-            claim_counter += len(adv_verified)
-            skp_verified = [
-                verify_single_claim(f"C{claim_counter + j}", c, pair, kg, disease_genes_upper, disease_name)
-                for j, c in enumerate(skp_raw["claims"])
-            ]
-            claim_counter += len(skp_verified)
-            verdict_llm_only = {"label": "Positive", "confidence": 0.65, "rationale": "Dry-run placeholder."}
-            verdict_llm_kg = {
-                "label": "Positive" if net_info["pair_proximity_z"] < SIGNIFICANCE_THRESHOLD_Z else "Negative",
-                "confidence": 0.70,
-                "rationale": "Dry-run KG placeholder.",
-            }
-        else:
-            # --kg-precompute-only: keep LLM fields cleanly empty (no fabricated verdicts)
-            probe_res = {"recalled": False}
-            adv_verified = []
-            skp_verified = []
-            verdict_llm_only = None
-            verdict_llm_kg = None
+            return pos_idx, rec_out
 
-        pair_evaluations.append(
-            {
-                "pair_id": pid,
-                "drug_a": pair["drug_a"],
-                "drug_b": pair["drug_b"],
-                "ground_truth": pair["ground_truth"],
-                "pmid": pair["pmid"],
-                "pair_source": pair.get("pair_source", ""),
-                "memorization_recalled": bool(probe_res["recalled"]),
-                "ddi_flag": net_info["ddi_flag"],
-                "network_metrics": net_info["network_metrics"],
-                "pair_proximity_z": net_info["pair_proximity_z"],
-                "subgraph": net_info["subgraph"],
-                "advocate_claims": adv_verified,
-                "skeptic_claims": skp_verified,
-                "verdicts": (
-                    {
-                        "llm_only": verdict_llm_only,
-                        "llm_kg_verified": verdict_llm_kg,
+        with ThreadPoolExecutor(max_workers=n_workers) as pool:
+            futs = [pool.submit(_worker_judge, i, pr) for i, pr in enumerate(mapped_pairs)]
+            for fut in as_completed(futs):
+                pos_i, rec_i = fut.result()
+                ordered_results[pos_i] = rec_i
+        pair_evaluations = [r for r in ordered_results if r is not None]
+    else:
+        for idx, pair in enumerate(mapped_pairs, start=1):
+            pid = pair["pair_id"]
+            net_info = pair_net_metrics[pid]
+            seeded = seeded_pairs_by_id.get(pid)
+
+            if llm_active:
+                assert groq is not None
+                t_p = time.time()
+
+                if seeded is not None and seeded.get("advocate_claims") and seeded.get("skeptic_claims"):
+                    # Reuse cached/seeded Advocate + Skeptic claims (preserves exact Tier-1 claim IDs!)
+                    probe_res = {"recalled": bool(seeded.get("memorization_recalled", False))}
+                    adv_verified = [dict(c) for c in seeded["advocate_claims"]]
+                    skp_verified = [dict(c) for c in seeded["skeptic_claims"]]
+                    adv_raw = {
+                        "argument_summary": f"Advocate mechanistic arguments for {pair['drug_a']} + {pair['drug_b']}.",
+                        "claims": adv_verified,
                     }
-                    if verdict_llm_only is not None
-                    else None
-                ),
-            }
-        )
+                    skp_raw = {
+                        "argument_summary": f"Skeptic mechanistic critiques for {pair['drug_a']} + {pair['drug_b']}.",
+                        "claims": skp_verified,
+                    }
+                else:
+                    probe_res = (
+                        run_memorization_probe(
+                            groq, advocate_model, pair["drug_a"], pair["drug_b"], disease_name, pid
+                        )
+                        if run_probe
+                        else {"recalled": False}
+                    )
+                    adv_raw = run_advocate_agent(
+                        groq, advocate_model, pair["drug_a"], pair["drug_b"], disease_name, pid
+                    )
+                    skp_raw = run_skeptic_agent(
+                        groq, advocate_model, pair["drug_a"], pair["drug_b"], disease_name, pid
+                    )
+                    adv_verified = [
+                        verify_single_claim(
+                            f"C{claim_counter + j}",
+                            c,
+                            pair,
+                            kg,
+                            disease_genes_upper,
+                            disease_name,
+                        )
+                        for j, c in enumerate(adv_raw["claims"])
+                    ]
+                    claim_counter += len(adv_verified)
+                    skp_verified = [
+                        verify_single_claim(
+                            f"C{claim_counter + j}",
+                            c,
+                            pair,
+                            kg,
+                            disease_genes_upper,
+                            disease_name,
+                        )
+                        for j, c in enumerate(skp_raw["claims"])
+                    ]
+                    claim_counter += len(skp_verified)
 
+                if rag_resolutions:
+                    adv_verified = [_apply_rag_resolution(c, rag_resolutions) for c in adv_verified]
+                    skp_verified = [_apply_rag_resolution(c, rag_resolutions) for c in skp_verified]
+
+                if stage == "prepare":
+                    verdict_llm_only = (seeded.get("verdicts") or {}).get("llm_only") if seeded else None
+                    verdict_llm_kg = (seeded.get("verdicts") or {}).get("llm_kg_verified") if seeded else None
+                    print(
+                        f"  [PREP {idx:02d}/{len(mapped_pairs)}] {pid} ({pair['drug_a']} + {pair['drug_b']}) "
+                        f"| GT={pair['ground_truth']} | claims={len(adv_verified)+len(skp_verified)}"
+                    )
+                else:
+                    verdict_llm_only = run_judge_llm_only(
+                        groq, judge_model, pair, adv_raw, skp_raw, disease_name
+                    )
+                    verdict_llm_kg = run_judge_llm_kg_verified(
+                        groq,
+                        judge_model,
+                        pair,
+                        adv_raw["argument_summary"],
+                        skp_raw["argument_summary"],
+                        adv_verified,
+                        skp_verified,
+                        net_info,
+                        disease_name,
+                    )
+                    print(
+                        f"  [{idx:02d}/{len(mapped_pairs)}] {pid} ({pair['drug_a']} + {pair['drug_b']}) "
+                        f"| GT={pair['ground_truth']} "
+                        f"| LLM_p={verdict_llm_only['p_positive']:.2f} "
+                        f"| KG+RAG_p={verdict_llm_kg['p_positive']:.2f} | {time.time() - t_p:.1f}s"
+                    )
+            elif dry_graph_only:
+                ta_list = sorted(kg["drug_to_proteins"].get(pair["id_a"], {}).keys())
+                tb_list = sorted(kg["drug_to_proteins"].get(pair["id_b"], {}).keys())
+                probe_res = {"recalled": False}
+                adv_raw = {
+                    "argument_summary": "Graph-only dry run.",
+                    "claims": [
+                        {"subject": pair["drug_a"], "relation": "targets", "object": ta_list[0] if ta_list else "UNKNOWN_A"},
+                        {"subject": pair["drug_b"], "relation": "targets", "object": tb_list[0] if tb_list else "UNKNOWN_B"},
+                    ],
+                }
+                skp_raw = {
+                    "argument_summary": "Graph-only dry run skeptic.",
+                    "claims": [
+                        {"subject": pair["drug_a"], "relation": "does_not_target", "object": ta_list[0] if ta_list else "UNKNOWN_A"},
+                        {"subject": pair["drug_a"], "relation": "interacts_with", "object": pair["drug_b"]},
+                    ],
+                }
+                adv_verified = [
+                    verify_single_claim(f"C{claim_counter + j}", c, pair, kg, disease_genes_upper, disease_name)
+                    for j, c in enumerate(adv_raw["claims"])
+                ]
+                claim_counter += len(adv_verified)
+                skp_verified = [
+                    verify_single_claim(f"C{claim_counter + j}", c, pair, kg, disease_genes_upper, disease_name)
+                    for j, c in enumerate(skp_raw["claims"])
+                ]
+                claim_counter += len(skp_verified)
+                verdict_llm_only = {"label": "Positive", "confidence": 0.65, "rationale": "Dry-run placeholder."}
+                verdict_llm_kg = {
+                    "label": "Positive" if net_info["pair_proximity_z"] < SIGNIFICANCE_THRESHOLD_Z else "Negative",
+                    "confidence": 0.70,
+                    "rationale": "Dry-run KG placeholder.",
+                }
+            else:
+                # --kg-precompute-only: keep LLM fields cleanly empty (no fabricated verdicts)
+                probe_res = {"recalled": False}
+                adv_verified = []
+                skp_verified = []
+                verdict_llm_only = None
+                verdict_llm_kg = None
+
+            pair_evaluations.append(
+                {
+                    "pair_id": pid,
+                    "drug_a": pair["drug_a"],
+                    "drug_b": pair["drug_b"],
+                    "ground_truth": pair["ground_truth"],
+                    "pmid": pair["pmid"],
+                    "pair_source": pair.get("pair_source", ""),
+                    "benchmark_tier": pair.get("benchmark_tier", "Tier 1"),
+                    "memorization_recalled": bool(probe_res["recalled"]),
+                    "ddi_flag": net_info["ddi_flag"],
+                    "network_metrics": net_info["network_metrics"],
+                    "pair_proximity_z": net_info["pair_proximity_z"],
+                    "subgraph": net_info["subgraph"],
+                    "advocate_claims": adv_verified,
+                    "skeptic_claims": skp_verified,
+                    "verdicts": (
+                        {
+                            "llm_only": verdict_llm_only,
+                            "llm_kg_verified": verdict_llm_kg,
+                        }
+                        if verdict_llm_only is not None
+                        else None
+                    ),
+                }
+            )
+
+    eval_ready = (llm_active and stage != "prepare") or dry_graph_only
     arms, ranker_scores = evaluate_four_arms(
         pair_evaluations,
         mapped_pairs,
         kg,
         disease_genes_upper,
-        llm_completed=(llm_active or dry_graph_only),
+        llm_completed=eval_ready,
     )
 
     for p, score in zip(pair_evaluations, ranker_scores):
@@ -2196,6 +2534,13 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Dry-test full schema export & CV code paths locally without calling Groq.",
     )
+    parser.add_argument("--tiers-json", default="", help="Optional benchmark_tiers.json to load balanced Tier 2 pairs (n=86).")
+    parser.add_argument("--seed-claims-json", default="", help="Optional existing pair_evaluations.json to seed exact Tier 1 claims.")
+    parser.add_argument("--rag-resolutions", default="", help="Optional rag_claim_resolutions.json from pubmed_groq_verify.py.")
+    parser.add_argument("--prepared-out", default="data/prepared_pairs_pre_rag.json", help="Output path when --stage=prepare.")
+    parser.add_argument("--stage", choices=["all", "prepare", "judge"], default="all")
+    parser.add_argument("--skip-results-json", action="store_true", help="Do not overwrite multi-disease results.json.")
+    parser.add_argument("--preserve-human-audit", action="store_true", help="Keep audited human_claim_audit.json intact.")
     return parser.parse_args()
 
 
@@ -2236,7 +2581,10 @@ def main() -> None:
 
     groq: GroqRunner | None = None
     if not args.kg_precompute_only and not args.test_graph_only:
-        api_key = os.environ.get("GROQ_API_KEY", "").strip()
+        api_key = (
+            os.environ.get("GROQ_API_KEYS", "").strip()
+            or os.environ.get("GROQ_API_KEY", "").strip()
+        )
         groq = GroqRunner(
             api_key=api_key,
             cache_path=groq_cache_path,
@@ -2274,10 +2622,35 @@ def main() -> None:
         "adj_csr": adj_csr,
     }
 
-    # 1. Primary Disease Cohort (Alzheimer's disease)
+    # 1. Primary Disease Cohort (Alzheimer's disease — either audit_dataset Tier 1 or full Tier 2 balanced benchmark)
     clean_rows, raw_rows_count, corrupted_removed = load_audit_pairs(audit_path)
     ad_genes_upper = load_disease_genes(disease_genes_path)
-    ad_pairs = map_clean_pairs(clean_rows, kg)
+    if args.tiers_json and Path(args.tiers_json).exists():
+        tiers_obj = json.loads(Path(args.tiers_json).read_text(encoding="utf-8"))
+        ad_pairs = tiers_obj["tier_2_pairs"]
+        print(f"Loaded Tier 2 Balanced Benchmark from {args.tiers_json}: {len(ad_pairs)} pairs")
+    else:
+        ad_pairs = map_clean_pairs(clean_rows, kg)
+
+    seeded_by_id: dict[str, dict[str, Any]] = {}
+    if args.seed_claims_json and Path(args.seed_claims_json).exists():
+        seeded_raw = json.loads(Path(args.seed_claims_json).read_text(encoding="utf-8"))
+        seeded_by_pair: dict[tuple[str, str], dict[str, Any]] = {
+            tuple(sorted((str(sp["drug_a"]).strip().lower(), str(sp["drug_b"]).strip().lower()))): sp
+            for sp in seeded_raw
+        }
+        for p in ad_pairs:
+            pk = tuple(sorted((str(p["drug_a"]).strip().lower(), str(p["drug_b"]).strip().lower())))
+            if pk in seeded_by_pair:
+                seeded_by_id[p["pair_id"]] = seeded_by_pair[pk]
+        print(
+            f"Loaded {len(seeded_raw)} seeded pairs -> matched {len(seeded_by_id)}/{len(ad_pairs)} current cohort pairs by drug names"
+        )
+
+    rag_resolutions: dict[str, dict[str, Any]] = {}
+    if args.rag_resolutions and Path(args.rag_resolutions).exists():
+        rag_resolutions = json.loads(Path(args.rag_resolutions).read_text(encoding="utf-8"))
+        print(f"Loaded {len(rag_resolutions)} PubMed/Human RAG claim resolutions from {args.rag_resolutions}")
 
     ad_res = evaluate_disease_cohort(
         disease_key="alzheimers",
@@ -2293,7 +2666,16 @@ def main() -> None:
         run_probe=(not args.skip_probe),
         dry_graph_only=args.test_graph_only,
         kg_precompute_only=args.kg_precompute_only,
+        stage=args.stage,
+        seeded_pairs_by_id=seeded_by_id,
+        rag_resolutions=rag_resolutions,
     )
+
+    if args.stage == "prepare":
+        prep_out = Path(args.prepared_out)
+        write_json(prep_out, ad_res["pair_evaluations"])
+        print(f"\nStage 'prepare' complete! Next run pubmed_groq_verify.py on {prep_out}")
+        return
 
     disease_bundles: dict[str, Any] = {}
     disease_genes_dict: dict[str, set[str]] = {"alzheimers": ad_genes_upper}
@@ -2359,24 +2741,25 @@ def main() -> None:
                 f"PrimeKG indication/contraindication ({len(d_pairs)} pairs)",
             )
 
-    # 3. Export results.json (for standalone GitHub Pages index.html)
-    kg_index = build_compact_kg_index(kg, disease_genes_dict, all_cohort_pairs)
-    results_payload = {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "is_mock": False,
-        "llm_completed": (groq is not None),
-        "llm_models": {
-            "advocate_skeptic": args.advocate_model,
-            "judge": args.judge_model,
-        },
-        "significance_threshold_z": SIGNIFICANCE_THRESHOLD_Z,
-        "primekg_mislabeled_ddi_edges": int(kg["total_ddi_rows"]),
-        "diseases": disease_bundles,
-        "kg_index": kg_index,
-    }
-    write_json(results_json_path, results_payload, compact=True)
+    # 3. Export results.json (unless skipped to protect 13-disease static index)
+    if not args.skip_results_json:
+        kg_index = build_compact_kg_index(kg, disease_genes_dict, all_cohort_pairs)
+        results_payload = {
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "is_mock": False,
+            "llm_completed": (groq is not None),
+            "llm_models": {
+                "advocate_skeptic": args.advocate_model,
+                "judge": args.judge_model,
+            },
+            "significance_threshold_z": SIGNIFICANCE_THRESHOLD_Z,
+            "primekg_mislabeled_ddi_edges": int(kg["total_ddi_rows"]),
+            "diseases": disease_bundles,
+            "kg_index": kg_index,
+        }
+        write_json(results_json_path, results_payload, compact=True)
 
-    # 4. Export React App 4 JSON files in public/data/ (when running full Groq or explicit test)
+    # 4. Export React App JSON files in public/data/
     if not args.kg_precompute_only:
         ad_evals_clean = [
             {
@@ -2385,6 +2768,8 @@ def main() -> None:
                 "drug_b": p["drug_b"],
                 "ground_truth": p["ground_truth"],
                 "pmid": p["pmid"],
+                "pair_source": p.get("pair_source", ""),
+                "benchmark_tier": p.get("benchmark_tier", "Tier 1"),
                 "memorization_recalled": p["memorization_recalled"],
                 "ddi_flag": p["ddi_flag"],
                 "network_metrics": p["network_metrics"],
@@ -2400,16 +2785,24 @@ def main() -> None:
             / max(1, len(ad_evals_clean)),
             4,
         )
+        tier1_pairs = [p for p in ad_evals_clean if p.get("benchmark_tier", "Tier 1") == "Tier 1"]
+        tier1_raw = [pr for pr in ad_pairs if pr.get("benchmark_tier", "Tier 1") == "Tier 1"]
+        arms_t1, _ = evaluate_four_arms(
+            tier1_pairs, tier1_raw, kg, ad_genes_upper, llm_completed=(groq is not None)
+        )
         summary_metrics = {
             "is_mock": False,
             "dataset_stats": {
                 "raw_rows": raw_rows_count,
                 "corrupted_rows_removed": corrupted_removed,
-                "clean_primekg_mapped_pairs": len(ad_evals_clean),
+                "clean_primekg_mapped_pairs": len(tier1_pairs),
+                "tier2_balanced_pairs": len(ad_evals_clean),
                 "primekg_mislabeled_ddi_edges": int(kg["total_ddi_rows"]),
                 "memorization_probe_rate": mem_rate,
             },
             "arms": ad_res["arms"],
+            "arms_tier1": arms_t1,
+            "arms_tier2": ad_res["arms"],
         }
         null_distribution = {
             "is_mock": False,
@@ -2420,6 +2813,7 @@ def main() -> None:
                     "pair_id": p["pair_id"],
                     "label": f"{p['drug_a']} + {p['drug_b']}",
                     "ground_truth": p["ground_truth"],
+                    "benchmark_tier": p.get("benchmark_tier", "Tier 1"),
                     "raw_shortest_path": float(p["network_metrics"]["shortest_path_length"]),
                     "proximity_z": float(ad_res["pair_net_metrics"][p["pair_id"]]["pair_proximity_z"]),
                     "separation_sab": float(p["network_metrics"]["separation_sab"]),
@@ -2432,15 +2826,20 @@ def main() -> None:
                 for p in ad_evals_clean
             ],
         }
-        human_claim_audit = sample_human_claim_audit(
-            ad_evals_clean, sample_size=HUMAN_AUDIT_SAMPLE_SIZE
-        )
 
         write_json(out_dir / "summary_metrics.json", summary_metrics)
         write_json(out_dir / "pair_evaluations.json", ad_evals_clean)
         write_json(out_dir / "null_distribution.json", null_distribution)
-        write_json(out_dir / "human_claim_audit.json", human_claim_audit)
-        print("\nExported all 4 public/data JSONs (is_mock=false) + results.json!")
+
+        human_path = out_dir / "human_claim_audit.json"
+        if args.preserve_human_audit and human_path.exists():
+            print(f"Preserved existing human-audited claims file: {human_path}")
+        else:
+            human_claim_audit = sample_human_claim_audit(
+                tier1_pairs or ad_evals_clean, sample_size=HUMAN_AUDIT_SAMPLE_SIZE
+            )
+            write_json(human_path, human_claim_audit)
+        print("\nExported public/data JSONs (is_mock=false)!")
     else:
         print("\nPrecomputed PrimeKG multi-disease results.json (public/data/*.json untouched).")
 

@@ -1,0 +1,4482 @@
+{
+  "curcumin|||activates|||sod2": {
+    "subject": "Curcumin",
+    "relation": "activates",
+    "object": "SOD2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "41150787",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 41150787] \u2014 Curcumin pretreatment increased SOD2 transcript levels, indicating activation"
+  },
+  "dha|||activates|||abca1": {
+    "subject": "DHA",
+    "relation": "activates",
+    "object": "ABCA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "22221450",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 22221450] \u2014 DHA decreased ABCA1 mRNA and protein levels"
+  },
+  "curcumin|||inhibits|||bace1": {
+    "subject": "Curcumin",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "31595422",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 31595422)"
+  },
+  "curcumin|||does_not_interact_with|||dha": {
+    "subject": "Curcumin",
+    "relation": "does_not_interact_with",
+    "object": "DHA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of interaction or lack thereof between curcumin and DHA"
+  },
+  "curcumin|||targets|||abca1 (abca1)": {
+    "subject": "Curcumin",
+    "relation": "targets",
+    "object": "ABCA1 (ABCA1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "39692245",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 39692245] \u2014 Curcumin upregulates ABCA1 expression in foam cells, promoting cholesterol efflux"
+  },
+  "dha|||inhibits|||abca1 (abca1)": {
+    "subject": "DHA",
+    "relation": "inhibits",
+    "object": "ABCA1 (ABCA1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "28739279",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 28739279] \u2014 DHA reduced ABCA1 functionality, indicating inhibition"
+  },
+  "curcumin|||targets|||bace1": {
+    "subject": "Curcumin",
+    "relation": "targets",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "39724945",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 39724945] \u2014 Curcumin down\u2011regulates \u03b2\u2011secretase (BACE1) expression, indicating it targets BACE1"
+  },
+  "egcg|||activates|||sirt1": {
+    "subject": "EGCG",
+    "relation": "activates",
+    "object": "SIRT1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "20298168",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 20298168] \u2014 Evidence both activates and inhibits SIRT1; no clear consensus"
+  },
+  "curcumin|||inhibits|||mapk1": {
+    "subject": "Curcumin",
+    "relation": "inhibits",
+    "object": "MAPK1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "39333640",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 39333640] \u2014 No direct evidence curcumin inhibits MAPK1; only indirect pathway mentions"
+  },
+  "curcumin|||does_not_target|||app": {
+    "subject": "Curcumin",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence curcumin targets or avoids APP"
+  },
+  "egcg|||inhibits|||bace1": {
+    "subject": "EGCG",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "38792167",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 38792167] \u2014 EGCG (with metformin) synergistically inhibited BACE-1 expression in PC-12 cells"
+  },
+  "curcumin|||interacts_with|||egcg": {
+    "subject": "Curcumin",
+    "relation": "interacts_with",
+    "object": "EGCG",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstracts only list curcumin and EGCG together, no direct interaction evidence"
+  },
+  "acamprosate|||targets|||gabra1": {
+    "subject": "Acamprosate",
+    "relation": "targets",
+    "object": "GABRA1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Acamprosate (DB00659) -> drug_protein (target) -> GABRA1."
+  },
+  "baclofen|||targets|||gabbr1": {
+    "subject": "Baclofen",
+    "relation": "targets",
+    "object": "GABBR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Baclofen (DB00181) -> drug_protein (target) -> GABBR1."
+  },
+  "acamprosate|||inhibits|||grin1": {
+    "subject": "Acamprosate",
+    "relation": "inhibits",
+    "object": "GRIN1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Acamprosate (DB00659) -> drug_protein (target) -> GRIN1."
+  },
+  "acamprosate|||targets|||grm5": {
+    "subject": "Acamprosate",
+    "relation": "targets",
+    "object": "GRM5",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Acamprosate (DB00659) -> drug_protein (target) -> GRM5."
+  },
+  "baclofen|||targets|||gabra1": {
+    "subject": "Baclofen",
+    "relation": "targets",
+    "object": "GABRA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "42694153",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 42694153] \u2014 No direct evidence baclofen binds GABRA1; only expression changes and GABAB binding mentioned"
+  },
+  "acamprosate|||interacts_with|||baclofen": {
+    "subject": "Acamprosate",
+    "relation": "interacts_with",
+    "object": "Baclofen",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "26542362",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 26542362)"
+  },
+  "atorvastatin|||inhibits|||hmgcr": {
+    "subject": "Atorvastatin",
+    "relation": "inhibits",
+    "object": "HMGCR",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Atorvastatin (DB01076) -> drug_protein (target) -> HMGCR."
+  },
+  "farnesol|||activates|||srebf2": {
+    "subject": "Farnesol",
+    "relation": "activates",
+    "object": "SREBF2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "srebf2|||targets|||abca1": {
+    "subject": "SREBF2",
+    "relation": "targets",
+    "object": "ABCA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "33849389",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 33849389)"
+  },
+  "atra|||targets|||hmgcr": {
+    "subject": "ATRA",
+    "relation": "targets",
+    "object": "HMGCR",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "far|||targets|||hmgcr": {
+    "subject": "FAR",
+    "relation": "targets",
+    "object": "HMGCR",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract links FAR to targeting HMGCR"
+  },
+  "atra|||interacts_with|||far": {
+    "subject": "ATRA",
+    "relation": "interacts_with",
+    "object": "FAR",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No evidence of ATRA-FAR interaction in given abstracts"
+  },
+  "nicotine|||activates|||chrna4": {
+    "subject": "Nicotine",
+    "relation": "activates",
+    "object": "CHRNA4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Nicotine (DB00184) -> drug_protein (target) -> CHRNA4."
+  },
+  "nicotine|||activates|||chrna7": {
+    "subject": "Nicotine",
+    "relation": "activates",
+    "object": "CHRNA7",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Nicotine (DB00184) -> drug_protein (target) -> CHRNA7."
+  },
+  "galantamine|||inhibits|||ache": {
+    "subject": "Galantamine",
+    "relation": "inhibits",
+    "object": "ACHE",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Galantamine (DB00674) -> drug_protein (target) -> ACHE."
+  },
+  "nicotine|||interacts_with|||chrna4": {
+    "subject": "Nicotine",
+    "relation": "interacts_with",
+    "object": "CHRNA4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Nicotine (DB00184) -> drug_protein (target) -> CHRNA4."
+  },
+  "galantamine|||targets|||chrna4": {
+    "subject": "Galantamine",
+    "relation": "targets",
+    "object": "CHRNA4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported"
+  },
+  "nicotine|||inhibits|||chrna4": {
+    "subject": "Nicotine",
+    "relation": "inhibits",
+    "object": "CHRNA4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Nicotine (DB00184) -> drug_protein (target) -> CHRNA4."
+  },
+  "memantine|||targets|||grin1": {
+    "subject": "Memantine",
+    "relation": "targets",
+    "object": "GRIN1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Memantine (DB01043) -> drug_protein (target) -> GRIN1."
+  },
+  "memantine|||targets|||grin2a": {
+    "subject": "Memantine",
+    "relation": "targets",
+    "object": "GRIN2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Memantine (DB01043) -> drug_protein (target) -> GRIN2A."
+  },
+  "donepezil|||targets|||ache": {
+    "subject": "Donepezil",
+    "relation": "targets",
+    "object": "ACHE",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Donepezil (DB00843) -> drug_protein (target) -> ACHE."
+  },
+  "memantine|||interacts_with|||donepezil": {
+    "subject": "MEMANTINE",
+    "relation": "interacts_with",
+    "object": "DONEPEZIL",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "22397651",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 22397651] \u2014 No direct evidence of molecular interaction, only clinical combination use"
+  },
+  "donepezil|||targets|||chrm1": {
+    "subject": "Donepezil",
+    "relation": "targets",
+    "object": "CHRM1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "15059034",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 15059034] \u2014 Abstracts discuss donepezil effects, not direct targeting of CHRM1"
+  },
+  "progesterone|||activates|||pgr": {
+    "subject": "Progesterone",
+    "relation": "activates",
+    "object": "PGR",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Progesterone (DB00396) -> drug_protein (target) -> PGR."
+  },
+  "progesterone|||inhibits|||bace1": {
+    "subject": "Progesterone",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "41906135",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 41906135] \u2014 Progesterone co-treatment increased BACE1 levels, opposing inhibition"
+  },
+  "17beta-estradiol|||activates|||esr1": {
+    "subject": "17beta-estradiol",
+    "relation": "activates",
+    "object": "ESR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Estradiol (DB00783) -> drug_protein (target) -> ESR1."
+  },
+  "progesterone|||inhibits|||nr3c1 (glucocorticoid receptor) activation of anti\u2011inflammatory genes": {
+    "subject": "Progesterone",
+    "relation": "inhibits",
+    "object": "NR3C1 (glucocorticoid receptor) activation of anti\u2011inflammatory genes",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Progesterone (DB00396) -> drug_protein (target) -> NR3C1."
+  },
+  "17\u03b2\u2011estradiol|||interacts_with|||er\u03b2 (esr2) leading to pro\u2011apoptotic signaling in aged neurons": {
+    "subject": "17\u03b2\u2011estradiol",
+    "relation": "interacts_with",
+    "object": "ER\u03b2 (ESR2) leading to pro\u2011apoptotic signaling in aged neurons",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "progesterone + 17\u03b2\u2011estradiol|||does_not_target|||bace1 (\u03b2\u2011secretase) activity involved in amyloid\u2011\u03b2 production": {
+    "subject": "Progesterone + 17\u03b2\u2011estradiol",
+    "relation": "does_not_target",
+    "object": "BACE1 (\u03b2\u2011secretase) activity involved in amyloid\u2011\u03b2 production",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "lmtm|||targets|||mapt": {
+    "subject": "LMTM",
+    "relation": "targets",
+    "object": "MAPT",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported"
+  },
+  "rivastigmine|||inhibits|||ache": {
+    "subject": "Rivastigmine",
+    "relation": "inhibits",
+    "object": "ACHE",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rivastigmine (DB00989) -> drug_protein (target) -> ACHE."
+  },
+  "leuco-methylthioninium bis(hydromethanesulfonate) (lmtm/trx0237)|||targets|||app": {
+    "subject": "Leuco-Methylthioninium bis(Hydromethanesulfonate) (LMTM/TRx0237)",
+    "relation": "targets",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "rivastigmine|||targets|||ache": {
+    "subject": "Rivastigmine",
+    "relation": "targets",
+    "object": "AChE",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rivastigmine (DB00989) -> drug_protein (target) -> ACHE."
+  },
+  "leuco-methylthioninium bis(hydromethanesulfonate) (lmtm/trx0237)|||interacts_with|||rivastigmine": {
+    "subject": "Leuco-Methylthioninium bis(Hydromethanesulfonate) (LMTM/TRx0237)",
+    "relation": "interacts_with",
+    "object": "Rivastigmine",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "nateglinide|||activates|||kcnj11": {
+    "subject": "Nateglinide",
+    "relation": "activates",
+    "object": "KCNJ11",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "22209866",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 22209866] \u2014 Nateglinide described as KATP channel antagonist/inhibitor"
+  },
+  "insulin|||activates|||insr": {
+    "subject": "Insulin",
+    "relation": "activates",
+    "object": "INSR",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Insulin human (DB00030) -> drug_protein (target) -> INSR."
+  },
+  "insr|||interacts_with|||irs1": {
+    "subject": "INSR",
+    "relation": "interacts_with",
+    "object": "IRS1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG PPI edge: INSR -> protein_protein -> IRS1 (Alzheimer's disease module gene: INSR, IRS1)."
+  },
+  "nateglinide|||inhibits|||ins": {
+    "subject": "Nateglinide",
+    "relation": "inhibits",
+    "object": "INS",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "23278693",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 23278693] \u2014 Nateglinide promotes insulin release; ADMA inhibits this effect, contradicting inhibition claim"
+  },
+  "insulin|||inhibits|||naglu": {
+    "subject": "Insulin",
+    "relation": "inhibits",
+    "object": "NAGLU",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "31309128",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported (PMID 31309128)"
+  },
+  "nateglinide|||does_not_interact_with|||ins": {
+    "subject": "Nateglinide",
+    "relation": "does_not_interact_with",
+    "object": "INS",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of non\u2011interaction; abstracts describe co\u2011administration or effects"
+  },
+  "rivastigmine|||inhibits|||bche": {
+    "subject": "Rivastigmine",
+    "relation": "inhibits",
+    "object": "BCHE",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rivastigmine (DB00989) -> drug_protein (target) -> BCHE."
+  },
+  "naproxen|||inhibits|||ptgs2": {
+    "subject": "Naproxen",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Naproxen (DB00788) -> drug_protein (target) -> PTGS2."
+  },
+  "rivastigmine|||targets|||chrm1": {
+    "subject": "Rivastigmine",
+    "relation": "targets",
+    "object": "CHRM1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "naproxen|||targets|||ptgs2": {
+    "subject": "Naproxen",
+    "relation": "targets",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Naproxen (DB00788) -> drug_protein (target) -> PTGS2."
+  },
+  "rivastigmine|||interacts_with|||naproxen": {
+    "subject": "Rivastigmine",
+    "relation": "interacts_with",
+    "object": "Naproxen",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "34914971",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 34914971] \u2014 Study shows combined rivastigmine and naproxen yields additive neuroprotective effects, indicating interaction"
+  },
+  "metformin|||activates|||prkaa1": {
+    "subject": "Metformin",
+    "relation": "activates",
+    "object": "PRKAA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "30653446",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 30653446] \u2014 Metformin treatment linked to increased phosphorylated PRKAA1/2, indicating activation"
+  },
+  "metformin|||activates|||prkaa2": {
+    "subject": "Metformin",
+    "relation": "activates",
+    "object": "PRKAA2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence metformin activates PRKAA2"
+  },
+  "romidepsin|||inhibits|||hdac1": {
+    "subject": "Romidepsin",
+    "relation": "inhibits",
+    "object": "HDAC1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Romidepsin (DB06176) -> drug_protein (target) -> HDAC1."
+  },
+  "metformin|||inhibits|||ampk": {
+    "subject": "Metformin",
+    "relation": "inhibits",
+    "object": "AMPK",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "28776086",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Refuted (PMID 28776086)"
+  },
+  "romidepsin|||activates|||hdac": {
+    "subject": "Romidepsin",
+    "relation": "activates",
+    "object": "HDAC",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "37560925",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 37560925] \u2014 Romidepsin described as an HDAC inhibitor, not activator"
+  },
+  "metformin|||interacts_with|||romidepsin": {
+    "subject": "Metformin",
+    "relation": "interacts_with",
+    "object": "Romidepsin",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "34323698",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 34323698] \u2014 Describes combined therapy, no direct interaction evidence"
+  },
+  "roflumilast|||targets|||hgnc:1120": {
+    "subject": "Roflumilast",
+    "relation": "targets",
+    "object": "HGNC:1120",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "vardenafil|||targets|||hgnc:1121": {
+    "subject": "Vardenafil",
+    "relation": "targets",
+    "object": "HGNC:1121",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "hgnc:1120|||interacts_with|||hgnc:1450": {
+    "subject": "HGNC:1120",
+    "relation": "interacts_with",
+    "object": "HGNC:1450",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "roflumilast|||targets|||pde4a": {
+    "subject": "ROFLUMILAST",
+    "relation": "targets",
+    "object": "PDE4A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Roflumilast (DB01656) -> drug_protein (target) -> PDE4A."
+  },
+  "vardenafil|||targets|||pde5a": {
+    "subject": "VARDENAFIL",
+    "relation": "targets",
+    "object": "PDE5A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Vardenafil (DB00862) -> drug_protein (target) -> PDE5A."
+  },
+  "roflumilast|||interacts_with|||cyp3a4": {
+    "subject": "ROFLUMILAST",
+    "relation": "interacts_with",
+    "object": "CYP3A4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Roflumilast (DB01656) -> drug_protein (enzyme) -> CYP3A4."
+  },
+  "melatonin|||activates|||mtnr1a": {
+    "subject": "Melatonin",
+    "relation": "activates",
+    "object": "MTNR1A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Melatonin (DB01065) -> drug_protein (target) -> MTNR1A."
+  },
+  "melatonin|||activates|||mtnr1b": {
+    "subject": "Melatonin",
+    "relation": "activates",
+    "object": "MTNR1B",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Melatonin (DB01065) -> drug_protein (target) -> MTNR1B."
+  },
+  "melatonin|||targets|||mtnr1a": {
+    "subject": "Melatonin",
+    "relation": "targets",
+    "object": "MTNR1A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Melatonin (DB01065) -> drug_protein (target) -> MTNR1A."
+  },
+  "galantamine|||targets|||ache": {
+    "subject": "Galantamine",
+    "relation": "targets",
+    "object": "ACHE",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Galantamine (DB00674) -> drug_protein (target) -> ACHE."
+  },
+  "melatonin|||interacts_with|||ache": {
+    "subject": "Melatonin",
+    "relation": "interacts_with",
+    "object": "ACHE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "40141333",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported (PMID 40141333)"
+  },
+  "donepezil|||inhibits|||ache": {
+    "subject": "Donepezil",
+    "relation": "inhibits",
+    "object": "ACHE",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Donepezil (DB00843) -> drug_protein (target) -> ACHE."
+  },
+  "pentoxifylline|||inhibits|||pde4a": {
+    "subject": "Pentoxifylline",
+    "relation": "inhibits",
+    "object": "PDE4A",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence pentoxifylline inhibits PDE4A; abstracts are indirect"
+  },
+  "pentoxifylline|||activates|||adora2a": {
+    "subject": "Pentoxifylline",
+    "relation": "activates",
+    "object": "ADORA2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Pentoxifylline (DB00806) -> drug_protein (target) -> ADORA2A."
+  },
+  "pentoxifylline|||targets|||tnf": {
+    "subject": "Pentoxifylline",
+    "relation": "targets",
+    "object": "TNF",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "12672326",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 12672326] \u2014 Abstract states pentoxifylline blocks TNF"
+  },
+  "pentoxifylline|||inhibits|||pparg": {
+    "subject": "Pentoxifylline",
+    "relation": "inhibits",
+    "object": "PPARG",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "rosiglitazone|||activates|||pparg": {
+    "subject": "Rosiglitazone",
+    "relation": "activates",
+    "object": "PPARG",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rosiglitazone (DB00412) -> drug_protein (target) -> PPARG."
+  },
+  "vorinostat|||inhibits|||hdac1": {
+    "subject": "Vorinostat",
+    "relation": "inhibits",
+    "object": "HDAC1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Vorinostat (DB02546) -> drug_protein (target) -> HDAC1."
+  },
+  "vorinostat|||inhibits|||hdac2": {
+    "subject": "Vorinostat",
+    "relation": "inhibits",
+    "object": "HDAC2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Vorinostat (DB02546) -> drug_protein (target) -> HDAC2."
+  },
+  "rosiglitazone|||interacts_with|||vorinostat": {
+    "subject": "Rosiglitazone",
+    "relation": "interacts_with",
+    "object": "Vorinostat",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "33860663",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 33860663] \u2014 Abstract reports combined use, no direct interaction evidence"
+  },
+  "rosiglitazone|||does_not_target|||hdac1 (hgnc:10786)": {
+    "subject": "Rosiglitazone",
+    "relation": "does_not_target",
+    "object": "HDAC1 (HGNC:10786)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence rosiglitazone targets or avoids HDAC1"
+  },
+  "vorinostat|||does_not_target|||pparg (hgnc:11286)": {
+    "subject": "Vorinostat",
+    "relation": "does_not_target",
+    "object": "PPARG (HGNC:11286)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "31610471",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 31610471] \u2014 Vorinostat alters PPARG promoter acetylation and increases its transcription"
+  },
+  "dexamethasone|||targets|||nr3c1": {
+    "subject": "Dexamethasone",
+    "relation": "targets",
+    "object": "NR3C1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Dexamethasone (DB01234) -> drug_protein (target) -> NR3C1."
+  },
+  "tofacitinib|||targets|||jak3": {
+    "subject": "Tofacitinib",
+    "relation": "targets",
+    "object": "JAK3",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Tofacitinib (DB08895) -> drug_protein (target) -> JAK3."
+  },
+  "jak3|||inhibits|||stat5": {
+    "subject": "JAK3",
+    "relation": "inhibits",
+    "object": "STAT5",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "36201890",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 36201890] \u2014 JAK3 signals to activate STAT5"
+  },
+  "dex|||inhibits|||jak1": {
+    "subject": "DEX",
+    "relation": "inhibits",
+    "object": "JAK1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "40408938",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 40408938] \u2014 Abstract states DEX inhibits JAK1/STAT3 signaling"
+  },
+  "tof|||activates|||nf-\u03bab": {
+    "subject": "TOF",
+    "relation": "activates",
+    "object": "NF-\u03baB",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract links TOF to NF-\u03baB activation"
+  },
+  "dex|||interacts_with|||tof": {
+    "subject": "DEX",
+    "relation": "interacts_with",
+    "object": "TOF",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "32291536",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported (PMID 32291536)"
+  },
+  "estradiol|||activates|||esr1": {
+    "subject": "Estradiol",
+    "relation": "activates",
+    "object": "ESR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Estradiol (DB00783) -> drug_protein (target) -> ESR1."
+  },
+  "estradiol|||activates|||esr2": {
+    "subject": "Estradiol",
+    "relation": "activates",
+    "object": "ESR2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Estradiol (DB00783) -> drug_protein (target) -> ESR2."
+  },
+  "estradiol|||inhibits|||bace1": {
+    "subject": "Estradiol",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "26593275",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 26593275] \u2014 Estradiol treatment reported to inhibit BACE1 expression"
+  },
+  "estradiol|||interacts_with|||pr (hgnc:0000005)": {
+    "subject": "Estradiol",
+    "relation": "interacts_with",
+    "object": "PR (HGNC:0000005)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of estradiol\u2011PR interaction in abstracts"
+  },
+  "medroxyprogesterone acetate|||does_not_target|||er\u03b1 (hgnc:0000004)": {
+    "subject": "Medroxyprogesterone acetate",
+    "relation": "does_not_target",
+    "object": "ER\u03b1 (HGNC:0000004)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "16972673",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 16972673] \u2014 No direct evidence of MPAs targeting or not targeting ER\u03b1"
+  },
+  "estradiol|||does_not_interact_with|||a\u03b2 aggregation": {
+    "subject": "Estradiol",
+    "relation": "does_not_interact_with",
+    "object": "A\u03b2 aggregation",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "estradiol|||activates|||bdnf": {
+    "subject": "Estradiol",
+    "relation": "activates",
+    "object": "BDNF",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "38043834",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 38043834] \u2014 Estradiol shown to upregulate BDNF expression"
+  },
+  "estradiol|||inhibits|||progesterone receptor (pgr) activation": {
+    "subject": "Estradiol",
+    "relation": "inhibits",
+    "object": "Progesterone receptor (PGR) activation",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract shows estradiol inhibiting PGR activation"
+  },
+  "progesterone|||interacts_with|||estrogen receptor alpha (esr1) leading to antagonistic signaling": {
+    "subject": "Progesterone",
+    "relation": "interacts_with",
+    "object": "Estrogen receptor alpha (ESR1) leading to antagonistic signaling",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Progesterone (DB00396) -> drug_protein (target) -> ESR1."
+  },
+  "continuous progesterone therapy|||does_not_target|||neuroprotective estrogen signaling pathways": {
+    "subject": "Continuous progesterone therapy",
+    "relation": "does_not_target",
+    "object": "Neuroprotective estrogen signaling pathways",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported"
+  },
+  "cilostazol|||inhibits|||pde3a": {
+    "subject": "Cilostazol",
+    "relation": "inhibits",
+    "object": "PDE3A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Cilostazol (DB01166) -> drug_protein (target) -> PDE3A."
+  },
+  "caffeine|||inhibits|||pde4a": {
+    "subject": "Caffeine",
+    "relation": "inhibits",
+    "object": "PDE4A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Caffeine (DB00201) -> drug_protein (target) -> PDE4A."
+  },
+  "caffeine|||interacts_with|||adora2a": {
+    "subject": "Caffeine",
+    "relation": "interacts_with",
+    "object": "ADORA2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Caffeine (DB00201) -> drug_protein (target) -> ADORA2A."
+  },
+  "cilostazol|||targets|||adora2a": {
+    "subject": "Cilostazol",
+    "relation": "targets",
+    "object": "ADORA2A",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported"
+  },
+  "caffeine|||targets|||adora2a": {
+    "subject": "Caffeine",
+    "relation": "targets",
+    "object": "ADORA2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Caffeine (DB00201) -> drug_protein (target) -> ADORA2A."
+  },
+  "cilostazol|||interacts_with|||caffeine": {
+    "subject": "Cilostazol",
+    "relation": "interacts_with",
+    "object": "Caffeine",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "35283111",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 35283111] \u2014 Abstract mentions combined use, no direct interaction evidence"
+  },
+  "ondansetron|||targets|||htr3a": {
+    "subject": "Ondansetron",
+    "relation": "targets",
+    "object": "HTR3A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Ondansetron (DB00904) -> drug_protein (target) -> HTR3A."
+  },
+  "donepezil|||targets|||chrm1 (m1 muscarinic acetylcholine receptor)": {
+    "subject": "Donepezil",
+    "relation": "targets",
+    "object": "CHRM1 (M1 muscarinic acetylcholine receptor)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract shows donepezil directly targeting CHRM1"
+  },
+  "ondansetron|||targets|||htr3a (5\u2011ht3a receptor)": {
+    "subject": "Ondansetron",
+    "relation": "targets",
+    "object": "HTR3A (5\u2011HT3A receptor)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Ondansetron (DB00904) -> drug_protein (target) -> HTR3A."
+  },
+  "donepezil|||interacts_with|||ondansetron": {
+    "subject": "Donepezil",
+    "relation": "interacts_with",
+    "object": "Ondansetron",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract provides direct evidence of interaction"
+  },
+  "indomethacin|||inhibits|||ptgs2": {
+    "subject": "Indomethacin",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Indomethacin (DB00328) -> drug_protein (target) -> PTGS2."
+  },
+  "dexamethasone|||activates|||nr3c1": {
+    "subject": "Dexamethasone",
+    "relation": "activates",
+    "object": "NR3C1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Dexamethasone (DB01234) -> drug_protein (target) -> NR3C1."
+  },
+  "indomethacin|||interacts_with|||nfkb1": {
+    "subject": "Indomethacin",
+    "relation": "interacts_with",
+    "object": "NFKB1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "36915642",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported (PMID 36915642)"
+  },
+  "indo|||interacts_with|||dex": {
+    "subject": "INDO",
+    "relation": "interacts_with",
+    "object": "DEX",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "2123510",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported (PMID 2123510)"
+  },
+  "dex|||does_not_target|||app": {
+    "subject": "DEX",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No evidence of DEX targeting or not targeting APP"
+  },
+  "indo|||does_not_interact_with|||bace1": {
+    "subject": "INDO",
+    "relation": "does_not_interact_with",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "ginsenoside rb1|||activates|||app": {
+    "subject": "Ginsenoside Rb1",
+    "relation": "activates",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "31217866",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 31217866] \u2014 No direct evidence that Rb1 activates APP; only alters APP processing"
+  },
+  "ginsenoside rg1|||inhibits|||bace1": {
+    "subject": "Ginsenoside Rg1",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "35313087",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 35313087] \u2014 Rg1 reduced BACE1 expression, indicating inhibition"
+  },
+  "ginsenoside rg1|||activates|||sirt1": {
+    "subject": "Ginsenoside Rg1",
+    "relation": "activates",
+    "object": "SIRT1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "37753701",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 37753701] \u2014 Rg1 increases SIRT1 activity/levels, indicating activation of SIRT1"
+  },
+  "ginsenoside rb1|||interacts_with|||app (app)": {
+    "subject": "Ginsenoside Rb1",
+    "relation": "interacts_with",
+    "object": "APP (APP)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "31217866",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 31217866] \u2014 Shows indirect effect on APP processing, no direct interaction evidence"
+  },
+  "ginsenoside rg1|||does_not_target|||bace1 (bace1)": {
+    "subject": "Ginsenoside Rg1",
+    "relation": "does_not_target",
+    "object": "BACE1 (BACE1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "35313087",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 35313087] \u2014 Rg1 reduces BACE1 expression, indicating it does target BACE1"
+  },
+  "ginsenoside rb1|||inhibits|||sirt1 (sirt1)": {
+    "subject": "Ginsenoside Rb1",
+    "relation": "inhibits",
+    "object": "SIRT1 (SIRT1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "41242748",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 41242748] \u2014 Abstracts report Rb1 activates SIRT1, not inhibits"
+  },
+  "tolmetin|||inhibits|||ptgs2": {
+    "subject": "Tolmetin",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Tolmetin (DB00500) -> drug_protein (target) -> PTGS2."
+  },
+  "sulindac|||inhibits|||ptgs1": {
+    "subject": "Sulindac",
+    "relation": "inhibits",
+    "object": "PTGS1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Sulindac (DB00605) -> drug_protein (target) -> PTGS1."
+  },
+  "sulindac|||inhibits|||ptgs2": {
+    "subject": "Sulindac",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Sulindac (DB00605) -> drug_protein (target) -> PTGS2."
+  },
+  "tolmetin|||targets|||ptgs1 (cox1) and ptgs2 (cox2) (hgnc: 1070, 1071)": {
+    "subject": "Tolmetin",
+    "relation": "targets",
+    "object": "PTGS1 (COX1) and PTGS2 (COX2) (HGNC: 1070, 1071)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Tolmetin (DB00500) -> drug_protein (target) -> PTGS1."
+  },
+  "sulindac|||targets|||ptgs1 (cox1) and ptgs2 (cox2) (hgnc: 1070, 1071)": {
+    "subject": "Sulindac",
+    "relation": "targets",
+    "object": "PTGS1 (COX1) and PTGS2 (COX2) (HGNC: 1070, 1071)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Sulindac (DB00605) -> drug_protein (target) -> PTGS1."
+  },
+  "tolmetin|||interacts_with|||apoe (hgnc: 200)": {
+    "subject": "Tolmetin",
+    "relation": "interacts_with",
+    "object": "APOE (HGNC: 200)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "clioquinol|||targets|||bace1": {
+    "subject": "Clioquinol",
+    "relation": "targets",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "22269164",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 22269164] \u2014 Only reports reduced BACE1 expression, not direct targeting"
+  },
+  "clioquinol|||interacts_with|||app": {
+    "subject": "Clioquinol",
+    "relation": "interacts_with",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract shows direct interaction between clioquinol and APP"
+  },
+  "copper|||activates|||sod1": {
+    "subject": "Copper",
+    "relation": "activates",
+    "object": "SOD1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Copper (DB09130) -> drug_protein (enzyme) -> SOD1."
+  },
+  "clioquinol|||interacts_with|||copper": {
+    "subject": "Clioquinol",
+    "relation": "interacts_with",
+    "object": "Copper",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "29394035",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 29394035] \u2014 Clioquinol described as a copper complex, indicating direct interaction"
+  },
+  "clioquinol|||does_not_target|||app": {
+    "subject": "Clioquinol",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract provides direct evidence that clioquinol does not target APP"
+  },
+  "copper|||does_not_target|||a\u03b2": {
+    "subject": "Copper",
+    "relation": "does_not_target",
+    "object": "A\u03b2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "prucalopride|||activates|||htr4": {
+    "subject": "Prucalopride",
+    "relation": "activates",
+    "object": "HTR4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Prucalopride (DB06480) -> drug_protein (target) -> HTR4."
+  },
+  "htr4|||activates|||chrm1": {
+    "subject": "HTR4",
+    "relation": "activates",
+    "object": "CHRM1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "prucaloprid|||does_not_target|||ache": {
+    "subject": "PRUCALOPRID",
+    "relation": "does_not_target",
+    "object": "ACHE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "donepezil|||does_not_target|||htr4": {
+    "subject": "DONEPEZIL",
+    "relation": "does_not_target",
+    "object": "HTR4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "fish oil|||activates|||pparg": {
+    "subject": "Fish Oil",
+    "relation": "activates",
+    "object": "PPARG",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Fish oil (DB13961) -> drug_protein (target) -> PPARG."
+  },
+  "pparg|||interacts_with|||apoe": {
+    "subject": "PPARG",
+    "relation": "interacts_with",
+    "object": "APOE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of PPARG\u2011APOE interaction; only co\u2011occurrence mentioned"
+  },
+  "egcg|||targets|||bace1 (hgnc: 11230)": {
+    "subject": "EGCG",
+    "relation": "targets",
+    "object": "BACE1 (HGNC: 11230)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "38792167",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 38792167] \u2014 EGCG inhibited BACE-1 expression in PC-12 cells"
+  },
+  "fish oil|||targets|||bace1 (hgnc: 11230)": {
+    "subject": "Fish Oil",
+    "relation": "targets",
+    "object": "BACE1 (HGNC: 11230)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence linking fish oil to BACE1 targeting"
+  },
+  "egcg|||interacts_with|||fish oil (via cyp2c9 inhibition leading to altered omega\u20113 metabolism)": {
+    "subject": "EGCG",
+    "relation": "interacts_with",
+    "object": "Fish Oil (via CYP2C9 inhibition leading to altered omega\u20113 metabolism)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of EGCG interacting with fish oil via CYP2C9 inhibition"
+  },
+  "memantine|||targets|||grin2b": {
+    "subject": "Memantine",
+    "relation": "targets",
+    "object": "GRIN2B",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Memantine (DB01043) -> drug_protein (target) -> GRIN2B."
+  },
+  "folic acid|||activates|||mthfr": {
+    "subject": "Folic acid",
+    "relation": "activates",
+    "object": "MTHFR",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Folic acid (DB00158) -> drug_protein (enzyme) -> MTHFR."
+  },
+  "memantine|||interacts_with|||folic_acid": {
+    "subject": "MEMANTINE",
+    "relation": "interacts_with",
+    "object": "FOLIC_ACID",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of memantine\u2011folic acid interaction; only co\u2011administration or synergistic effects mentioned."
+  },
+  "folic_acid|||targets|||mthfr": {
+    "subject": "FOLIC_ACID",
+    "relation": "targets",
+    "object": "MTHFR",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract directly states folic acid targets MTHFR"
+  },
+  "17\u03b2-estradiol|||activates|||esr1": {
+    "subject": "17\u03b2-estradiol",
+    "relation": "activates",
+    "object": "ESR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Estradiol (DB00783) -> drug_protein (target) -> ESR1."
+  },
+  "17\u03b2-estradiol|||activates|||bdnf": {
+    "subject": "17\u03b2-estradiol",
+    "relation": "activates",
+    "object": "BDNF",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "donepezil|||interacts_with|||17\u03b2-estradiol": {
+    "subject": "Donepezil",
+    "relation": "interacts_with",
+    "object": "17\u03b2-estradiol",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "donepezil|||targets|||chrna7": {
+    "subject": "Donepezil",
+    "relation": "targets",
+    "object": "CHRNA7",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence that donepezil binds or targets CHRNA7; only modulation mentioned"
+  },
+  "17\u03b2-estradiol|||targets|||esr1": {
+    "subject": "17\u03b2-estradiol",
+    "relation": "targets",
+    "object": "ESR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Estradiol (DB00783) -> drug_protein (target) -> ESR1."
+  },
+  "fluoxetine|||targets|||slc6a4": {
+    "subject": "FLUOXETINE",
+    "relation": "targets",
+    "object": "SLC6A4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Fluoxetine (DB00472) -> drug_protein (target) -> SLC6A4."
+  },
+  "memantine|||interacts_with|||fluoxetine": {
+    "subject": "MEMANTINE",
+    "relation": "interacts_with",
+    "object": "FLUOXETINE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "38993656",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported (PMID 38993656)"
+  },
+  "memantine|||targets|||slc6a4": {
+    "subject": "MEMANTINE",
+    "relation": "targets",
+    "object": "SLC6A4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported"
+  },
+  "meloxicam|||inhibits|||ptgs2": {
+    "subject": "Meloxicam",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Meloxicam (DB00814) -> drug_protein (target) -> PTGS2."
+  },
+  "selegiline|||inhibits|||maob": {
+    "subject": "Selegiline",
+    "relation": "inhibits",
+    "object": "MAOB",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Selegiline (DB01037) -> drug_protein (target) -> MAOB."
+  },
+  "meloxicam|||inhibits|||cox2 (hgnc: 1045)": {
+    "subject": "Meloxicam",
+    "relation": "inhibits",
+    "object": "COX2 (HGNC: 1045)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "12387696",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 12387696] \u2014 Abstract states meloxicam is COX-2 preferential and inhibits prostanoid synthesis, confirming inhibition of COX2"
+  },
+  "selegiline|||inhibits|||mao-b (hgnc: 1046)": {
+    "subject": "Selegiline",
+    "relation": "inhibits",
+    "object": "MAO-B (HGNC: 1046)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "3120270",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 3120270] \u2014 Abstract calls selegiline a specific MAO-B inhibitor"
+  },
+  "meloxicam|||interacts_with|||selegiline": {
+    "subject": "Meloxicam",
+    "relation": "interacts_with",
+    "object": "Selegiline",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "22536538",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 22536538] \u2014 Study coadministers meloxicam and selegiline, indicating interaction"
+  },
+  "scyllo\u2011inositol|||targets|||app": {
+    "subject": "Scyllo\u2011inositol",
+    "relation": "targets",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence scyllo\u2011inositol targets APP; abstracts only describe treatment effects"
+  },
+  "r\u2011flurbiprofen|||inhibits|||ptgs2": {
+    "subject": "R\u2011flurbiprofen",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "r\u2011flurbiprofen|||inhibits|||bace1": {
+    "subject": "R\u2011flurbiprofen",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "scyllo\u2011inositol|||targets|||slc5a1": {
+    "subject": "Scyllo\u2011inositol",
+    "relation": "targets",
+    "object": "SLC5A1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "r\u2011flurbiprofen|||targets|||ptgs2": {
+    "subject": "R\u2011flurbiprofen",
+    "relation": "targets",
+    "object": "PTGS2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "scyllo\u2011inositol|||interacts_with|||r\u2011flurbiprofen": {
+    "subject": "Scyllo\u2011inositol",
+    "relation": "interacts_with",
+    "object": "R\u2011flurbiprofen",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstract mentions both compounds but no direct interaction evidence"
+  },
+  "nilvadipine|||targets|||cacna1c": {
+    "subject": "Nilvadipine",
+    "relation": "targets",
+    "object": "CACNA1C",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Nilvadipine (DB06712) -> drug_protein (target) -> CACNA1C."
+  },
+  "nilvadipine|||inhibits|||ache (hgnc:112)": {
+    "subject": "Nilvadipine",
+    "relation": "inhibits",
+    "object": "ACHE (HGNC:112)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "nilvadipine|||does_not_target|||ache (hgnc:112)": {
+    "subject": "Nilvadipine",
+    "relation": "does_not_target",
+    "object": "ACHE (HGNC:112)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "donepezil|||does_not_target|||cacna1c (hgnc: 1125)": {
+    "subject": "Donepezil",
+    "relation": "does_not_target",
+    "object": "CACNA1C (HGNC: 1125)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "dha|||activates|||ppara": {
+    "subject": "DHA",
+    "relation": "activates",
+    "object": "PPARA",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Doconexent (DB03756) -> drug_protein (target) -> PPARA."
+  },
+  "bexarotene|||activates|||rxra": {
+    "subject": "Bexarotene",
+    "relation": "activates",
+    "object": "RXRA",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Bexarotene (DB00307) -> drug_protein (target) -> RXRA."
+  },
+  "ppara|||interacts_with|||rxra": {
+    "subject": "PPARA",
+    "relation": "interacts_with",
+    "object": "RXRA",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG PPI edge: PPARA -> protein_protein -> RXRA (Alzheimer's disease module gene: PPARA, RXRA)."
+  },
+  "dha|||interacts_with|||rxra (retinoid x receptor alpha)": {
+    "subject": "DHA",
+    "relation": "interacts_with",
+    "object": "RXRA (Retinoid X Receptor Alpha)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Doconexent (DB03756) -> drug_protein (target) -> RXRA."
+  },
+  "bexarotene|||inhibits|||pparg (peroxisome proliferator-activated receptor gamma)": {
+    "subject": "Bexarotene",
+    "relation": "inhibits",
+    "object": "PPARG (Peroxisome Proliferator-Activated Receptor Gamma)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No evidence Bexarotene inhibits PPARG; only RXR activation reported"
+  },
+  "dha|||does_not_target|||rxra": {
+    "subject": "DHA",
+    "relation": "does_not_target",
+    "object": "RXRA",
+    "kg_status": "Contradicted",
+    "rag_status": "Contradicted",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG contradiction: claim asserts 'does_not_target' between Doconexent (DB03756) and RXRA, but PrimeKG contains drug_protein (target) edge."
+  },
+  "chloroquine|||inhibits|||tfeb": {
+    "subject": "Chloroquine",
+    "relation": "inhibits",
+    "object": "TFEB",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract directly states chloroquine inhibits TFEB"
+  },
+  "clioquinol|||activates|||sod1": {
+    "subject": "Clioquinol",
+    "relation": "activates",
+    "object": "SOD1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "24755073",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 24755073] \u2014 Shows clioquinol inhibits SOD1 activity, contradicting activation claim"
+  },
+  "tfeb|||interacts_with|||sod1": {
+    "subject": "TFEB",
+    "relation": "interacts_with",
+    "object": "SOD1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract mentions TFEB\u2011SOD1 interaction"
+  },
+  "chloroquine|||interacts_with|||clioquinol": {
+    "subject": "Chloroquine",
+    "relation": "interacts_with",
+    "object": "Clioquinol",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "33156368",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 33156368] \u2014 Chloroquine blocked autophagy and enhanced clioquinol cytotoxicity, indicating interaction"
+  },
+  "chloroquine|||does_not_target|||app": {
+    "subject": "Chloroquine",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract shows chloroquine targeting or not targeting APP"
+  },
+  "clioquinol|||does_not_target|||a\u03b2": {
+    "subject": "Clioquinol",
+    "relation": "does_not_target",
+    "object": "A\u03b2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "erythropoietin|||activates|||epor": {
+    "subject": "Erythropoietin",
+    "relation": "activates",
+    "object": "EPOR",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Erythropoietin (DB00016) -> drug_protein (target) -> EPOR."
+  },
+  "curcumin|||activates|||sirt1": {
+    "subject": "Curcumin",
+    "relation": "activates",
+    "object": "SIRT1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "32961025",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 32961025] \u2014 Curcumin modulates Sirt1 signaling, indicating activation"
+  },
+  "erythropoietin|||interacts_with|||curcumin": {
+    "subject": "Erythropoietin",
+    "relation": "interacts_with",
+    "object": "Curcumin",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of interaction; curcumin mentioned separately"
+  },
+  "erythropoietin|||inhibits|||erk1/2 (mapk1) signaling": {
+    "subject": "Erythropoietin",
+    "relation": "inhibits",
+    "object": "ERK1/2 (MAPK1) signaling",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "30863710",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 30863710)"
+  },
+  "curcumin|||activates|||erk1/2 (mapk1) signaling": {
+    "subject": "Curcumin",
+    "relation": "activates",
+    "object": "ERK1/2 (MAPK1) signaling",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "17786026",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 17786026)"
+  },
+  "hesperidin|||activates|||sod2": {
+    "subject": "Hesperidin",
+    "relation": "activates",
+    "object": "SOD2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "34374658",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 34374658] \u2014 Hesperidin treatment increased Sod2 mRNA expression, indicating activation of SOD2"
+  },
+  "hesperidin|||inhibits|||bace1": {
+    "subject": "Hesperidin",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "39204166",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 39204166] \u2014 Hesperidin significantly suppressed BACE1 activity in enzymatic screening"
+  },
+  "hesperidin|||interacts_with|||donepezil hcl": {
+    "subject": "Hesperidin",
+    "relation": "interacts_with",
+    "object": "Donepezil HCl",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "27397428",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 27397428] \u2014 Only co\u2011treatment mentioned; no direct interaction evidence"
+  },
+  "hesperidin|||does_not_target|||chrna7": {
+    "subject": "Hesperidin",
+    "relation": "does_not_target",
+    "object": "CHRNA7",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported"
+  },
+  "donepezil hcl|||targets|||ache": {
+    "subject": "Donepezil HCl",
+    "relation": "targets",
+    "object": "ACHE",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Donepezil (DB00843) -> drug_protein (target) -> ACHE."
+  },
+  "memantine|||interacts_with|||galantamine": {
+    "subject": "MEMANTINE",
+    "relation": "interacts_with",
+    "object": "GALANTAMINE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstracts only list both drugs, no evidence of interaction"
+  },
+  "memantine|||targets|||slc17a7": {
+    "subject": "MEMANTINE",
+    "relation": "targets",
+    "object": "SLC17A7",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "galantamine|||targets|||chrm1": {
+    "subject": "GALANTAMINE",
+    "relation": "targets",
+    "object": "CHRM1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "epigallocatechin gallate|||activates|||nfe2l2": {
+    "subject": "Epigallocatechin gallate",
+    "relation": "activates",
+    "object": "NFE2L2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "34942962",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 34942962)"
+  },
+  "epigallocatechin gallate|||inhibits|||bace1": {
+    "subject": "Epigallocatechin gallate",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "14592472",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 14592472] \u2014 EGCG shown to inhibit BACE1 activity with low\u2011micromolar IC50 in vitro"
+  },
+  "pioglitazone|||activates|||pparg": {
+    "subject": "Pioglitazone",
+    "relation": "activates",
+    "object": "PPARG",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Pioglitazone (DB01132) -> drug_protein (target) -> PPARG."
+  },
+  "epigallocatechin gallate|||interacts_with|||pparg (hgnc: 10486)": {
+    "subject": "Epigallocatechin gallate",
+    "relation": "interacts_with",
+    "object": "PPARG (HGNC: 10486)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "42644728",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 42644728] \u2014 Predicted docking; no experimental evidence of EGCG\u2011PPARG interaction"
+  },
+  "pioglitazone|||does_not_target|||bace1 (hgnc: 10486)": {
+    "subject": "Pioglitazone",
+    "relation": "does_not_target",
+    "object": "BACE1 (HGNC: 10486)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "23524568",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 23524568] \u2014 Pioglitazone reduces BACE1 expression/activity, indicating it does target BACE1"
+  },
+  "epigallocatechin gallate|||does_not_interact_with|||a\u03b2 oligomers (hgnc: 10486)": {
+    "subject": "Epigallocatechin gallate",
+    "relation": "does_not_interact_with",
+    "object": "A\u03b2 oligomers (HGNC: 10486)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "etodolac|||inhibits|||ptgs2": {
+    "subject": "Etodolac",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Etodolac (DB00749) -> drug_protein (target) -> PTGS2."
+  },
+  "\u03b1\u2011tocopherol|||activates|||nfe2l2": {
+    "subject": "\u03b1\u2011Tocopherol",
+    "relation": "activates",
+    "object": "NFE2L2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "36153156",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 36153156] \u2014 Abstract measures \u03b1\u2011tocopherol and NFE2L2 levels without linking activation"
+  },
+  "etodolac|||targets|||ptgs2 (cox\u20112) (hgnc: 1040)": {
+    "subject": "Etodolac",
+    "relation": "targets",
+    "object": "PTGS2 (COX\u20112) (HGNC: 1040)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Etodolac (DB00749) -> drug_protein (target) -> PTGS2."
+  },
+  "\u03b1\u2011tocopherol|||targets|||ptgs2 (cox\u20112) (hgnc: 1040)": {
+    "subject": "\u03b1\u2011Tocopherol",
+    "relation": "targets",
+    "object": "PTGS2 (COX\u20112) (HGNC: 1040)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "26026498",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 26026498] \u2014 \u03b1\u2011Tocopherol suppresses PTGS2 up\u2011regulation/COX\u20112 activity"
+  },
+  "etodolac|||interacts_with|||\u03b1\u2011tocopherol": {
+    "subject": "Etodolac",
+    "relation": "interacts_with",
+    "object": "\u03b1\u2011Tocopherol",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "30710675",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 30710675] \u2014 Abstract reports combined use, no direct interaction evidence"
+  },
+  "losartan|||targets|||agtr1": {
+    "subject": "Losartan",
+    "relation": "targets",
+    "object": "AGTR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Losartan (DB00678) -> drug_protein (target) -> AGTR1."
+  },
+  "ave 0991|||activates|||mas1": {
+    "subject": "AVE 0991",
+    "relation": "activates",
+    "object": "MAS1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "36755969",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 36755969] \u2014 Antagonist use implies AVE 0991 acts via Mas1 activation"
+  },
+  "agtr1|||inhibits|||agtr2": {
+    "subject": "AGTR1",
+    "relation": "inhibits",
+    "object": "AGTR2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of AGTR1 inhibiting AGTR2 in abstracts"
+  },
+  "ace2|||interacts_with|||agtr1": {
+    "subject": "ACE2",
+    "relation": "interacts_with",
+    "object": "AGTR1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of ACE2-AGTR1 interaction; only gene co\u2011expression mentions"
+  },
+  "ace2|||does_not_target|||app": {
+    "subject": "ACE2",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of ACE2 targeting or not targeting APP; only co\u2011mention"
+  },
+  "sitagliptin|||targets|||dpp4": {
+    "subject": "Sitagliptin",
+    "relation": "targets",
+    "object": "DPP4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Sitagliptin (DB01261) -> drug_protein (target) -> DPP4."
+  },
+  "quercetin|||activates|||sirt1": {
+    "subject": "Quercetin",
+    "relation": "activates",
+    "object": "SIRT1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "35935939",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 35935939] \u2014 Abstract states quercetin activates SIRT1"
+  },
+  "quercetin|||inhibits|||bace1": {
+    "subject": "Quercetin",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "37535247",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 37535247] \u2014 Only reports reduced BACE1 mRNA, no direct inhibition evidence"
+  },
+  "sitagliptin|||targets|||dpp4 (dpp4)": {
+    "subject": "Sitagliptin",
+    "relation": "targets",
+    "object": "DPP4 (DPP4)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Sitagliptin (DB01261) -> drug_protein (target) -> DPP4."
+  },
+  "quercetin|||targets|||dpp4 (dpp4)": {
+    "subject": "Quercetin",
+    "relation": "targets",
+    "object": "DPP4 (DPP4)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstracts list quercetin and DPP4 together but lack direct evidence of quercetin targeting DPP4"
+  },
+  "sitagliptin|||interacts_with|||quercetin": {
+    "subject": "Sitagliptin",
+    "relation": "interacts_with",
+    "object": "Quercetin",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Studies report combined use, no direct interaction evidence"
+  },
+  "taurine|||activates|||sod1": {
+    "subject": "Taurine",
+    "relation": "activates",
+    "object": "SOD1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract directly links taurine activation of SOD1"
+  },
+  "cysteine|||activates|||gclc": {
+    "subject": "Cysteine",
+    "relation": "activates",
+    "object": "GCLC",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Cysteine (DB00151) -> drug_protein (target) -> GCLC."
+  },
+  "cysteine|||activates|||nqo1": {
+    "subject": "Cysteine",
+    "relation": "activates",
+    "object": "NQO1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract directly links cysteine activation of NQO1"
+  },
+  "taurine|||interacts_with|||slc6a6 (sodium-dependent taurine transporter)": {
+    "subject": "Taurine",
+    "relation": "interacts_with",
+    "object": "SLC6A6 (Sodium-dependent taurine transporter)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Taurine (DB01956) -> drug_protein (transporter) -> SLC6A6."
+  },
+  "cysteine|||inhibits|||gclc (glutamate\u2013cysteine ligase catalytic subunit)": {
+    "subject": "Cysteine",
+    "relation": "inhibits",
+    "object": "GCLC (Glutamate\u2013cysteine ligase catalytic subunit)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Cysteine (DB00151) -> drug_protein (target) -> GCLC."
+  },
+  "taurine|||does_not_target|||app (amyloid precursor protein)": {
+    "subject": "Taurine",
+    "relation": "does_not_target",
+    "object": "APP (Amyloid precursor protein)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence that taurine does not target APP; abstracts discuss effects but not target relationship"
+  },
+  "berberine|||activates|||sirt1": {
+    "subject": "Berberine",
+    "relation": "activates",
+    "object": "SIRT1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "31037148",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 31037148] \u2014 Abstract states berberine targets and activates SIRT1"
+  },
+  "curcumin|||activates|||nrf2": {
+    "subject": "Curcumin",
+    "relation": "activates",
+    "object": "Nrf2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "37210578",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 37210578] \u2014 Abstract explicitly states curcumin activates the KEAP1/NRF2 pathway"
+  },
+  "berberine|||interacts_with|||curcumin": {
+    "subject": "Berberine",
+    "relation": "interacts_with",
+    "object": "Curcumin",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "31841506",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 31841506)"
+  },
+  "berberine|||does_not_target|||app": {
+    "subject": "Berberine",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence berberine targets or does not target APP; abstracts only describe indirect effects"
+  },
+  "curcumin|||inhibits|||abca1": {
+    "subject": "Curcumin",
+    "relation": "inhibits",
+    "object": "ABCA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "39692245",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 39692245] \u2014 Abstracts report curcumin upregulates/enhances ABCA1 expression, contradicting inhibition"
+  },
+  "spironolactone|||targets|||nr3c2": {
+    "subject": "Spironolactone",
+    "relation": "targets",
+    "object": "NR3C2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Spironolactone (DB00421) -> drug_protein (target) -> NR3C2."
+  },
+  "eplerenone|||targets|||nr3c2": {
+    "subject": "Eplerenone",
+    "relation": "targets",
+    "object": "NR3C2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Eplerenone (DB00700) -> drug_protein (target) -> NR3C2."
+  },
+  "nr3c2|||interacts_with|||rela": {
+    "subject": "NR3C2",
+    "relation": "interacts_with",
+    "object": "RELA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "spironolactone|||targets|||mr (hgnc: 1060)": {
+    "subject": "Spironolactone",
+    "relation": "targets",
+    "object": "MR (HGNC: 1060)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "32473789",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 32473789] \u2014 Spironolactone described as a steroidal MR antagonist, directly targeting the mineralocorticoid receptor"
+  },
+  "eplerenone|||targets|||mr (hgnc: 1060)": {
+    "subject": "Eplerenone",
+    "relation": "targets",
+    "object": "MR (HGNC: 1060)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "30678854",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 30678854] \u2014 Abstract states eplerenone is a mineralocorticoid receptor antagonist, directly targeting MR."
+  },
+  "spironolactone|||interacts_with|||pxr (hgnc: 1061)": {
+    "subject": "Spironolactone",
+    "relation": "interacts_with",
+    "object": "PXR (HGNC: 1061)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "12011477",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 12011477] \u2014 Spironolactone listed as a PXR ligand/inducer"
+  },
+  "hydroxyurea|||inhibits|||rrm2": {
+    "subject": "Hydroxyurea",
+    "relation": "inhibits",
+    "object": "RRM2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "34685500",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 34685500] \u2014 Hydroxyurea described as RNR inhibitor, implying inhibition of RRM2 subunit"
+  },
+  "docosahexaenoic acid|||activates|||pparg": {
+    "subject": "Docosahexaenoic Acid",
+    "relation": "activates",
+    "object": "PPARG",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Doconexent (DB03756) -> drug_protein (target) -> PPARG."
+  },
+  "docosahexaenoic acid|||interacts_with|||apoe": {
+    "subject": "Docosahexaenoic Acid",
+    "relation": "interacts_with",
+    "object": "APOE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "40991728",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 40991728] \u2014 No direct evidence of DHA interacting with APOE; only mentions APOE-positive deposits"
+  },
+  "hydroxyurea|||inhibits|||hmox1 (heme oxygenase 1)": {
+    "subject": "Hydroxyurea",
+    "relation": "inhibits",
+    "object": "HMOX1 (heme oxygenase 1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract directly reports hydroxyurea inhibiting HMOX1"
+  },
+  "dha|||activates|||pparg (peroxisome proliferator\u2011activated receptor gamma)": {
+    "subject": "DHA",
+    "relation": "activates",
+    "object": "PPARG (peroxisome proliferator\u2011activated receptor gamma)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Doconexent (DB03756) -> drug_protein (target) -> PPARG."
+  },
+  "hydroxyurea|||interacts_with|||dha": {
+    "subject": "Hydroxyurea",
+    "relation": "interacts_with",
+    "object": "DHA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of hydroxyurea interacting with DHA"
+  },
+  "gemfibrozil|||activates|||ppara": {
+    "subject": "Gemfibrozil",
+    "relation": "activates",
+    "object": "PPARA",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Gemfibrozil (DB01241) -> drug_protein (target) -> PPARA."
+  },
+  "retinoic acid|||activates|||rarb": {
+    "subject": "Retinoic Acid",
+    "relation": "activates",
+    "object": "RARB",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Tretinoin (DB00755) -> drug_protein (target) -> RARB."
+  },
+  "ppara|||interacts_with|||abca1": {
+    "subject": "PPARA",
+    "relation": "interacts_with",
+    "object": "ABCA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "38477604",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 38477604] \u2014 Mentions both proteins as targets but no direct interaction evidence"
+  },
+  "gemfibrozil|||interacts_with|||retinoic acid": {
+    "subject": "Gemfibrozil",
+    "relation": "interacts_with",
+    "object": "Retinoic Acid",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "25750174",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 25750174] \u2014 No direct evidence of interaction, only co\u2011treatment observations"
+  },
+  "gemfibrozil|||inhibits|||pparg (pparg) activation by retinoic acid": {
+    "subject": "Gemfibrozil",
+    "relation": "inhibits",
+    "object": "PPARG (PPARG) activation by Retinoic Acid",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "retinoic acid|||does_not_target|||abca1 (abca1) pathway affected by gemfibrozil": {
+    "subject": "Retinoic Acid",
+    "relation": "does_not_target",
+    "object": "ABCA1 (ABCA1) pathway affected by Gemfibrozil",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "piracetam|||activates|||chrm1": {
+    "subject": "Piracetam",
+    "relation": "activates",
+    "object": "CHRM1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "caffeine|||inhibits|||adora2a": {
+    "subject": "Caffeine",
+    "relation": "inhibits",
+    "object": "ADORA2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Caffeine (DB00201) -> drug_protein (target) -> ADORA2A."
+  },
+  "piracetam|||interacts_with|||bdnf": {
+    "subject": "Piracetam",
+    "relation": "interacts_with",
+    "object": "BDNF",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "38087168",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 38087168] \u2014 Piracetam improves synaptic plasticity via BDNF/TrkB/CREB signaling, indicating interaction"
+  },
+  "piracetam|||targets|||slc6a1 (gat1)": {
+    "subject": "Piracetam",
+    "relation": "targets",
+    "object": "SLC6A1 (GAT1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "caffeine|||inhibits|||adora2a (a2a receptor)": {
+    "subject": "Caffeine",
+    "relation": "inhibits",
+    "object": "ADORA2A (A2A receptor)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Caffeine (DB00201) -> drug_protein (target) -> ADORA2A."
+  },
+  "piracetam|||interacts_with|||adora2a (a2a receptor)": {
+    "subject": "Piracetam",
+    "relation": "interacts_with",
+    "object": "ADORA2A (A2A receptor)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "rifampicin|||activates|||pparg": {
+    "subject": "Rifampicin",
+    "relation": "activates",
+    "object": "PPARG",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "33412187",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 33412187] \u2014 Rifampicin reduces Pparg expression, indicating inhibition, not activation"
+  },
+  "resveratrol|||activates|||sirt1": {
+    "subject": "Resveratrol",
+    "relation": "activates",
+    "object": "SIRT1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Resveratrol (DB02709) -> drug_protein (target) -> SIRT1."
+  },
+  "resveratrol|||inhibits|||nfkb": {
+    "subject": "Resveratrol",
+    "relation": "inhibits",
+    "object": "NFkB",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "24020126",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 24020126)"
+  },
+  "rifampicin|||inhibits|||cyp3a4 (hgnc: 1120)": {
+    "subject": "Rifampicin",
+    "relation": "inhibits",
+    "object": "CYP3A4 (HGNC: 1120)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rifampicin (DB01045) -> drug_protein (enzyme) -> CYP3A4."
+  },
+  "resveratrol|||activates|||sirt1 (hgnc: 1121)": {
+    "subject": "Resveratrol",
+    "relation": "activates",
+    "object": "SIRT1 (HGNC: 1121)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Resveratrol (DB02709) -> drug_protein (target) -> SIRT1."
+  },
+  "rifampicin|||interacts_with|||resveratrol": {
+    "subject": "Rifampicin",
+    "relation": "interacts_with",
+    "object": "Resveratrol",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "37913641",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Supported (PMID 37913641)"
+  },
+  "metformin|||activates|||ampk": {
+    "subject": "Metformin",
+    "relation": "activates",
+    "object": "AMPK",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "35197629",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 35197629] \u2014 Abstract reports metformin inhibits v-ATPase leading to activation of AMPK"
+  },
+  "metformin|||targets|||app": {
+    "subject": "Metformin",
+    "relation": "targets",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence Metformin targets APP; effects are indirect"
+  },
+  "vitamin e|||interacts_with|||sod1": {
+    "subject": "Vitamin E",
+    "relation": "interacts_with",
+    "object": "SOD1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Vitamin E (DB00163) -> drug_protein (enzyme) -> SOD1."
+  },
+  "metformin|||interacts_with|||vitamin e": {
+    "subject": "Metformin",
+    "relation": "interacts_with",
+    "object": "Vitamin\u202fE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract provides direct evidence of interaction"
+  },
+  "metformin|||inhibits|||sirt1 (hgnc: 10293)": {
+    "subject": "Metformin",
+    "relation": "inhibits",
+    "object": "SIRT1 (HGNC: 10293)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Human PubMed Audit",
+    "rag_evidence": "Human PubMed Audit: Unsupported"
+  },
+  "vitamin e|||activates|||sirt1 (hgnc: 10293)": {
+    "subject": "Vitamin\u202fE",
+    "relation": "activates",
+    "object": "SIRT1 (HGNC: 10293)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "25945449",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 25945449] \u2014 Vitamin E (tocotrienol) increased SIRT1 mRNA expression"
+  },
+  "irl-1620|||activates|||adrb3": {
+    "subject": "IRL-1620",
+    "relation": "activates",
+    "object": "ADRB3",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "irl-1620|||interacts_with|||chrm2": {
+    "subject": "IRL-1620",
+    "relation": "interacts_with",
+    "object": "CHRM2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "donepezil|||targets|||chrm2": {
+    "subject": "Donepezil",
+    "relation": "targets",
+    "object": "CHRM2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstract does not directly state donepezil targets CHRM2"
+  },
+  "irl-1620|||inhibits|||donepezil": {
+    "subject": "IRL-1620",
+    "relation": "inhibits",
+    "object": "Donepezil",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "38342181",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 38342181] \u2014 Abstract reports synergistic/combined effects, no inhibition of Donepezil"
+  },
+  "atorvastatin|||targets|||hmgcr": {
+    "subject": "Atorvastatin",
+    "relation": "targets",
+    "object": "HMGCR",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Atorvastatin (DB01076) -> drug_protein (target) -> HMGCR."
+  },
+  "donepezil|||targets|||chrm1 (chrm1)": {
+    "subject": "Donepezil",
+    "relation": "targets",
+    "object": "CHRM1 (CHRM1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence that donepezil binds or targets CHRM1; only mentions expression changes"
+  },
+  "atorvastatin|||targets|||hmgcr (hmgcr)": {
+    "subject": "Atorvastatin",
+    "relation": "targets",
+    "object": "HMGCR (HMGCR)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Atorvastatin (DB01076) -> drug_protein (target) -> HMGCR."
+  },
+  "donepezil|||interacts_with|||hmgcr (hmgcr)": {
+    "subject": "Donepezil",
+    "relation": "interacts_with",
+    "object": "HMGCR (HMGCR)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "pparg|||activates|||abca1": {
+    "subject": "PPARG",
+    "relation": "activates",
+    "object": "ABCA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence PPARG activates ABCA1; only co\u2011expression or inverse correlation mentioned."
+  },
+  "rosiglitazone|||targets|||pparg": {
+    "subject": "Rosiglitazone",
+    "relation": "targets",
+    "object": "PPARG",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rosiglitazone (DB00412) -> drug_protein (target) -> PPARG."
+  },
+  "donepezil|||interacts_with|||pparg": {
+    "subject": "Donepezil",
+    "relation": "interacts_with",
+    "object": "PPARG",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "42178337",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 42178337] \u2014 No direct evidence of interaction; only comparative statement"
+  },
+  "rofecoxib|||targets|||ptgs2": {
+    "subject": "Rofecoxib",
+    "relation": "targets",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rofecoxib (DB00533) -> drug_protein (target) -> PTGS2."
+  },
+  "rofecoxib|||inhibits|||ptgs2": {
+    "subject": "Rofecoxib",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rofecoxib (DB00533) -> drug_protein (target) -> PTGS2."
+  },
+  "donepezil|||interacts_with|||ptgs2": {
+    "subject": "Donepezil",
+    "relation": "interacts_with",
+    "object": "PTGS2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract shows direct interaction between donepezil and PTGS2"
+  },
+  "vitamin e|||activates|||nfe2l2": {
+    "subject": "Vitamin E",
+    "relation": "activates",
+    "object": "NFE2L2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "42009995",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 42009995] \u2014 Vitamin E (tocotrienol) treatment upregulated NFE2L2 expression"
+  },
+  "vitamin_e|||targets|||grin1": {
+    "subject": "VITAMIN_E",
+    "relation": "targets",
+    "object": "GRIN1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "memantine|||interacts_with|||vitamin_e": {
+    "subject": "MEMANTINE",
+    "relation": "interacts_with",
+    "object": "VITAMIN_E",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstracts only list both agents, no direct interaction evidence"
+  },
+  "doxycycline|||inhibits|||trem2": {
+    "subject": "Doxycycline",
+    "relation": "inhibits",
+    "object": "TREM2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstract discusses TREM-1, not TREM2, no evidence of inhibition"
+  },
+  "rifampicin|||activates|||abca1": {
+    "subject": "Rifampicin",
+    "relation": "activates",
+    "object": "ABCA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "32292343",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 32292343] \u2014 Rifampicin treatment induced ABCA1 expression in human mononuclear cells, indicating activation."
+  },
+  "trem2|||interacts_with|||abca1": {
+    "subject": "TREM2",
+    "relation": "interacts_with",
+    "object": "ABCA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of TREM2\u2011ABCA1 interaction; only co\u2011mention in pathways"
+  },
+  "doxycycline|||interacts_with|||rifampicin": {
+    "subject": "Doxycycline",
+    "relation": "interacts_with",
+    "object": "Rifampicin",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "30015453",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 30015453] \u2014 Mentions doxycycline combined with rifampicin as common therapy, indicating direct interaction"
+  },
+  "rifampicin|||activates|||cyp3a4 (hgnc: 1070)": {
+    "subject": "Rifampicin",
+    "relation": "activates",
+    "object": "CYP3A4 (HGNC: 1070)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rifampicin (DB01045) -> drug_protein (enzyme) -> CYP3A4."
+  },
+  "doxycycline|||targets|||bace1 (hgnc: 1071)": {
+    "subject": "Doxycycline",
+    "relation": "targets",
+    "object": "BACE1 (HGNC: 1071)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "32301481",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 32301481] \u2014 Doxycycline showed no effect on BACE1 activity, contradicting a targeting relationship."
+  },
+  "cyanocobalamin|||activates|||mmachc": {
+    "subject": "Cyanocobalamin",
+    "relation": "activates",
+    "object": "MMACHC",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Cyanocobalamin (DB00115) -> drug_protein (target) -> MMACHC."
+  },
+  "mthfr|||interacts_with|||cbs": {
+    "subject": "MTHFR",
+    "relation": "interacts_with",
+    "object": "CBS",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of interaction; only co\u2011mention in metabolic context"
+  },
+  "folr1|||targets|||folic acid": {
+    "subject": "FOLR1",
+    "relation": "targets",
+    "object": "Folic acid",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Folic acid (DB00158) -> drug_protein (target) -> FOLR1."
+  },
+  "cyp2c19|||inhibits|||cyanocobalamin": {
+    "subject": "CYP2C19",
+    "relation": "inhibits",
+    "object": "Cyanocobalamin",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "cyanocobalamin|||interacts_with|||bace1": {
+    "subject": "Cyanocobalamin",
+    "relation": "interacts_with",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "memantine|||interacts_with|||rivastigmine": {
+    "subject": "MEMANTINE",
+    "relation": "interacts_with",
+    "object": "RIVASTIGMINE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "31638686",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 31638686] \u2014 Abstracts only list drugs together, no direct interaction evidence."
+  },
+  "memantine|||does_not_target|||chrm2": {
+    "subject": "MEMANTINE",
+    "relation": "does_not_target",
+    "object": "CHRM2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "rivastigmine|||does_not_target|||grin1": {
+    "subject": "RIVASTIGMINE",
+    "relation": "does_not_target",
+    "object": "GRIN1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "tarenflurbil|||inhibits|||bace1": {
+    "subject": "Tarenflurbil",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstract discusses gamma-secretase modulation, no mention of BACE1 inhibition"
+  },
+  "rivastigmine|||targets|||ache (hgnc: 1120)": {
+    "subject": "Rivastigmine",
+    "relation": "targets",
+    "object": "ACHE (HGNC: 1120)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rivastigmine (DB00989) -> drug_protein (target) -> ACHE."
+  },
+  "tarenflurbil|||targets|||bace1 (hgnc: 1121)": {
+    "subject": "Tarenflurbil",
+    "relation": "targets",
+    "object": "BACE1 (HGNC: 1121)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstract mentions gamma\u2011secretase modulation, no evidence of BACE1 targeting"
+  },
+  "rivastigmine|||interacts_with|||tarenflurbil": {
+    "subject": "Rivastigmine",
+    "relation": "interacts_with",
+    "object": "Tarenflurbil",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstract only lists both drugs, no evidence of interaction"
+  },
+  "icosapent|||activates|||ppara": {
+    "subject": "Icosapent",
+    "relation": "activates",
+    "object": "PPARA",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Icosapent (DB00159) -> drug_protein (target) -> PPARA."
+  },
+  "icosapent|||targets|||pparg": {
+    "subject": "Icosapent",
+    "relation": "targets",
+    "object": "PPARG",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Icosapent (DB00159) -> drug_protein (target) -> PPARG."
+  },
+  "rivastigmine|||interacts_with|||icosapent": {
+    "subject": "Rivastigmine",
+    "relation": "interacts_with",
+    "object": "Icosapent",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "metamfetamine|||activates|||slc6a3": {
+    "subject": "Metamfetamine",
+    "relation": "activates",
+    "object": "SLC6A3",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Metamfetamine (DB01577) -> drug_protein (target) -> SLC6A3."
+  },
+  "prednisolone|||inhibits|||il6": {
+    "subject": "Prednisolone",
+    "relation": "inhibits",
+    "object": "IL6",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "37770354",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 37770354] \u2014 Prednisolone reverses IL6\u2011induced signaling but no direct inhibition evidence"
+  },
+  "il6|||interacts_with|||tnf": {
+    "subject": "IL6",
+    "relation": "interacts_with",
+    "object": "TNF",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstracts report co\u2011elevation, no direct interaction evidence"
+  },
+  "metamfetamine|||interacts_with|||prednisolone": {
+    "subject": "Metamfetamine",
+    "relation": "interacts_with",
+    "object": "Prednisolone",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "metamfetamine|||does_not_target|||app": {
+    "subject": "Metamfetamine",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "prednisolone|||does_not_target|||mapt": {
+    "subject": "Prednisolone",
+    "relation": "does_not_target",
+    "object": "MAPT",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "butorphanol|||targets|||oprm1": {
+    "subject": "Butorphanol",
+    "relation": "targets",
+    "object": "OPRM1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Butorphanol (DB00611) -> drug_protein (target) -> OPRM1."
+  },
+  "pravastatin|||inhibits|||hmgcr": {
+    "subject": "Pravastatin",
+    "relation": "inhibits",
+    "object": "HMGCR",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Pravastatin (DB00175) -> drug_protein (target) -> HMGCR."
+  },
+  "hmgcr|||activates|||abca1": {
+    "subject": "HMGCR",
+    "relation": "activates",
+    "object": "ABCA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "39181517",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 39181517] \u2014 Shows correlated expression, no direct activation evidence"
+  },
+  "butorphanol|||interacts_with|||pravastatin": {
+    "subject": "Butorphanol",
+    "relation": "interacts_with",
+    "object": "Pravastatin",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "butorphanol|||does_not_target|||hmgcr": {
+    "subject": "Butorphanol",
+    "relation": "does_not_target",
+    "object": "HMGCR",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "pravastatin|||does_not_target|||oprm1": {
+    "subject": "Pravastatin",
+    "relation": "does_not_target",
+    "object": "OPRM1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "rimegepant|||targets|||calcrl": {
+    "subject": "Rimegepant",
+    "relation": "targets",
+    "object": "CALCRL",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Rimegepant (DB12457) -> drug_protein (target) -> CALCRL."
+  },
+  "rimegepant|||targets|||ramp1": {
+    "subject": "Rimegepant",
+    "relation": "targets",
+    "object": "RAMP1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "41650969",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 41650969] \u2014 Abstract states rimegepant blocks CGRP/RAMP1 signaling, indicating it targets RAMP1"
+  },
+  "fluphenazine|||targets|||drd2": {
+    "subject": "Fluphenazine",
+    "relation": "targets",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Fluphenazine (DB00623) -> drug_protein (target) -> DRD2."
+  },
+  "fluphenazine|||inhibits|||cyp3a4": {
+    "subject": "FLUPHENAZINE",
+    "relation": "inhibits",
+    "object": "CYP3A4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "15135088",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 15135088] \u2014 Fluphenazine tested but not shown to inhibit CYP3A4; no direct inhibition evidence."
+  },
+  "rimegept|||inhibits|||cyp3a4": {
+    "subject": "RIMEGEPT",
+    "relation": "inhibits",
+    "object": "CYP3A4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "fluphenazine|||interacts_with|||rimegept": {
+    "subject": "FLUPHENAZINE",
+    "relation": "interacts_with",
+    "object": "RIMEGEPT",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "pentamidine|||inhibits|||ache": {
+    "subject": "Pentamidine",
+    "relation": "inhibits",
+    "object": "ACHE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "melatonin|||activates|||sirt1": {
+    "subject": "Melatonin",
+    "relation": "activates",
+    "object": "SIRT1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "31327964",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 31327964] \u2014 Melatonin treatment linked to SIRT1 activation in multiple studies"
+  },
+  "pentamidine|||interacts_with|||melatonin": {
+    "subject": "Pentamidine",
+    "relation": "interacts_with",
+    "object": "Melatonin",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No evidence of pentamidine\u2013melatonin interaction in provided abstract"
+  },
+  "pentamidine|||does_not_target|||mtnr1a": {
+    "subject": "Pentamidine",
+    "relation": "does_not_target",
+    "object": "MTNR1A",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "melatonin|||inhibits|||slc22a6": {
+    "subject": "Melatonin",
+    "relation": "inhibits",
+    "object": "SLC22A6",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "cortisone acetate|||activates|||nr3c1": {
+    "subject": "Cortisone acetate",
+    "relation": "activates",
+    "object": "NR3C1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Cortisone acetate (DB01380) -> drug_protein (target) -> NR3C1."
+  },
+  "cortisone acetate|||inhibits|||nfkb": {
+    "subject": "Cortisone acetate",
+    "relation": "inhibits",
+    "object": "NFkB",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "lisuride|||targets|||drd2": {
+    "subject": "Lisuride",
+    "relation": "targets",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Lisuride (DB00589) -> drug_protein (target) -> DRD2."
+  },
+  "cortisone acetate|||does_not_target|||app": {
+    "subject": "Cortisone acetate",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "lisuride|||does_not_interact_with|||a\u03b2 aggregation": {
+    "subject": "Lisuride",
+    "relation": "does_not_interact_with",
+    "object": "A\u03b2 aggregation",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "cortisone acetate|||interacts_with|||lisuride": {
+    "subject": "Cortisone acetate",
+    "relation": "interacts_with",
+    "object": "Lisuride",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "amoxapine|||targets|||bace1": {
+    "subject": "Amoxapine",
+    "relation": "targets",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "armodafinil|||activates|||bdnf": {
+    "subject": "Armodafinil",
+    "relation": "activates",
+    "object": "BDNF",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "33545288",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 33545288] \u2014 Shows armodafinil upregulates BDNF expression"
+  },
+  "amoxapine|||inhibits|||maoa": {
+    "subject": "Amoxapine",
+    "relation": "inhibits",
+    "object": "MAOA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "amoxapine|||inhibits|||drd2": {
+    "subject": "Amoxapine",
+    "relation": "inhibits",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Amoxapine (DB00543) -> drug_protein (target) -> DRD2."
+  },
+  "armodafinil|||activates|||dat": {
+    "subject": "Armodafinil",
+    "relation": "activates",
+    "object": "DAT",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "22537794",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 22537794] \u2014 Armodafinil binds DAT and inhibits dopamine uptake, indicating blockade, not activation."
+  },
+  "amoxapine|||does_not_target|||htr2a": {
+    "subject": "Amoxapine",
+    "relation": "does_not_target",
+    "object": "HTR2A",
+    "kg_status": "Contradicted",
+    "rag_status": "Contradicted",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG contradiction: claim asserts 'does_not_target' between Amoxapine (DB00543) and HTR2A, but PrimeKG contains drug_protein (target) edge."
+  },
+  "eptinezumab|||targets|||calca": {
+    "subject": "Eptinezumab",
+    "relation": "targets",
+    "object": "CALCA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "carbidopa|||inhibits|||ddc": {
+    "subject": "Carbidopa",
+    "relation": "inhibits",
+    "object": "DDC",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Carbidopa (DB00190) -> drug_protein (target) -> DDC."
+  },
+  "eptinezumab|||targets|||tnfrsf1a (tnf receptor superfamily member 1a)": {
+    "subject": "Eptinezumab",
+    "relation": "targets",
+    "object": "TNFRSF1A (TNF receptor superfamily member 1A)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "carbidopa|||inhibits|||ddc (dopa decarboxylase)": {
+    "subject": "Carbidopa",
+    "relation": "inhibits",
+    "object": "DDC (DOPA decarboxylase)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Carbidopa (DB00190) -> drug_protein (target) -> DDC."
+  },
+  "eptinezumab|||does_not_interact_with|||ddc (dopa decarboxylase)": {
+    "subject": "Eptinezumab",
+    "relation": "does_not_interact_with",
+    "object": "DDC (DOPA decarboxylase)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "epicriptine|||targets|||slc6a4": {
+    "subject": "Epicriptine",
+    "relation": "targets",
+    "object": "SLC6A4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "zuclopenthixol|||inhibits|||drd2": {
+    "subject": "Zuclopenthixol",
+    "relation": "inhibits",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Zuclopenthixol (DB01624) -> drug_protein (target) -> DRD2."
+  },
+  "slc6a4|||interacts_with|||drd2": {
+    "subject": "SLC6A4",
+    "relation": "interacts_with",
+    "object": "DRD2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 Abstracts list both genes but give no direct interaction evidence"
+  },
+  "epicriptine|||interacts_with|||drd2": {
+    "subject": "Epicriptine",
+    "relation": "interacts_with",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Epicriptine (DB11275) -> drug_protein (target) -> DRD2."
+  },
+  "zuclopenthixol|||interacts_with|||drd2": {
+    "subject": "Zuclopenthixol",
+    "relation": "interacts_with",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Zuclopenthixol (DB01624) -> drug_protein (target) -> DRD2."
+  },
+  "epicriptine|||does_not_target|||app": {
+    "subject": "Epicriptine",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "fremanezumab|||targets|||calca": {
+    "subject": "Fremanezumab",
+    "relation": "targets",
+    "object": "CALCA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "cannabidiol|||activates|||cnr1": {
+    "subject": "Cannabidiol",
+    "relation": "activates",
+    "object": "CNR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Cannabidiol (DB09061) -> drug_protein (target) -> CNR1."
+  },
+  "cannabidiol|||activates|||cnr2": {
+    "subject": "Cannabidiol",
+    "relation": "activates",
+    "object": "CNR2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Cannabidiol (DB09061) -> drug_protein (target) -> CNR2."
+  },
+  "fremanezumab|||targets|||calcb": {
+    "subject": "Fremanezumab",
+    "relation": "targets",
+    "object": "CALCB",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Fremanezumab (DB14041) -> drug_protein (target) -> CALCB."
+  },
+  "cannabidiol|||interacts_with|||cnr1": {
+    "subject": "Cannabidiol",
+    "relation": "interacts_with",
+    "object": "CNR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Cannabidiol (DB09061) -> drug_protein (target) -> CNR1."
+  },
+  "fremanezumab|||does_not_interact_with|||cnr1": {
+    "subject": "Fremanezumab",
+    "relation": "does_not_interact_with",
+    "object": "CNR1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "alteplase|||activates|||plat": {
+    "subject": "Alteplase",
+    "relation": "activates",
+    "object": "PLAT",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "trimipramine|||inhibits|||maoa": {
+    "subject": "Trimipramine",
+    "relation": "inhibits",
+    "object": "MAOA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "11518022",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 11518022] \u2014 Shows trimipramine inhibits MAO-A in rat brain"
+  },
+  "maoa|||interacts_with|||slc6a4": {
+    "subject": "MAOA",
+    "relation": "interacts_with",
+    "object": "SLC6A4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of interaction; only co\u2011mention of genes"
+  },
+  "trimipramine|||does_not_interact_with|||plat": {
+    "subject": "Trimipramine",
+    "relation": "does_not_interact_with",
+    "object": "PLAT",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "trimipramine|||inhibits|||slc6a4": {
+    "subject": "Trimipramine",
+    "relation": "inhibits",
+    "object": "SLC6A4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Trimipramine (DB00726) -> drug_protein (target) -> SLC6A4."
+  },
+  "ubrogepant|||targets|||calcrl": {
+    "subject": "Ubrogepant",
+    "relation": "targets",
+    "object": "CALCRL",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Ubrogepant (DB15328) -> drug_protein (target) -> CALCRL."
+  },
+  "ubrogepant|||targets|||ramp1": {
+    "subject": "Ubrogepant",
+    "relation": "targets",
+    "object": "RAMP1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "40848802",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 40848802] \u2014 Abstract uses ubrogepant as control for CLR/RAMP1 complex, not direct RAMP1 targeting"
+  },
+  "butabarbital|||targets|||gabra1": {
+    "subject": "Butabarbital",
+    "relation": "targets",
+    "object": "GABRA1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Butabarbital (DB00237) -> drug_protein (target) -> GABRA1."
+  },
+  "ubrogept|||inhibits|||calcrl": {
+    "subject": "UBROGEPT",
+    "relation": "inhibits",
+    "object": "CALCRL",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "butabarb|||activates|||gabra1": {
+    "subject": "BUTABARB",
+    "relation": "activates",
+    "object": "GABRA1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "butabarb|||does_not_target|||app": {
+    "subject": "BUTABARB",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "setiptiline|||targets|||slc6a4": {
+    "subject": "Setiptiline",
+    "relation": "targets",
+    "object": "SLC6A4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "nortriptyline|||inhibits|||maoa": {
+    "subject": "Nortriptyline",
+    "relation": "inhibits",
+    "object": "MAOA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "8842678",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 8842678] \u2014 Mouse study reports nortriptyline inhibits MAO-A activity"
+  },
+  "nortriptyline|||activates|||htr2a": {
+    "subject": "Nortriptyline",
+    "relation": "activates",
+    "object": "HTR2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Nortriptyline (DB00540) -> drug_protein (target) -> HTR2A."
+  },
+  "nortriptyline|||targets|||slc6a4": {
+    "subject": "Nortriptyline",
+    "relation": "targets",
+    "object": "SLC6A4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Nortriptyline (DB00540) -> drug_protein (target) -> SLC6A4."
+  },
+  "setiptiline|||interacts_with|||htr2a": {
+    "subject": "Setiptiline",
+    "relation": "interacts_with",
+    "object": "HTR2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Setiptiline (DB09304) -> drug_protein (target) -> HTR2A."
+  },
+  "amlodipine|||targets|||cacna1c": {
+    "subject": "Amlodipine",
+    "relation": "targets",
+    "object": "CACNA1C",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Amlodipine (DB00381) -> drug_protein (target) -> CACNA1C."
+  },
+  "mephenytoin|||inhibits|||bace1": {
+    "subject": "Mephenytoin",
+    "relation": "inhibits",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "bace1|||activates|||app": {
+    "subject": "BACE1",
+    "relation": "activates",
+    "object": "APP",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG PPI edge: BACE1 -> protein_protein -> APP."
+  },
+  "mephenytoin|||inhibits|||cyp3a4": {
+    "subject": "Mephenytoin",
+    "relation": "inhibits",
+    "object": "CYP3A4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract shows mephenytoin inhibiting CYP3A4; only mentions it as substrate or affected by induction"
+  },
+  "triamcinolone|||activates|||nr3c1": {
+    "subject": "Triamcinolone",
+    "relation": "activates",
+    "object": "NR3C1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Triamcinolone (DB00620) -> drug_protein (target) -> NR3C1."
+  },
+  "agomelatine|||activates|||mtnr1a": {
+    "subject": "Agomelatine",
+    "relation": "activates",
+    "object": "MTNR1A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Agomelatine (DB06594) -> drug_protein (target) -> MTNR1A."
+  },
+  "agomelatine|||activates|||mtnr1b": {
+    "subject": "Agomelatine",
+    "relation": "activates",
+    "object": "MTNR1B",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Agomelatine (DB06594) -> drug_protein (target) -> MTNR1B."
+  },
+  "triamcinolone|||targets|||nr3c1 (glucocorticoid receptor)": {
+    "subject": "Triamcinolone",
+    "relation": "targets",
+    "object": "NR3C1 (glucocorticoid receptor)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Triamcinolone (DB00620) -> drug_protein (target) -> NR3C1."
+  },
+  "agomelatine|||interacts_with|||mtnr1a (melatonin receptor 1a)": {
+    "subject": "Agomelatine",
+    "relation": "interacts_with",
+    "object": "MTNR1A (melatonin receptor 1A)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Agomelatine (DB06594) -> drug_protein (target) -> MTNR1A."
+  },
+  "triamcinolone|||does_not_target|||sirt1 (sirtuin 1)": {
+    "subject": "Triamcinolone",
+    "relation": "does_not_target",
+    "object": "SIRT1 (sirtuin 1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "36916085",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 36916085] \u2014 Study shows triamcinolone acts via SIRT1 pathway, indicating it does target SIRT1"
+  },
+  "galcanezumab|||targets|||calca": {
+    "subject": "Galcanezumab",
+    "relation": "targets",
+    "object": "CALCA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "cyclobenzaprine|||targets|||chrm1": {
+    "subject": "Cyclobenzaprine",
+    "relation": "targets",
+    "object": "CHRM1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "cyclobenzaprine|||does_not_interact_with|||calca": {
+    "subject": "Cyclobenzaprine",
+    "relation": "does_not_interact_with",
+    "object": "CALCA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "dextroamphetamine|||activates|||drd1": {
+    "subject": "Dextroamphetamine",
+    "relation": "activates",
+    "object": "DRD1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "ocrelizumab|||targets|||ms4a1": {
+    "subject": "Ocrelizumab",
+    "relation": "targets",
+    "object": "MS4A1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Ocrelizumab (DB11988) -> drug_protein (target) -> MS4A1."
+  },
+  "ocrelizumab|||interacts_with|||il6": {
+    "subject": "Ocrelizumab",
+    "relation": "interacts_with",
+    "object": "IL6",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No abstract mentions IL6 interaction with ocrelizumab"
+  },
+  "dextroamphetamine|||targets|||adra2a": {
+    "subject": "Dextroamphetamine",
+    "relation": "targets",
+    "object": "ADRA2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Dextroamphetamine (DB01576) -> drug_protein (target) -> ADRA2A."
+  },
+  "ocrelizumab|||targets|||cd20": {
+    "subject": "Ocrelizumab",
+    "relation": "targets",
+    "object": "CD20",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "28002688",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 28002688] \u2014 Abstract states ocrelizumab is a humanized monoclonal antibody that selectively depletes CD20-expressing B cells."
+  },
+  "dextroamphetamine|||interacts_with|||ocrelizumab": {
+    "subject": "Dextroamphetamine",
+    "relation": "interacts_with",
+    "object": "Ocrelizumab",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "telmisartan|||inhibits|||agtr1": {
+    "subject": "Telmisartan",
+    "relation": "inhibits",
+    "object": "AGTR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Telmisartan (DB00966) -> drug_protein (target) -> AGTR1."
+  },
+  "captodiame|||inhibits|||ace": {
+    "subject": "Captodiame",
+    "relation": "inhibits",
+    "object": "ACE",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "agtr1|||activates|||mapk1": {
+    "subject": "AGTR1",
+    "relation": "activates",
+    "object": "MAPK1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG PPI edge: AGTR1 -> protein_protein -> MAPK1 (Alzheimer's disease module gene: MAPK1)."
+  },
+  "captodiame|||modulates_pathway_with|||telmisartan": {
+    "subject": "Captodiame",
+    "relation": "modulates_pathway_with",
+    "object": "Telmisartan",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "ropinirole|||activates|||drd2": {
+    "subject": "Ropinirole",
+    "relation": "activates",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Ropinirole (DB00268) -> drug_protein (target) -> DRD2."
+  },
+  "hydrocortisone|||activates|||nr3c1": {
+    "subject": "Hydrocortisone",
+    "relation": "activates",
+    "object": "NR3C1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Hydrocortisone (DB00741) -> drug_protein (target) -> NR3C1."
+  },
+  "ropinirole|||targets|||drd2": {
+    "subject": "Ropinirole",
+    "relation": "targets",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Ropinirole (DB00268) -> drug_protein (target) -> DRD2."
+  },
+  "hydrocortisone|||targets|||nr3c1": {
+    "subject": "Hydrocortisone",
+    "relation": "targets",
+    "object": "NR3C1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Hydrocortisone (DB00741) -> drug_protein (target) -> NR3C1."
+  },
+  "ropinirole|||interacts_with|||hydrocortisone": {
+    "subject": "Ropinirole",
+    "relation": "interacts_with",
+    "object": "Hydrocortisone",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "38701806",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 38701806] \u2014 No evidence of interaction; drugs listed separately"
+  },
+  "fremanezumab|||inhibits|||calca": {
+    "subject": "Fremanezumab",
+    "relation": "inhibits",
+    "object": "CALCA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "sodium stibogluconate|||inhibits|||tlr4": {
+    "subject": "Sodium stibogluconate",
+    "relation": "inhibits",
+    "object": "TLR4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "fremanezumab|||does_not_target|||app": {
+    "subject": "Fremanezumab",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "sodium stibogluconate|||does_not_interact_with|||bace1": {
+    "subject": "Sodium stibogluconate",
+    "relation": "does_not_interact_with",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "fremanezumab|||interacts_with|||sodium stibogluconate": {
+    "subject": "Fremanezumab",
+    "relation": "interacts_with",
+    "object": "Sodium stibogluconate",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "acetylsalicylic acid|||inhibits|||ptgs2": {
+    "subject": "Acetylsalicylic acid",
+    "relation": "inhibits",
+    "object": "PTGS2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Acetylsalicylic acid (DB00945) -> drug_protein (target) -> PTGS2."
+  },
+  "rufinamide|||inhibits|||scn1a": {
+    "subject": "Rufinamide",
+    "relation": "inhibits",
+    "object": "SCN1A",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of Rufinamide inhibiting SCN1A; abstracts report clinical effects only"
+  },
+  "acetylsalicylic acid|||inhibits|||ptgs1 (cox-1) and ptgs2 (cox-2)": {
+    "subject": "Acetylsalicylic acid",
+    "relation": "inhibits",
+    "object": "PTGS1 (COX-1) and PTGS2 (COX-2)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Acetylsalicylic acid (DB00945) -> drug_protein (target) -> PTGS1."
+  },
+  "rufinamide|||targets|||scn1a": {
+    "subject": "Rufinamide",
+    "relation": "targets",
+    "object": "SCN1A",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "21620771",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported [PMID 21620771] \u2014 Abstract mentions SCN1A mutation but does not state Rufinamide targets SCN1A"
+  },
+  "acetylsalicylic acid|||interacts_with|||rufinamide": {
+    "subject": "Acetylsalicylic acid",
+    "relation": "interacts_with",
+    "object": "Rufinamide",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "interferon beta-1a|||activates|||ifnar1": {
+    "subject": "Interferon beta-1a",
+    "relation": "activates",
+    "object": "IFNAR1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Interferon beta-1a (DB00060) -> drug_protein (target) -> IFNAR1."
+  },
+  "interferon beta-1a|||activates|||ifnar2": {
+    "subject": "Interferon beta-1a",
+    "relation": "activates",
+    "object": "IFNAR2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Interferon beta-1a (DB00060) -> drug_protein (target) -> IFNAR2."
+  },
+  "desipramine|||inhibits|||slc6a2": {
+    "subject": "Desipramine",
+    "relation": "inhibits",
+    "object": "SLC6A2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Desipramine (DB01151) -> drug_protein (target) -> SLC6A2."
+  },
+  "ifnb1a|||interacts_with|||traf6": {
+    "subject": "IFNB1A",
+    "relation": "interacts_with",
+    "object": "TRAF6",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "traf6|||activates|||nfkb": {
+    "subject": "TRAF6",
+    "relation": "activates",
+    "object": "NFkB",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "36172375",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 36172375] \u2014 TRAF6 required for NFkB activation in B cells"
+  },
+  "desipramine|||inhibits|||maoa": {
+    "subject": "DESIPRAMINE",
+    "relation": "inhibits",
+    "object": "MAOA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence desipramine inhibits MAOA"
+  },
+  "amineptine|||inhibits|||slc6a4": {
+    "subject": "Amineptine",
+    "relation": "inhibits",
+    "object": "SLC6A4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Amineptine (DB04836) -> drug_protein (target) -> SLC6A4."
+  },
+  "prednisolone|||activates|||nr3c1": {
+    "subject": "Prednisolone",
+    "relation": "activates",
+    "object": "NR3C1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Prednisolone (DB00860) -> drug_protein (target) -> NR3C1."
+  },
+  "amineptine|||interacts_with|||prednisolone": {
+    "subject": "Amineptine",
+    "relation": "interacts_with",
+    "object": "Prednisolone",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "amineptine|||inhibits|||nr3c1 (nr3c1)": {
+    "subject": "Amineptine",
+    "relation": "inhibits",
+    "object": "NR3C1 (NR3C1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "prednisolone|||activates|||slc6a4 (slc6a4)": {
+    "subject": "Prednisolone",
+    "relation": "activates",
+    "object": "SLC6A4 (SLC6A4)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Supported",
+    "rag_pmid": "39242534",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Supported [PMID 39242534] \u2014 Abstract states prednisolone is the top upstream regulator increasing SLC6A4 expression"
+  },
+  "dalfampridine|||inhibits|||kcna1": {
+    "subject": "Dalfampridine",
+    "relation": "inhibits",
+    "object": "KCNA1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Dalfampridine (DB06637) -> drug_protein (target) -> KCNA1."
+  },
+  "loxapine|||targets|||drd2": {
+    "subject": "Loxapine",
+    "relation": "targets",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Loxapine (DB00408) -> drug_protein (target) -> DRD2."
+  },
+  "loxapine|||targets|||htr2a": {
+    "subject": "Loxapine",
+    "relation": "targets",
+    "object": "HTR2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Loxapine (DB00408) -> drug_protein (target) -> HTR2A."
+  },
+  "dalfampridine|||targets|||kcnq2/3 (hgnc: 11230) potassium channel": {
+    "subject": "Dalfampridine",
+    "relation": "targets",
+    "object": "KCNQ2/3 (HGNC: 11230) potassium channel",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "loxapine|||targets|||drd2 (hgnc: 3615) dopamine receptor": {
+    "subject": "Loxapine",
+    "relation": "targets",
+    "object": "DRD2 (HGNC: 3615) dopamine receptor",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Loxapine (DB00408) -> drug_protein (target) -> DRD2."
+  },
+  "dalfampridine|||interacts_with|||loxapine": {
+    "subject": "Dalfampridine",
+    "relation": "interacts_with",
+    "object": "Loxapine",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "olanzapine|||antagonizes|||drd2": {
+    "subject": "Olanzapine",
+    "relation": "antagonizes",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Olanzapine (DB00334) -> drug_protein (target) -> DRD2."
+  },
+  "olanzapine|||antagonizes|||htr2a": {
+    "subject": "Olanzapine",
+    "relation": "antagonizes",
+    "object": "HTR2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Olanzapine (DB00334) -> drug_protein (target) -> HTR2A."
+  },
+  "olanzapine|||does_not_interact_with|||calcrl": {
+    "subject": "Olanzapine",
+    "relation": "does_not_interact_with",
+    "object": "CALCRL",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "galcanezumab|||does_not_target|||drd2": {
+    "subject": "Galcanezumab",
+    "relation": "does_not_target",
+    "object": "DRD2",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "olanzapine|||inhibits|||drd2": {
+    "subject": "Olanzapine",
+    "relation": "inhibits",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Olanzapine (DB00334) -> drug_protein (target) -> DRD2."
+  },
+  "phenobarbital|||activates|||abcb1": {
+    "subject": "Phenobarbital",
+    "relation": "activates",
+    "object": "ABCB1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Phenobarbital (DB01174) -> drug_protein (transporter) -> ABCB1."
+  },
+  "acetylsalicylic acid|||interacts_with|||abcb1": {
+    "subject": "Acetylsalicylic acid",
+    "relation": "interacts_with",
+    "object": "ABCB1",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Acetylsalicylic acid (DB00945) -> drug_protein (transporter) -> ABCB1."
+  },
+  "acetylsalicylic acid|||interacts_with|||phenobarbital": {
+    "subject": "Acetylsalicylic acid",
+    "relation": "interacts_with",
+    "object": "Phenobarbital",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence of interaction; only co\u2011occurrence or analytical mixture mentioned"
+  },
+  "acetylsalicylic acid|||does_not_target|||abcc1 (mrp1)": {
+    "subject": "Acetylsalicylic acid",
+    "relation": "does_not_target",
+    "object": "ABCC1 (MRP1)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "phenobarbital|||inhibits|||abcc1 (mrp1)": {
+    "subject": "Phenobarbital",
+    "relation": "inhibits",
+    "object": "ABCC1 (MRP1)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Phenobarbital (DB01174) -> drug_protein (transporter) -> ABCC1."
+  },
+  "dihydroergocornine|||activates|||htr2a": {
+    "subject": "Dihydroergocornine",
+    "relation": "activates",
+    "object": "HTR2A",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Dihydroergocornine (DB11273) -> drug_protein (target) -> HTR2A."
+  },
+  "levomilnacipran|||inhibits|||slc6a4": {
+    "subject": "Levomilnacipran",
+    "relation": "inhibits",
+    "object": "SLC6A4",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Levomilnacipran (DB08918) -> drug_protein (target) -> SLC6A4."
+  },
+  "levomilnacipran|||inhibits|||slc6a2": {
+    "subject": "Levomilnacipran",
+    "relation": "inhibits",
+    "object": "SLC6A2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Levomilnacipran (DB08918) -> drug_protein (target) -> SLC6A2."
+  },
+  "dihydroergocornine|||does_not_target|||app": {
+    "subject": "Dihydroergocornine",
+    "relation": "does_not_target",
+    "object": "APP",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "levomilnacipran|||does_not_target|||bace1": {
+    "subject": "Levomilnacipran",
+    "relation": "does_not_target",
+    "object": "BACE1",
+    "kg_status": "Unverifiable",
+    "rag_status": "Refuted",
+    "rag_pmid": "25345508",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Refuted [PMID 25345508] \u2014 Abstract states levomilnacipran is a dual inhibitor of BACE1, contradicting the claim"
+  },
+  "dihydroergocornine|||interacts_with|||slc6a4": {
+    "subject": "Dihydroergocornine",
+    "relation": "interacts_with",
+    "object": "SLC6A4",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "pergolide|||activates|||drd2": {
+    "subject": "Pergolide",
+    "relation": "activates",
+    "object": "DRD2",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Pergolide (DB01186) -> drug_protein (target) -> DRD2."
+  },
+  "pergolide|||activates|||drd3": {
+    "subject": "Pergolide",
+    "relation": "activates",
+    "object": "DRD3",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Pergolide (DB01186) -> drug_protein (target) -> DRD3."
+  },
+  "miltefosine|||activates|||ppara": {
+    "subject": "Miltefosine",
+    "relation": "activates",
+    "object": "PPARA",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "pergolide|||interacts_with|||miltefosine": {
+    "subject": "Pergolide",
+    "relation": "interacts_with",
+    "object": "Miltefosine",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No PubMed abstract retrieved co-mentioning both entities."
+  },
+  "pergolide|||inhibits|||drd2 (hgnc: 1816)": {
+    "subject": "Pergolide",
+    "relation": "inhibits",
+    "object": "DRD2 (HGNC: 1816)",
+    "kg_status": "Supported",
+    "rag_status": "Supported",
+    "rag_pmid": "",
+    "rag_source": "PrimeKG",
+    "rag_evidence": "PrimeKG edge: Pergolide (DB01186) -> drug_protein (target) -> DRD2."
+  },
+  "miltefosine|||does_not_target|||app (hgnc: 1000)": {
+    "subject": "Miltefosine",
+    "relation": "does_not_target",
+    "object": "APP (HGNC: 1000)",
+    "kg_status": "Unverifiable",
+    "rag_status": "Unsupported",
+    "rag_pmid": "",
+    "rag_source": "Blind PubMed+Groq RAG",
+    "rag_evidence": "Blind PubMed RAG: Unsupported \u2014 No direct evidence miltefosine targets or avoids targeting acute phase proteins"
+  }
+}

@@ -3,38 +3,99 @@
   "dataset_stats": {
     "raw_rows": 280,
     "corrupted_rows_removed": 121,
-    "clean_primekg_mapped_pairs": 50,
+    "clean_primekg_mapped_pairs": 59,
+    "tier2_balanced_pairs": 86,
     "primekg_mislabeled_ddi_edges": 2672628,
-    "memorization_probe_rate": 0.02
+    "memorization_probe_rate": 0.0116
   },
   "arms": [
     {
       "arm": "Coated-LLM Naive Overlap",
-      "balanced_acc": 0.51,
-      "mcc": 0.0189,
-      "auroc": 0.51,
-      "auprc": 0.8624
+      "balanced_acc": 0.5,
+      "mcc": 0.0,
+      "auroc": 0.5,
+      "auprc": 0.5
     },
     {
       "arm": "KG-Only (z-scores)",
-      "balanced_acc": 0.3505,
-      "mcc": -0.2118,
-      "auroc": 0.2176,
-      "auprc": 0.7418
+      "balanced_acc": 0.6047,
+      "mcc": 0.2102,
+      "auroc": 0.5892,
+      "auprc": 0.5659
     },
     {
       "arm": "LLM-Only (No KG)",
       "balanced_acc": 0.5,
       "mcc": 0.0,
-      "auroc": 0.7076,
-      "auprc": 0.9291
+      "auroc": 0.7845,
+      "auprc": 0.7496
     },
     {
-      "arm": "LLM + KG Verified",
-      "balanced_acc": 0.387,
-      "mcc": -0.1569,
-      "auroc": 0.1827,
-      "auprc": 0.7344
+      "arm": "LLM + KG + PubMed RAG",
+      "balanced_acc": 0.5,
+      "mcc": 0.0,
+      "auroc": 0.6009,
+      "auprc": 0.602
+    }
+  ],
+  "arms_tier1": [
+    {
+      "arm": "Coated-LLM Naive Overlap",
+      "balanced_acc": 0.4564,
+      "mcc": -0.0995,
+      "auroc": 0.4564,
+      "auprc": 0.7138
+    },
+    {
+      "arm": "KG-Only (z-scores)",
+      "balanced_acc": 0.564,
+      "mcc": 0.1158,
+      "auroc": 0.5647,
+      "auprc": 0.7561
+    },
+    {
+      "arm": "LLM-Only (No KG)",
+      "balanced_acc": 0.5,
+      "mcc": 0.0,
+      "auroc": 0.6105,
+      "auprc": 0.8045
+    },
+    {
+      "arm": "LLM + KG + PubMed RAG",
+      "balanced_acc": 0.5719,
+      "mcc": 0.1284,
+      "auroc": 0.5422,
+      "auprc": 0.7654
+    }
+  ],
+  "arms_tier2": [
+    {
+      "arm": "Coated-LLM Naive Overlap",
+      "balanced_acc": 0.5,
+      "mcc": 0.0,
+      "auroc": 0.5,
+      "auprc": 0.5
+    },
+    {
+      "arm": "KG-Only (z-scores)",
+      "balanced_acc": 0.6047,
+      "mcc": 0.2102,
+      "auroc": 0.5892,
+      "auprc": 0.5659
+    },
+    {
+      "arm": "LLM-Only (No KG)",
+      "balanced_acc": 0.5,
+      "mcc": 0.0,
+      "auroc": 0.7845,
+      "auprc": 0.7496
+    },
+    {
+      "arm": "LLM + KG + PubMed RAG",
+      "balanced_acc": 0.5,
+      "mcc": 0.0,
+      "auroc": 0.6009,
+      "auprc": 0.602
     }
   ]
 }

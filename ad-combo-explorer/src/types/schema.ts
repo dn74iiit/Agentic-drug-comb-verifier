@@ -22,6 +22,7 @@ export interface DatasetStats {
   raw_rows: number;
   corrupted_rows_removed: number;
   clean_primekg_mapped_pairs: number;
+  tier2_balanced_pairs?: number;
   primekg_mislabeled_ddi_edges: number;
   memorization_probe_rate: number;
 }
@@ -38,6 +39,8 @@ export interface SummaryMetrics {
   is_mock: boolean;
   dataset_stats: DatasetStats;
   arms: ArmMetric[];
+  arms_tier1?: ArmMetric[];
+  arms_tier2?: ArmMetric[];
 }
 
 export interface SubgraphNode {
@@ -58,11 +61,17 @@ export interface AgentClaim {
   object: string;
   kg_status: KgStatus;
   kg_evidence: string;
+  rag_status?: 'Supported' | 'Refuted' | 'Contradicted' | 'Unsupported';
+  rag_pmid?: string;
+  rag_source?: string;
+  rag_evidence?: string;
 }
 
 export interface AgentVerdict {
   label: EfficacyLabel;
   confidence: number;
+  p_positive?: number;
+  p_positive_passes?: number[];
   rationale: string;
 }
 
@@ -72,6 +81,8 @@ export interface PairEvaluation {
   drug_b: string;
   ground_truth: EfficacyLabel;
   pmid: string;
+  pair_source?: string;
+  benchmark_tier?: 'Tier 1' | 'Tier 2';
   memorization_recalled: boolean;
   ddi_flag: {
     has_primekg_ddi_edge: boolean;
